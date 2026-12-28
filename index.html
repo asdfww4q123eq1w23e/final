@@ -3450,6 +3450,38 @@ header { position: sticky; top: 0; z-index: 20;
     html.v3-privacy .v5-mask { filter: blur(7px); user-select: none; }
     html.v3-privacy .v5-mask:hover { filter: none; }
 
+    /* Clean collapsible drawer card (keeps moved secondary tools slim & tidy) */
+    .v6-fold {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+      box-shadow: var(--shadow-card, none);
+    }
+    html[data-theme="brutal"] .v6-fold { border: 2px solid #141414 !important; }
+    html[data-theme="sakura"] .v6-fold { border-radius: 20px !important; }
+    .v6-fold > summary {
+      list-style: none; cursor: pointer;
+      padding: 13px 16px; font-size: 13.5px; font-weight: 800; color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      user-select: none;
+    }
+    .v6-fold > summary::-webkit-details-marker { display: none; }
+    .v6-fold > summary::after {
+      content: "펼치기 ▾"; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
+    .v6-fold[open] > summary {
+      border-bottom: 1px solid var(--line);
+      background: var(--panel-2);
+    }
+    .v6-fold[open] > summary::after { content: "접기 ▴"; color: var(--accent); }
+    .v6-fold-body { padding: 12px; }
+    .v6-fold-body > .card,
+    .v6-fold-body > .v5-card {
+      margin-bottom: 0 !important; border: 0 !important;
+      box-shadow: none !important; padding: 4px 2px !important; background: transparent !important;
+    }
+    .v6-fold-body > .card > h2:first-child,
+    .v6-fold-body > .card > .card-head:first-child h2 { font-size: 14px; }
+
   </style>
 </head>
 <body>
@@ -3512,10 +3544,6 @@ header { position: sticky; top: 0; z-index: 20;
             <button type="button" data-v4-l="analysis">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
               <span>분석</span>
-            </button>
-            <button type="button" data-v4-l="more">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>계좌·설정</span>
             </button>
           </nav>
           <nav class="desk-nav desk-nav-group" data-nav-mode="invest" aria-label="투자 메뉴">
@@ -5192,10 +5220,6 @@ header { position: sticky; top: 0; z-index: 20;
       <button type="button" data-v4-l="analysis">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
         <span>분석</span>
-      </button>
-      <button type="button" data-v4-l="more">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>계좌·설정</span>
       </button>
     </div>
     <div class="mob-nav-group" data-nav-mode="assets">
@@ -11017,7 +11041,8 @@ const PRESETS = {
       };
       try {
         const sL = localStorage.getItem(L_TAB_KEY);
-        if (sL && ["summary", "records", "plan", "analysis", "more"].includes(sL)) state.lCat = sL;
+        if (sL && ["summary", "records", "plan", "analysis"].includes(sL)) state.lCat = sL;
+        else if (sL === "more") state.lCat = "plan";
         const sI = localStorage.getItem(I_TAB_KEY);
         if (sI && ["overview", "portfolio", "invest", "setup"].includes(sI)) state.iCat = sI;
       } catch (e) {}
@@ -11046,7 +11071,62 @@ const PRESETS = {
         reportCard.appendChild(qb);
       }
 
-      /* 3. Add Segmented Bar inside 가계부 계좌·설정 */
+      /* 3. Dissolve 가계부 계좌·설정 into 달력·내역, 예산 계획, 분석 (Zero lost features!) */
+      function makeFold(id, title, innerEl, openDefault) {
+        const det = document.createElement("details");
+        det.id = id;
+        det.className = "v6-fold";
+        if (openDefault) det.open = true;
+        const sum = document.createElement("summary");
+        sum.innerHTML = `<span>${title}</span>`;
+        const body = document.createElement("div");
+        body.className = "v6-fold-body";
+        body.appendChild(innerEl);
+        det.appendChild(sum);
+        det.appendChild(body);
+        return det;
+      }
+
+      if (ledgerAccounts) {
+        const accCards = [...ledgerAccounts.children];
+        // [0] 계좌 등록·관리 → 예산 계획 (접이식)
+        if (accCards[0] && ledgerPlan) {
+          ledgerPlan.appendChild(makeFold("v6FoldAccManage", "💳 계좌 등록 · 관리 (추가 / 이름 수정 / 삭제)", accCards[0], false));
+        }
+        // [1] 카드·계좌별 월 실적 트래커 → 예산 계획
+        const perfSec = document.getElementById("v5CardPerfSection");
+        if (perfSec && ledgerPlan) {
+          ledgerPlan.appendChild(perfSec);
+        }
+        // 나머지(계좌별 사용 요약 · 계좌별 사용 내역 · 선택 계좌 급여월별 사용액) → 분석
+        [...ledgerAccounts.children].forEach((el) => {
+          if (ledgerAnalysis) ledgerAnalysis.appendChild(el);
+        });
+      }
+
+      if (ledgerSettings) {
+        const healthCard = document.getElementById("v5HealthCard");
+        if (healthCard && ledgerAnalysis) {
+          ledgerAnalysis.appendChild(makeFold("v6FoldHealth", "🩺 데이터 건강 체크", healthCard, false));
+        }
+        const memoSec = document.getElementById("settingsMemo")?.closest("section");
+        if (memoSec && ledgerHome) {
+          const memoFold = makeFold("v6FoldMemo", "📝 메모 (정산 · 카드 결제일 등)", memoSec, false);
+          memoFold.dataset.v4Lgrp = "records";
+          ledgerHome.appendChild(memoFold);
+        }
+        const holSec = document.getElementById("holidays")?.closest("section");
+        if (holSec && ledgerHome) {
+          const holFold = makeFold("v6FoldHolidays", "📅 공휴일 · 대체공휴일 관리 (급여일 자동 조정)", holSec, false);
+          holFold.dataset.v4Lgrp = "records";
+          ledgerHome.appendChild(holFold);
+        }
+        const backupSec = document.getElementById("backup")?.closest("section");
+        if (backupSec && ledgerAnalysis) {
+          ledgerAnalysis.appendChild(makeFold("v6FoldBackup", "💾 엑셀 내보내기 · 원본 백업 / 복원", backupSec, false));
+        }
+      }
+
       function makeSegBar(id, items, onPick) {
         const bar = document.createElement("div");
         bar.id = id;
@@ -11059,17 +11139,6 @@ const PRESETS = {
         });
         return bar;
       }
-
-      const lMoreBarAcc = makeSegBar("v4LMoreBarAcc", [
-        { id: "accounts", label: "계좌 관리" },
-        { id: "settings", label: "백업 · 설정" }
-      ], (sub) => { state.lMoreSub = sub; applyLedger(); });
-      const lMoreBarSet = makeSegBar("v4LMoreBarSet", [
-        { id: "accounts", label: "계좌 관리" },
-        { id: "settings", label: "백업 · 설정" }
-      ], (sub) => { state.lMoreSub = sub; applyLedger(); });
-      if (ledgerAccounts) ledgerAccounts.prepend(lMoreBarAcc);
-      if (ledgerSettings) ledgerSettings.prepend(lMoreBarSet);
 
       /* 4. Reorganize Invest cards cleanly (move real DOM nodes, keep ALL listeners!) */
       const divCard = document.getElementById("v3DividendCard");
@@ -11159,11 +11228,9 @@ const PRESETS = {
           ledgerPlan?.classList.add("active");
         } else if (state.lCat === "analysis") {
           ledgerAnalysis?.classList.add("active");
-        } else if (state.lCat === "more") {
-          syncSeg(lMoreBarAcc, state.lMoreSub);
-          syncSeg(lMoreBarSet, state.lMoreSub);
-          if (state.lMoreSub === "settings") ledgerSettings?.classList.add("active");
-          else ledgerAccounts?.classList.add("active");
+        } else {
+          state.lCat = "summary";
+          ledgerHome?.classList.add("active");
         }
         try { localStorage.setItem(L_TAB_KEY, state.lCat); } catch (e) {}
         if (typeof window.__v3Refresh === "function") window.__v3Refresh();
@@ -11244,14 +11311,25 @@ const PRESETS = {
           else if (target === "rules") { state.iCat = "setup"; state.iSetupSub = "rules"; }
           setTimeout(applyInvest, 0);
         }
-        const lv = e.target.closest("[data-lv], #homeGoPlanBtn");
+        const lv = e.target.closest("[data-lv], #homeGoPlanBtn, #planGoAccountsBtn");
         if (lv) {
-          const target = lv.id === "homeGoPlanBtn" ? "plan" : lv.dataset.lv;
+          const target = lv.id === "homeGoPlanBtn" ? "plan" : lv.id === "planGoAccountsBtn" ? "accounts" : lv.dataset.lv;
           if (target === "home") state.lCat = "summary";
           else if (target === "plan") state.lCat = "plan";
           else if (target === "analysis") state.lCat = "analysis";
-          else if (target === "accounts") { state.lCat = "more"; state.lMoreSub = "accounts"; }
-          else if (target === "settings") { state.lCat = "more"; state.lMoreSub = "settings"; }
+          else if (target === "accounts") {
+            state.lCat = "plan";
+            setTimeout(() => {
+              const fold = document.getElementById("v6FoldAccManage");
+              if (fold) { fold.open = true; fold.scrollIntoView({ behavior: "smooth", block: "start" }); }
+            }, 30);
+          } else if (target === "settings") {
+            state.lCat = "analysis";
+            setTimeout(() => {
+              const fold = document.getElementById("v6FoldBackup");
+              if (fold) { fold.open = true; fold.scrollIntoView({ behavior: "smooth", block: "start" }); }
+            }, 30);
+          }
           setTimeout(applyLedger, 0);
         }
       });
@@ -12087,8 +12165,5 @@ const PRESETS = {
       refreshV5();
     })();
   </script>
-</body>
-</html>
-
 </body>
 </html>
