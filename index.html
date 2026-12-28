@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>자산관리 허브 · Smart Finance v5</title>
+  <title>자산관리 허브 · Smart Finance v6</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
@@ -3482,6 +3482,114 @@ header { position: sticky; top: 0; z-index: 20;
     .v6-fold-body > .card > h2:first-child,
     .v6-fold-body > .card > .card-head:first-child h2 { font-size: 14px; }
 
+    /* =====================================================================
+       v6 CLEAN ANALYSIS TAB (4 Segmented Sub-tabs + Unified Period Filter)
+       ===================================================================== */
+    .v6-an-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .v6-an-top .v4-segbar { margin-bottom: 0 !important; }
+    .v6-an-kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 780px) { .v6-an-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .v6-cat-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 12px; align-items: start;
+    }
+    @media (max-width: 960px) { .v6-cat-grid { grid-template-columns: 1fr; } }
+    .v6-cat-grid > .card { margin-bottom: 0 !important; }
+    #analysisPieLegend .cat-btn { cursor: pointer !important; }
+    #analysisPieLegend .cat-btn.v6-cat-active {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    /* Personal Financial Statement (Balance Sheet) + Drill-down */
+    .bs-panel {
+      margin-top: 12px; padding: 14px;
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .bs-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .bs-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--text); }
+    .bs-ratios {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    @media (max-width: 720px) { .bs-ratios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .bs-ratio {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .bs-ratio .k { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .bs-ratio .v { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; }
+    .bs-ratio .s { font-size: 10px; color: var(--muted); margin-top: 1px; }
+    .bs-taccount {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+    }
+    @media (max-width: 760px) { .bs-taccount { grid-template-columns: 1fr; } }
+    .bs-side {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    }
+    .bs-side-title {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; font-size: 12.5px; font-weight: 800;
+      background: color-mix(in srgb, var(--accent) 12%, var(--panel-2));
+      border-bottom: 1px solid var(--line); color: var(--text);
+    }
+    .bs-side-title.right-side {
+      background: color-mix(in srgb, var(--ok) 12%, var(--panel-2));
+    }
+    .bs-line {
+      width: 100%; border: 0; border-bottom: 1px dashed var(--line);
+      background: transparent; color: var(--text); font-family: inherit;
+      padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; cursor: pointer; text-align: left; font-size: 12.5px;
+      transition: background 0.14s ease;
+    }
+    .bs-line:last-child { border-bottom: 0; }
+    .bs-line:hover { background: var(--panel-2); }
+    .bs-line.active {
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .bs-line.total {
+      background: var(--panel-2); font-weight: 900; cursor: default;
+      border-top: 1px solid var(--line); border-bottom: 0;
+    }
+    .bs-line .lbl { display: flex; flex-direction: column; gap: 1px; }
+    .bs-line .sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+    .bs-line .val { text-align: right; white-space: nowrap; }
+    .bs-line .val strong { font-size: 13px; }
+    .bs-line .pct { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+    .bs-drill-tabs {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-bottom: 9px;
+    }
+    .bs-drill-table {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+      overflow-x: auto;
+    }
+    .bs-drill-table table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .bs-drill-table th, .bs-drill-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap;
+    }
+    .bs-drill-table th {
+      background: var(--panel-2); color: var(--muted); font-size: 11px; font-weight: 700;
+    }
+    .bs-drill-table tr:last-child td { border-bottom: 0; }
+    .bs-drill-table td.right, .bs-drill-table th.right { text-align: right; }
+    .bs-row-sel { background: var(--accent-soft) !important; }
+    #awSnapRows tr[data-bs-month] { cursor: pointer; }
+    #awSnapRows tr[data-bs-month]:hover { background: var(--panel-2); }
+    html.v3-privacy .bs-mask { filter: blur(7px); user-select: none; }
+    html.v3-privacy .bs-mask:hover { filter: none; }
+
   </style>
 </head>
 <body>
@@ -3496,7 +3604,7 @@ header { position: sticky; top: 0; z-index: 20;
           </div>
           <div class="v2-brand-text">
             <h1>자산관리 허브</h1>
-            <span class="v2-ver">v5</span>
+            <span class="v2-ver">v6</span>
           </div>
         </div>
         <div class="head-tools">
@@ -5055,6 +5163,7 @@ header { position: sticky; top: 0; z-index: 20;
             <div class="aw-toggle" role="tablist" aria-label="순자산 추이 보기 기준">
               <button type="button" class="active" id="awSnapViewNet">순자산</button>
               <button type="button" id="awSnapViewParts">구성별</button>
+              <button type="button" id="awSnapViewBs">재무제표</button>
             </div>
             <button type="button" class="aw-btn" id="awTakeSnapBtn">이번 달 저장</button>
             <button type="button" class="aw-btn sec" id="awToggleSnapFormBtn">직접 추가</button>
@@ -5063,6 +5172,30 @@ header { position: sticky; top: 0; z-index: 20;
 
         <div class="aw-snap-legend" id="awSnapLegend"></div>
         <div class="aw-snap-chart" id="awSnapChart"></div>
+
+        <!-- Personal Financial Statement (Balance Sheet + Category Drill-down) -->
+        <div class="bs-panel" id="v6BsPanel">
+          <div class="bs-head">
+            <div>
+              <h3 id="v6BsTitle">개인 재무제표 · 대차대조표 (B/S)</h3>
+              <p class="v5-sub" id="v6BsSub">항목을 클릭하면 해당 자산·부채의 세부 종목과 계좌가 아래에 펼쳐집니다.</p>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="tag-muted" id="v6BsSrcBadge">실시간 기준</span>
+            </div>
+          </div>
+          <div class="bs-taccount" id="v6BsTAccount"></div>
+          <div class="bs-drill-tabs" id="v6BsDrillTabs">
+            <span style="font-size:11px;color:var(--muted);font-weight:700;margin-right:2px;">상세 내역</span>
+            <button type="button" class="v5-tag-chip active" data-bs-tab="all">전체</button>
+            <button type="button" class="v5-tag-chip" data-bs-tab="liquid">유동자산</button>
+            <button type="button" class="v5-tag-chip" data-bs-tab="savings">예적금·만기</button>
+            <button type="button" class="v5-tag-chip" data-bs-tab="invest">투자자산</button>
+            <button type="button" class="v5-tag-chip" data-bs-tab="shortDebt">단기부채</button>
+            <button type="button" class="v5-tag-chip" data-bs-tab="longDebt">장기부채</button>
+          </div>
+          <div class="bs-drill-table" id="v6BsDrillTable"></div>
+        </div>
 
         <form id="awSnapForm" class="aw-snap-form">
           <label>기준월
@@ -9271,7 +9404,8 @@ const PRESETS = {
               date: validDateStr(s.date) || `${s.month}-25`,
               cash, invest, debt, gross,
               netWorth: r1(gross - debt),
-              note: typeof s.note === "string" ? s.note.trim() : ""
+              note: typeof s.note === "string" ? s.note.trim() : "",
+              detail: s.detail && typeof s.detail === "object" ? s.detail : null
             });
           });
         }
@@ -9318,7 +9452,8 @@ const PRESETS = {
           debt: t.debtTotal,
           gross: t.grossTotal,
           netWorth: t.netWorth,
-          note: "25일 기준 자동 기록"
+          note: "25일 기준 자동 기록",
+          detail: captureBsDetail()
         });
         return true;
       }
@@ -9328,34 +9463,44 @@ const PRESETS = {
         const legend = $("awSnapLegend");
         $("awSnapViewNet").classList.toggle("active", snapViewMode === "net");
         $("awSnapViewParts").classList.toggle("active", snapViewMode === "parts");
+        $("awSnapViewBs")?.classList.toggle("active", snapViewMode === "bs");
 
-        const series = snapViewMode === "net"
+        const barSeries = [
+          { name: "현금", color: "#38bdf8", values: list.map((x) => Math.max(0, Number(x.cash) || 0)) },
+          { name: "투자", color: "#4f8cff", values: list.map((x) => Math.max(0, Number(x.invest) || 0)) },
+          { name: "부채", color: "#ef4444", values: list.map((x) => Math.max(0, Number(x.debt) || 0)) }
+        ];
+        const dotSeries = snapViewMode === "net"
           ? [
-              { name: "순자산", color: "#4f8cff", dash: "", values: list.map((x) => x.netWorth) },
-              { name: "총자산", color: "#34d399", dash: "5 4", values: list.map((x) => x.gross) }
+              { name: "총자산", color: "#34d399", dash: "4 3", values: list.map((x) => Number(x.gross) || 0) },
+              { name: "순자산", color: "#f59e0b", dash: "", values: list.map((x) => Number(x.netWorth) || 0) }
             ]
-          : [
-              { name: "현금", color: "#38bdf8", dash: "", values: list.map((x) => x.cash) },
-              { name: "투자", color: "#4f8cff", dash: "", values: list.map((x) => x.invest) },
-              { name: "부채", color: "#ef4444", dash: "4 3", values: list.map((x) => x.debt) }
-            ];
-        legend.innerHTML = series.map((s) => `<span><span style="color:${s.color};">●</span> ${s.name}</span>`).join("");
+          : [];
+
+        legend.innerHTML = [
+          ...barSeries.map((s) => `<span style="display:inline-flex;align-items:center;gap:5px;"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${s.color};flex-shrink:0;"></i>${s.name}</span>`),
+          ...dotSeries.map((s) => `<span style="display:inline-flex;align-items:center;gap:5px;"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${s.color};flex-shrink:0;"></i>${s.name}</span>`)
+        ].join("");
 
         if (!list.length) {
           box.innerHTML = `<div style="color:var(--muted);font-size:12px;text-align:center;padding:24px 8px;">아직 기록된 순자산 스냅샷이 없습니다. 매월 25일 이후 자동 기록되거나 우측 상단 <strong>이번 달 저장</strong>을 눌러 시작하세요.</div>`;
           return;
         }
-        const W = 680, H = 220, padL = 56, padR = 20, padT = 20, padB = 34;
+        const W = 680, H = 240, padL = 58, padR = 22, padT = 26, padB = 34;
         const innerW = W - padL - padR, innerH = H - padT - padB;
-        const allVals = series.flatMap((s) => s.values);
+        const allVals = [...barSeries.flatMap((s) => s.values), ...dotSeries.flatMap((s) => s.values)];
         let minV = Math.min(0, ...allVals);
-        let maxV = Math.max(...allVals);
-        if (maxV === minV) { maxV = minV + 100; }
-        else { const pad = (maxV - minV) * 0.14; maxV += pad; if (minV < 0) minV -= pad * 0.5; }
-        const x = (i) => list.length === 1 ? padL + innerW / 2 : padL + (i / (list.length - 1)) * innerW;
-        const y = (v) => padT + innerH - ((v - minV) / (maxV - minV)) * innerH;
+        let maxV = Math.max(10, ...allVals);
+        const pad = (maxV - minV) * 0.16;
+        maxV += pad;
+        if (minV < 0) minV -= pad * 0.4;
 
-        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 순자산 추이 그래프">`;
+        const slotW = innerW / list.length;
+        const cx = (i) => padL + slotW * i + slotW / 2;
+        const y = (v) => padT + innerH - ((v - minV) / (maxV - minV || 1)) * innerH;
+        const yZero = y(0);
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 순자산 추이 그래프" style="user-select:none;">`;
         for (let t = 0; t <= 4; t++) {
           const val = minV + ((maxV - minV) * t) / 4;
           const yy = y(val);
@@ -9363,23 +9508,257 @@ const PRESETS = {
           const lbl = Math.abs(val) >= 10000 ? `${(val / 10000).toFixed(1)}억` : `${Math.round(val).toLocaleString()}만`;
           svg += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" fill="#96a7ca" font-size="10">${lbl}</text>`;
         }
+        // Baseline
+        svg += `<line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>`;
+
         const labels = list.map((it) => it.month);
         const step = list.length > 8 ? Math.ceil(list.length / 8) : 1;
         labels.forEach((lbl, i) => {
           if (i % step === 0 || i === list.length - 1) {
-            svg += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" fill="#96a7ca" font-size="10">${lbl.slice(2)}</text>`;
+            svg += `<text x="${cx(i)}" y="${H - 12}" text-anchor="middle" fill="#96a7ca" font-size="10">${lbl.slice(2)}</text>`;
           }
         });
-        series.forEach((s) => {
+
+        // 1. Grouped Bars for 현금 / 투자 / 부채
+        const grpW = Math.min(72, slotW * 0.68);
+        const gap = 3;
+        const bw = Math.max(6, (grpW - gap * (barSeries.length - 1)) / barSeries.length);
+        list.forEach((item, i) => {
+          const startX = cx(i) - grpW / 2;
+          barSeries.forEach((s, bi) => {
+            const v = s.values[i];
+            const bx = startX + bi * (bw + gap);
+            const by = y(v);
+            const bh = Math.max(v > 0 ? 3 : 0, yZero - by);
+            if (bh > 0) {
+              svg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${s.color}" fill-opacity="0.82"><title>${esc(labels[i])} · ${esc(s.name)}: ${fmtMan(v)}</title></rect>`;
+              if (snapViewMode === "parts" && list.length <= 6 && v > 0) {
+                const vLbl = v >= 10000 ? `${(v / 10000).toFixed(1)}억` : `${Math.round(v).toLocaleString()}만`;
+                svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${Math.max(12, by - 4).toFixed(1)}" text-anchor="middle" fill="${s.color}" font-size="9" font-weight="700">${vLbl}</text>`;
+              }
+            }
+          });
+        });
+
+        // 2. Dot + Line overlay for 총자산 / 순자산
+        dotSeries.forEach((s) => {
           if (list.length > 1) {
-            const d = s.values.map((v, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(v)}`).join(" ");
-            svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}/>`;
+            const d = s.values.map((v, i) => `${i === 0 ? "M" : "L"} ${cx(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
+            svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}/>`;
           }
           s.values.forEach((v, i) => {
-            svg += `<circle cx="${x(i)}" cy="${y(v)}" r="4.2" fill="${s.color}" stroke="#0b101d" stroke-width="1.3"><title>${esc(labels[i])} · ${esc(s.name)}: ${fmtMan(v)}</title></circle>`;
+            const px = cx(i).toFixed(1), py = y(v).toFixed(1);
+            svg += `<circle cx="${px}" cy="${py}" r="5.5" fill="${s.color}" stroke="#0b101d" stroke-width="1.8"><title>${esc(labels[i])} · ${esc(s.name)}: ${fmtMan(v)}</title></circle>`;
+            if (list.length <= 6) {
+              const vLbl = Math.abs(v) >= 10000 ? `${(v / 10000).toFixed(1)}억` : `${Math.round(v).toLocaleString()}만`;
+              const dy = s.name === "총자산" ? -10 : -10;
+              // Avoid overlapping label when 총자산 == 순자산 (무차입)
+              if (!(s.name === "총자산" && Math.abs((dotSeries[1]?.values[i] ?? NaN) - v) < 0.1)) {
+                svg += `<text x="${px}" y="${Math.max(12, y(v) + dy).toFixed(1)}" text-anchor="middle" fill="${s.color}" font-size="9.5" font-weight="800">${esc(s.name)} ${vLbl}</text>`;
+              }
+            }
           });
         });
         box.innerHTML = svg + "</svg>";
+      }
+
+      let selectedBsMonth = "";
+      let activeBsTab = "all";
+
+      function captureBsDetail() {
+        const linked = readLinkedData();
+        const hold = readJson(HOLDINGS_KEY, { items: [] });
+        const todayD = kstNow();
+        const t0 = new Date(todayD.getFullYear(), todayD.getMonth(), todayD.getDate());
+        const isShortDebt = (d) => {
+          if (d.type === "카드할부") return true;
+          if (!validDateStr(d.maturity)) return false;
+          const [y, m, dd] = d.maturity.split("-").map(Number);
+          return Math.round((new Date(y, m - 1, dd) - t0) / 86400000) <= 365;
+        };
+
+        const liquidItems = [];
+        state.cashItems.filter((x) => ["입출금", "CMA", "현금"].includes(x.type)).forEach((x) => {
+          liquidItems.push({ name: x.name, type: x.type, sub: x.memo || "", amt: r1(x.amt), maturity: x.maturity || "" });
+        });
+        linked.brokerCashParts.forEach((p) => {
+          liquidItems.push({ name: `${p.label} 예수금`, type: "증권현금", sub: "투자 탭 연동", amt: r1(p.amt), maturity: "" });
+        });
+        linked.cashHoldings.forEach((it) => {
+          liquidItems.push({ name: it.name || it.ticker, type: "현금성 종목", sub: `${BROKER_LABELS[it.broker] || "직접"} · ${it.ticker || ""}`, amt: r1(Number(it.amt) || 0), maturity: "" });
+        });
+
+        const savingsItems = state.cashItems.filter((x) => !["입출금", "CMA", "현금"].includes(x.type)).map((x) => ({
+          name: x.name, type: x.type, sub: x.memo || "", amt: r1(x.amt), maturity: x.maturity || ""
+        }));
+
+        const investItems = [];
+        ((hold && Array.isArray(hold.items)) ? hold.items : []).filter((it) => it && it.bucket !== "cash" && (Number(it.amt) || 0) > 0).forEach((it) => {
+          const amt = r1(Number(it.amt) || 0);
+          const cost = r1(Number(it.costAmt) || 0);
+          investItems.push({
+            name: it.name || it.ticker,
+            ticker: it.ticker || "",
+            type: it.bucket === "commodity" ? "원자재" : (it.group || "주식"),
+            broker: BROKER_LABELS[it.broker] || "직접",
+            qty: Number(it.qty) || 0,
+            cost, amt,
+            pnl: cost > 0 ? r1(amt - cost) : null,
+            pnlPct: cost > 0 ? ((amt - cost) / cost) * 100 : null
+          });
+        });
+        if (linked.btc > 0) {
+          investItems.push({ name: "비트코인 (BTC)", ticker: "BTC", type: "가상자산", broker: "통합", qty: 0, cost: 0, amt: r1(linked.btc), pnl: null, pnlPct: null });
+        }
+        const itemizedStock = r1(investItems.filter((x) => x.type !== "원자재" && x.type !== "가상자산").reduce((s, x) => s + x.amt, 0));
+        if (linked.stock > itemizedStock + 0.5) {
+          investItems.push({ name: "기타 주식 (버킷 잔액)", ticker: "", type: "주식", broker: "통합", qty: 0, cost: 0, amt: r1(linked.stock - itemizedStock), pnl: null, pnlPct: null });
+        }
+        const itemizedComm = r1(investItems.filter((x) => x.type === "원자재").reduce((s, x) => s + x.amt, 0));
+        if (linked.commodity > itemizedComm + 0.5) {
+          investItems.push({ name: "기타 원자재 (버킷 잔액)", ticker: "", type: "원자재", broker: "통합", qty: 0, cost: 0, amt: r1(linked.commodity - itemizedComm), pnl: null, pnlPct: null });
+        }
+
+        const shortDebts = state.debts.filter(isShortDebt).map((d) => ({
+          name: d.name, type: d.type, rate: Number(d.rate) || 0, maturity: d.maturity || "", amt: r1(d.amt), sub: d.memo || ""
+        }));
+        const longDebts = state.debts.filter((d) => !isShortDebt(d)).map((d) => ({
+          name: d.name, type: d.type, rate: Number(d.rate) || 0, maturity: d.maturity || "", amt: r1(d.amt), sub: d.memo || ""
+        }));
+        return { liquidItems, savingsItems, investItems, shortDebts, longDebts };
+      }
+
+      function renderBalanceSheet() {
+        const panel = $("v6BsPanel");
+        const titleEl = $("v6BsTitle");
+        const badgeEl = $("v6BsSrcBadge");
+        const tAccEl = $("v6BsTAccount");
+        const tblEl = $("v6BsDrillTable");
+        if (!panel || !tAccEl || !tblEl) return;
+
+        const list = state.snapshots;
+        const k = kstNow();
+        const curYM = `${k.getFullYear()}-${String(k.getMonth() + 1).padStart(2, "0")}`;
+        const snapObj = selectedBsMonth ? list.find((x) => x.month === selectedBsMonth) : (list.length ? list[list.length - 1] : null);
+        const viewYM = snapObj ? snapObj.month : curYM;
+
+        let bsDetail = snapObj?.detail || null;
+        let srcLabel = "스냅샷 상세 기록";
+        if (!bsDetail && (!snapObj || snapObj.month === curYM || (list.length && snapObj.month === list[list.length - 1].month))) {
+          bsDetail = captureBsDetail();
+          srcLabel = "현재 실시간 연동";
+        } else if (!bsDetail) {
+          srcLabel = "과거 요약 스냅샷";
+        }
+
+        if (titleEl) titleEl.textContent = `개인 재무제표 · 대차대조표 (B/S) · ${viewYM}`;
+        if (badgeEl) badgeEl.textContent = srcLabel;
+
+        const sumAmt = (arr) => r1((arr || []).reduce((s, x) => s + Math.max(0, Number(x.amt) || 0), 0));
+        const liquidTot = bsDetail ? sumAmt(bsDetail.liquidItems) : r1(snapObj?.cash || 0);
+        const savingsTot = bsDetail ? sumAmt(bsDetail.savingsItems) : 0;
+        const investTot = bsDetail ? sumAmt(bsDetail.investItems) : r1(snapObj?.invest || 0);
+        const grossAssets = r1(liquidTot + savingsTot + investTot);
+        const shortDebtTot = bsDetail ? sumAmt(bsDetail.shortDebts) : 0;
+        const longDebtTot = bsDetail ? sumAmt(bsDetail.longDebts) : r1(snapObj?.debt || 0);
+        const totalDebt = r1(shortDebtTot + longDebtTot);
+        const equity = r1(grossAssets - totalDebt);
+
+        const eqRatio = grossAssets > 0 ? `${((equity / grossAssets) * 100).toFixed(1)}%` : "0.0%";
+        const pctOf = (v) => grossAssets > 0 ? `${((v / grossAssets) * 100).toFixed(1)}%` : "0.0%";
+
+        const mkLine = (tabKey, label, sub, val, pct) =>
+          `<button type="button" class="bs-line${activeBsTab === tabKey ? " active" : ""}" data-bs-tab="${tabKey}">
+            <span class="lbl"><strong>${label}</strong><span class="sub">${sub}</span></span>
+            <span class="val bs-mask"><strong>${fmtMan(val)}</strong><span class="pct">${pct}</span></span>
+          </button>`;
+
+        tAccEl.innerHTML = `
+          <div class="bs-side">
+            <div class="bs-side-title"><span>I. 자산 (Assets)</span><span class="bs-mask">${fmtMan(grossAssets)}</span></div>
+            ${mkLine("liquid", "1. 유동자산", `입출금·CMA·증권예수금 (${bsDetail ? bsDetail.liquidItems.length : 0}건)`, liquidTot, pctOf(liquidTot))}
+            ${mkLine("savings", "2. 예적금 · 만기자산", `예적금·청약·기타 (${bsDetail ? bsDetail.savingsItems.length : 0}건)`, savingsTot, pctOf(savingsTot))}
+            ${mkLine("invest", "3. 투자자산", `주식·원자재·코인 (${bsDetail ? bsDetail.investItems.length : 0}건)`, investTot, pctOf(investTot))}
+            <div class="bs-line total"><span>자산 총계</span><span class="bs-mask">${fmtMan(grossAssets)}</span></div>
+          </div>
+          <div class="bs-side">
+            <div class="bs-side-title right-side"><span>II. 부채 + III. 자본</span><span class="bs-mask">${fmtMan(grossAssets)}</span></div>
+            ${mkLine("shortDebt", "1. 단기부채 (1년 이내)", `카드할부·단기만기 (${bsDetail ? bsDetail.shortDebts.length : 0}건)`, shortDebtTot, pctOf(shortDebtTot))}
+            ${mkLine("longDebt", "2. 장기부채", `주담대·전세·신용 등 (${bsDetail ? bsDetail.longDebts.length : 0}건)`, longDebtTot, pctOf(longDebtTot))}
+            <div class="bs-line" style="cursor:default;background:color-mix(in srgb,var(--ok) 7%,transparent);">
+              <span class="lbl"><strong>III. 자본 (순자산)</strong><span class="sub">총자산 − 총부채</span></span>
+              <span class="val bs-mask"><strong class="pos">${fmtMan(equity)}</strong><span class="pct">${eqRatio}</span></span>
+            </div>
+            <div class="bs-line total"><span>부채 · 자본 총계</span><span class="bs-mask">${fmtMan(r1(totalDebt + equity))}</span></div>
+          </div>`;
+
+        document.querySelectorAll("#v6BsDrillTabs [data-bs-tab]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.bsTab === activeBsTab);
+        });
+
+        if (!bsDetail) {
+          tblEl.innerHTML = `<div class="v3-empty" style="border:0;">과거 스냅샷(${esc(viewYM)})은 총액(현금/투자/부채)만 저장되어 있습니다. 이번 달부터는 <strong>저장·갱신</strong> 시 항목별 상세 내역이 함께 기록됩니다.</div>`;
+          return;
+        }
+
+        const rows = [];
+        const addCash = (arr, grp) => arr.forEach((x) => rows.push({
+          grp, name: x.name, meta: `${x.type}${x.maturity ? ` · 만기 ${x.maturity}` : ""}`,
+          qty: "—", cost: "—", amt: x.amt, pnlHtml: `<span style="color:var(--muted);">—</span>`, share: pctOf(x.amt)
+        }));
+        if (activeBsTab === "all" || activeBsTab === "liquid") addCash(bsDetail.liquidItems, "유동자산");
+        if (activeBsTab === "all" || activeBsTab === "savings") addCash(bsDetail.savingsItems, "예적금·만기");
+        if (activeBsTab === "all" || activeBsTab === "invest") {
+          bsDetail.investItems.slice().sort((a, b) => b.amt - a.amt).forEach((x) => {
+            const pCls = x.pnl > 0 ? "pos" : x.pnl < 0 ? "neg" : "";
+            const pTxt = x.pnl !== null ? `${x.pnl > 0 ? "+" : ""}${x.pnl.toLocaleString()}만 (${x.pnl > 0 ? "+" : ""}${x.pnlPct.toFixed(1)}%)` : "—";
+            rows.push({
+              grp: "투자자산",
+              name: `${x.name}${x.ticker && x.name !== x.ticker ? ` (${x.ticker})` : ""}`,
+              meta: `${x.broker} · ${x.type}`,
+              qty: x.qty > 0 ? `${x.qty.toLocaleString()}주` : "—",
+              cost: x.cost > 0 ? `${x.cost.toLocaleString()}만` : "—",
+              amt: x.amt,
+              pnlHtml: `<span class="${pCls}">${pTxt}</span>`,
+              share: pctOf(x.amt)
+            });
+          });
+        }
+        const addDebt = (arr, grp) => arr.forEach((d) => rows.push({
+          grp, name: d.name,
+          meta: `${d.type}${d.rate > 0 ? ` · 연 ${d.rate}%` : ""}${d.maturity ? ` · 만기 ${d.maturity}` : ""}`,
+          qty: "—", cost: "—", amt: -Math.abs(d.amt),
+          pnlHtml: `<span class="neg">부채</span>`,
+          share: grossAssets > 0 ? `${((d.amt / grossAssets) * 100).toFixed(1)}%` : "—"
+        }));
+        if (activeBsTab === "all" || activeBsTab === "shortDebt") addDebt(bsDetail.shortDebts, "단기부채");
+        if (activeBsTab === "all" || activeBsTab === "longDebt") addDebt(bsDetail.longDebts, "장기부채");
+
+        if (!rows.length) {
+          tblEl.innerHTML = `<div class="v3-empty" style="border:0;">이 항목에 해당하는 자산·부채가 없습니다.</div>`;
+          return;
+        }
+        tblEl.innerHTML = `<table>
+          <thead>
+            <tr>
+              <th>분류</th><th>항목명</th><th>상세 (증권사·유형·만기)</th>
+              <th class="right">수량</th><th class="right">매입원가</th>
+              <th class="right">평가/잔액</th><th class="right">손익/구분</th><th class="right">자산 대비</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `<tr>
+              <td><span class="tag-muted" style="padding:1px 6px;font-size:10px;">${esc(r.grp)}</span></td>
+              <td><strong>${esc(r.name)}</strong></td>
+              <td style="color:var(--muted);font-size:11px;">${esc(r.meta)}</td>
+              <td class="right bs-mask">${esc(r.qty)}</td>
+              <td class="right bs-mask">${esc(r.cost)}</td>
+              <td class="right bs-mask ${r.amt < 0 ? "neg" : ""}"><strong>${fmtMan(r.amt)}</strong></td>
+              <td class="right bs-mask">${r.pnlHtml}</td>
+              <td class="right" style="color:var(--muted);">${esc(r.share)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>`;
       }
 
       function renderSnapshots() {
@@ -9387,9 +9766,10 @@ const PRESETS = {
         const k = kstNow();
         const curYM = `${k.getFullYear()}-${String(k.getMonth() + 1).padStart(2, "0")}`;
         const hasCur = list.some((x) => x.month === curYM);
-        $("awSnapMeta").textContent = `총 ${list.length}개월 기록됨 · 매달 25일 이후 자동 기록 (${hasCur ? `${curYM} 완료` : `${curYM} 대기 중`})`;
+        $("awSnapMeta").textContent = `총 ${list.length}개월 기록됨 · 매달 25일 이후 자동 기록 (${hasCur ? `${curYM} 완료` : `${curYM} 대기 중`}) · 행 클릭 시 해당 월 재무제표 조회`;
         $("awTakeSnapBtn").textContent = hasCur ? "이번 달 갱신" : "이번 달 저장";
         renderSnapChart(list);
+        renderBalanceSheet();
 
         const rowsEl = $("awSnapRows");
         if (!list.length) {
@@ -9397,6 +9777,7 @@ const PRESETS = {
           return;
         }
         const desc = list.slice().reverse();
+        const activeYM = selectedBsMonth || (list.length ? list[list.length - 1].month : "");
         rowsEl.innerHTML = desc.map((item, idx) => {
           const prev = desc[idx + 1];
           let diffHtml = `<span style="color:var(--muted);">—</span>`;
@@ -9407,8 +9788,8 @@ const PRESETS = {
             const pctStr = prev.netWorth !== 0 ? ` (${sign}${((diff / Math.abs(prev.netWorth)) * 100).toFixed(1)}%)` : "";
             diffHtml = `<span class="${cls}">${sign}${diff.toLocaleString()}만${pctStr}</span>`;
           }
-          return `<tr>
-            <td><strong>${esc(item.month)}</strong></td>
+          return `<tr data-bs-month="${esc(item.month)}" class="${item.month === activeYM ? "bs-row-sel" : ""}">
+            <td><strong>${esc(item.month)}</strong>${item.detail ? ` <span class="tag-muted" style="padding:0 5px;font-size:9px;">B/S</span>` : ""}</td>
             <td style="color:var(--muted);">${esc(item.date)}${item.note ? `<div style="font-size:10px;">${esc(item.note)}</div>` : ""}</td>
             <td class="right"><strong>${fmtMan(item.netWorth)}</strong></td>
             <td class="right">${fmtMan(item.gross)}</td>
@@ -9609,21 +9990,46 @@ const PRESETS = {
         const accTab = document.querySelector('nav [data-iv="accounts"]');
         if (accTab) accTab.click();
       });
-      $("awSnapViewNet").addEventListener("click", () => { snapViewMode = "net"; renderSnapshots(); });
-      $("awSnapViewParts").addEventListener("click", () => { snapViewMode = "parts"; renderSnapshots(); });
+      $("awSnapViewNet").addEventListener("click", () => {
+        snapViewMode = "net";
+        $("awSnapChart").hidden = false;
+        $("awSnapLegend").hidden = false;
+        renderSnapshots();
+      });
+      $("awSnapViewParts").addEventListener("click", () => {
+        snapViewMode = "parts";
+        $("awSnapChart").hidden = false;
+        $("awSnapLegend").hidden = false;
+        renderSnapshots();
+      });
+      $("awSnapViewBs")?.addEventListener("click", () => {
+        snapViewMode = "bs";
+        $("awSnapChart").hidden = true;
+        $("awSnapLegend").hidden = true;
+        $("v6BsPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        renderSnapshots();
+      });
+      $("v6BsPanel")?.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-bs-tab]");
+        if (!t) return;
+        activeBsTab = t.dataset.bsTab;
+        renderBalanceSheet();
+      });
       $("awTakeSnapBtn").addEventListener("click", () => {
         const k = kstNow();
         const ym = `${k.getFullYear()}-${String(k.getMonth() + 1).padStart(2, "0")}`;
         const exists = state.snapshots.some((x) => x.month === ym);
-        if (exists && !confirm(`${ym} 순자산 스냅샷이 이미 있습니다. 현재 금액으로 덮어쓸까요?`)) return;
+        if (exists && !confirm(`${ym} 순자산 스냅샷이 이미 있습니다. 현재 금액 및 재무제표 상세 내역으로 덮어쓸까요?`)) return;
         const t = computeTotals();
         upsertSnap({
           month: ym, date: kstDateStr(k),
           cash: t.cashTotal, invest: t.investTotal, debt: t.debtTotal,
-          gross: t.grossTotal, netWorth: t.netWorth, note: "수동 저장"
+          gross: t.grossTotal, netWorth: t.netWorth, note: "수동 저장",
+          detail: captureBsDetail()
         });
+        selectedBsMonth = ym;
         renderSnapshots();
-        toast(`${ym} 순자산 스냅샷을 저장했습니다.`);
+        toast(`${ym} 순자산 스냅샷(재무제표 포함)을 저장했습니다.`);
       });
       $("awToggleSnapFormBtn").addEventListener("click", () => {
         const form = $("awSnapForm");
@@ -9656,12 +10062,20 @@ const PRESETS = {
       });
       $("awSnapRows").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-aw-snapdel]");
-        if (!btn) return;
-        const ym = btn.dataset.awSnapdel;
-        if (!confirm(`${ym} 순자산 스냅샷을 삭제할까요?`)) return;
-        state.snapshots = state.snapshots.filter((x) => x.month !== ym);
-        save(); renderSnapshots();
-        toast(`${ym} 스냅샷을 삭제했습니다.`);
+        if (btn) {
+          const ym = btn.dataset.awSnapdel;
+          if (!confirm(`${ym} 순자산 스냅샷을 삭제할까요?`)) return;
+          state.snapshots = state.snapshots.filter((x) => x.month !== ym);
+          if (selectedBsMonth === ym) selectedBsMonth = "";
+          save(); renderSnapshots();
+          toast(`${ym} 스냅샷을 삭제했습니다.`);
+          return;
+        }
+        const row = e.target.closest("tr[data-bs-month]");
+        if (row) {
+          selectedBsMonth = row.dataset.bsMonth;
+          renderSnapshots();
+        }
       });
       $("awCashForm").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -12163,6 +12577,320 @@ const PRESETS = {
       });
 
       refreshV5();
+    })();
+  </script>
+
+  <!-- v6 Clean Analysis Tab Redesign (4 Sub-tabs · Unified Filter · KPI Summary · Donut↔Trend Link) -->
+  <script>
+    (function () {
+      const AN_TAB_KEY = "am_v6_an_tab_v1";
+      const analysisPane = document.getElementById("ledger-view-analysis");
+      if (!analysisPane) return;
+
+      const $ = (id) => document.getElementById(id);
+      const fmtWon = (n) => `${Math.round(Number(n) || 0).toLocaleString()}원`;
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+      let activeSub = "trend";
+      let unifiedPreset = "all";
+      try {
+        const s = localStorage.getItem(AN_TAB_KEY);
+        if (s && ["trend", "category", "account", "wrap"].includes(s)) activeSub = s;
+      } catch (e) {}
+
+      // Grab existing cards (already reorganized by v4 controller)
+      const wrapCard = $("v5AnnualWrapCard");
+      const monthlyCard = $("monthlyChart")?.closest("section");
+      const catTrendCard = $("categoryChart")?.closest("section");
+      const catPieCard = $("analysisPie")?.closest("section");
+      const yearCard = $("yearTotalRows")?.closest("section");
+      const accSummaryCard = $("accountSummaryRows")?.closest("section");
+      const accDetailCard = $("accountRows")?.closest("section");
+      const accMonthCard = $("accountMonthRows")?.closest("section");
+      const healthFold = $("v6FoldHealth");
+      const backupFold = $("v6FoldBackup");
+
+      // Hide old duplicate per-card date bars cleanly (replaced by unified top bar)
+      [monthlyCard, catPieCard, accSummaryCard].forEach((c) => {
+        const bar = c?.querySelector(".v5-date-bar");
+        if (bar) bar.classList.add("v4-hidden");
+      });
+
+      // Build top segmented sub-tabs
+      const topRow = document.createElement("div");
+      topRow.className = "v6-an-top";
+      const segBar = document.createElement("div");
+      segBar.id = "v6AnSegBar";
+      segBar.className = "v4-segbar";
+      segBar.setAttribute("role", "tablist");
+      segBar.innerHTML = [
+        ["trend", "추이"],
+        ["category", "카테고리"],
+        ["account", "계좌별"],
+        ["wrap", "결산 · 백업"]
+      ].map(([id, label]) => `<button type="button" data-an-sub="${id}">${label}</button>`).join("");
+      topRow.appendChild(segBar);
+
+      // Build single Unified Period Bar
+      const uniBar = document.createElement("div");
+      uniBar.id = "v6AnUnifiedBar";
+      uniBar.className = "v5-date-bar";
+      uniBar.style.marginBottom = "12px";
+      uniBar.innerHTML = `
+        <div class="v5-date-presets" id="v6UniPresets">
+          <span style="font-size:11px;color:var(--muted);font-weight:700;margin-right:2px;">통합 기간</span>
+          <button type="button" class="v5-tag-chip active" data-uni="all">전체</button>
+          <button type="button" class="v5-tag-chip" data-uni="this">이번 급여월</button>
+          <button type="button" class="v5-tag-chip" data-uni="year">올해</button>
+          <button type="button" class="v5-tag-chip" data-uni="6">6개월</button>
+          <button type="button" class="v5-tag-chip" data-uni="12">12개월</button>
+        </div>
+        <div class="v5-date-inputs">
+          <input id="v6UniStart" type="month" min="1900-02" max="9998-12" aria-label="통합 분석 시작월" />
+          <span>~</span>
+          <input id="v6UniEnd" type="month" min="1900-02" max="9998-12" aria-label="통합 분석 종료월" />
+        </div>`;
+
+      // Build 4-card Analysis Summary KPI strip (shown on 추이)
+      const kpiStrip = document.createElement("div");
+      kpiStrip.id = "v6AnKpis";
+      kpiStrip.className = "v6-an-kpis";
+
+      // Build 2-column Category Grid (Donut left + Trend right)
+      const catGrid = document.createElement("div");
+      catGrid.id = "v6AnCatGrid";
+      catGrid.className = "v6-cat-grid";
+      if (catPieCard) catGrid.appendChild(catPieCard);
+      if (catTrendCard) catGrid.appendChild(catTrendCard);
+
+      // Wrap monthly detail table inside a slim collapsible fold (Chart first!)
+      function wrapTableInFold(cardEl, tbodyId, foldId, label) {
+        const tbody = $(tbodyId);
+        const tw = tbody?.closest(".table-wrap");
+        if (!cardEl || !tw) return;
+        const det = document.createElement("details");
+        det.id = foldId;
+        det.className = "v6-fold";
+        det.style.marginTop = "12px";
+        det.style.marginBottom = "0";
+        det.innerHTML = `<summary><span>${label}</span></summary>`;
+        const body = document.createElement("div");
+        body.className = "v6-fold-body";
+        body.style.padding = "6px";
+        tw.parentNode.insertBefore(det, tw);
+        body.appendChild(tw);
+        det.appendChild(body);
+      }
+      wrapTableInFold(monthlyCard, "monthlyRows", "v6FoldMonthlyTbl", "상세 급여월별 표 보기");
+      wrapTableInFold(accMonthCard, "accountMonthRows", "v6FoldAccMonthTbl", "선택 계좌 · 급여월별 표 보기");
+
+      // Assign sub-tab groups cleanly
+      const subGroups = {
+        trend: [kpiStrip, monthlyCard, yearCard].filter(Boolean),
+        category: [catGrid],
+        account: [accSummaryCard, accDetailCard, accMonthCard].filter(Boolean),
+        wrap: [wrapCard, healthFold, backupFold].filter(Boolean)
+      };
+
+      // Place top chrome + rearranged blocks cleanly
+      analysisPane.prepend(uniBar);
+      analysisPane.prepend(topRow);
+      if (monthlyCard) analysisPane.insertBefore(kpiStrip, monthlyCard);
+      if (monthlyCard && monthlyCard.nextSibling) analysisPane.insertBefore(catGrid, monthlyCard.nextSibling);
+      else analysisPane.appendChild(catGrid);
+
+      // Default health & backup folds open inside their own dedicated 결산·백업 sub-tab
+      if (healthFold) healthFold.open = true;
+      if (backupFold) backupFold.open = true;
+
+      function syncKpis() {
+        const api = window.__v3LedgerAPI;
+        if (!api) return;
+        const st = api.getState();
+        const aM = $("analysisStartMonth")?.value || "";
+        const bM = $("analysisEndMonth")?.value || "";
+        const entries = st.db.entries || [];
+        const rows = [...($("monthlyRows")?.querySelectorAll("tr") || [])];
+
+        // Compute stats directly from entries inside selected month range
+        const inRangeMonths = [];
+        if (aM && bM && aM <= bM) {
+          let cur = aM;
+          let guard = 0;
+          while (cur <= bM && guard < 240) {
+            inRangeMonths.push(cur);
+            const [y, m] = cur.split("-").map(Number);
+            const next = new Date(y, m, 1);
+            cur = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`;
+            guard++;
+          }
+        }
+        const monthTotals = [];
+        const catTotals = {};
+        let saveSum = 0, saveCount = 0;
+        inRangeMonths.forEach((ym) => {
+          // Match entries by pay-period approx (use table row text if present for exactness)
+          const r = rows.find((tr) => tr.children[0]?.textContent.trim() === ym);
+          if (r) {
+            const parseWon = (s) => {
+              const t = String(s || "").replace(/[^0-9-]/g, "");
+              return t && t !== "-" ? Number(t) : null;
+            };
+            const exp = parseWon(r.children[2]?.textContent) || 0;
+            const sav = parseWon(r.children[5]?.textContent);
+            if (exp > 0) monthTotals.push({ ym, exp });
+            if (sav !== null) { saveSum += sav; saveCount++; }
+          }
+        });
+        const cs = $("catStartDate")?.value || "";
+        const ce = $("catEndDate")?.value || "";
+        entries.filter((e) => e.type !== "settlement" && (!cs || e.date >= cs) && (!ce || e.date <= ce)).forEach((e) => {
+          catTotals[e.category] = (catTotals[e.category] || 0) + e.amount;
+        });
+        const avgExp = monthTotals.length ? monthTotals.reduce((s, x) => s + x.exp, 0) / monthTotals.length : 0;
+        const avgSave = saveCount ? saveSum / saveCount : null;
+        const peak = monthTotals.slice().sort((a, b) => b.exp - a.exp)[0];
+        const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
+
+        kpiStrip.innerHTML = [
+          { k: "월평균 지출", v: monthTotals.length ? fmtWon(avgExp) : "0원", s: `기록 ${monthTotals.length}개월 기준`, cls: "" },
+          { k: "월평균 저축", v: avgSave !== null ? fmtWon(avgSave) : "미입력", s: saveCount ? `급여 입력 ${saveCount}개월` : "월급 입력 시 계산", cls: avgSave !== null && avgSave >= 0 ? "ok" : "" },
+          { k: "최고 지출 월", v: peak ? peak.ym : "—", s: peak ? fmtWon(peak.exp) : "데이터 대기", cls: "" },
+          { k: "TOP 1 카테고리", v: topCat ? topCat[0] : "—", s: topCat ? fmtWon(topCat[1]) : "선택 기간 합계", cls: "accent" }
+        ].map((b) => `<div class="v3-flow-box ${b.cls}"><div class="k">${esc(b.k)}</div><div class="v v5-mask">${esc(b.v)}</div><div class="s v5-mask">${esc(b.s)}</div></div>`).join("");
+      }
+
+      function highlightActiveCatLegend() {
+        const curCat = $("categorySelect")?.value || "";
+        document.querySelectorAll("#analysisPieLegend .cat-btn").forEach((el) => {
+          const name = el.querySelector("strong")?.textContent?.trim() || "";
+          el.classList.toggle("v6-cat-active", Boolean(curCat && name === curCat));
+        });
+      }
+
+      function applySubTab() {
+        segBar.querySelectorAll("[data-an-sub]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.anSub === activeSub);
+        });
+        uniBar.classList.toggle("v4-hidden", activeSub === "wrap");
+        Object.entries(subGroups).forEach(([k, els]) => {
+          els.forEach((el) => el.classList.toggle("v4-hidden", k !== activeSub));
+        });
+        try { localStorage.setItem(AN_TAB_KEY, activeSub); } catch (e) {}
+        syncKpis();
+        highlightActiveCatLegend();
+      }
+
+      function syncUniInputsFromUnderlying() {
+        const a = $("analysisStartMonth")?.value || "";
+        const b = $("analysisEndMonth")?.value || "";
+        if ($("v6UniStart")) $("v6UniStart").value = a;
+        if ($("v6UniEnd")) $("v6UniEnd").value = b;
+        uniBar.querySelectorAll("[data-uni]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.uni === unifiedPreset);
+        });
+      }
+
+      function lastDayOfMonth(ym) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "";
+        const [y, m] = ym.split("-").map(Number);
+        const last = new Date(y, m, 0).getDate();
+        return `${ym}-${String(last).padStart(2, "0")}`;
+      }
+
+      function applyUnifiedPreset(mode) {
+        unifiedPreset = mode;
+        const mapAnalysis = { all: "analysisRangeAll", this: "analysisRangeThis", year: "analysisRangeYear", "6": "analysisRange6", "12": "analysisRange12" };
+        const mapAccount = { all: "accountRangeAll", this: "accountRangeThis", year: "accountRangeYear", "6": "accountRange6", "12": "accountRange12" };
+        $(mapAnalysis[mode])?.click();
+        $(mapAccount[mode])?.click();
+
+        const api = window.__v3LedgerAPI;
+        if (api) {
+          const st = api.getState();
+          if (mode === "all") {
+            $("catStartDate").value = "";
+            $("catEndDate").value = "";
+          } else if (mode === "this") {
+            $("catStartDate").value = st.period.start;
+            $("catEndDate").value = st.period.end;
+          } else if (mode === "year") {
+            const y = st.today.slice(0, 4);
+            $("catStartDate").value = `${y}-01-01`;
+            $("catEndDate").value = `${y}-12-31`;
+          } else {
+            const aM = $("analysisStartMonth").value;
+            const bM = $("analysisEndMonth").value;
+            $("catStartDate").value = aM ? `${aM}-01` : "";
+            $("catEndDate").value = bM ? lastDayOfMonth(bM) : "";
+          }
+          $("catStartDate")?.dispatchEvent(new Event("change"));
+        }
+        syncUniInputsFromUnderlying();
+        syncKpis();
+        highlightActiveCatLegend();
+      }
+
+      segBar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-an-sub]");
+        if (b) { activeSub = b.dataset.anSub; applySubTab(); }
+      });
+      $("v6UniPresets")?.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-uni]");
+        if (b) applyUnifiedPreset(b.dataset.uni);
+      });
+      ["v6UniStart", "v6UniEnd"].forEach((id) => {
+        $(id)?.addEventListener("change", () => {
+          unifiedPreset = "";
+          const a = $("v6UniStart").value;
+          const b = $("v6UniEnd").value;
+          if (a) { $("analysisStartMonth").value = a; $("accountStartMonth").value = a; $("catStartDate").value = `${a}-01`; }
+          if (b) { $("analysisEndMonth").value = b; $("accountEndMonth").value = b; $("catEndDate").value = lastDayOfMonth(b); }
+          $("analysisStartMonth")?.dispatchEvent(new Event("change"));
+          $("accountStartMonth")?.dispatchEvent(new Event("change"));
+          $("catEndDate")?.dispatchEvent(new Event("change"));
+          syncUniInputsFromUnderlying();
+          syncKpis();
+          highlightActiveCatLegend();
+        });
+      });
+
+      // Donut legend ↔ Trend chart 1-click live link!
+      $("analysisPieLegend")?.addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-btn");
+        if (!btn) return;
+        const catName = btn.querySelector("strong")?.textContent?.trim();
+        const sel = $("categorySelect");
+        if (catName && sel && [...sel.options].some((o) => o.value === catName)) {
+          sel.value = catName;
+          sel.dispatchEvent(new Event("change"));
+          highlightActiveCatLegend();
+        }
+      });
+      $("categorySelect")?.addEventListener("change", highlightActiveCatLegend);
+
+      // Hook into global refresh
+      const prevV3Refresh = window.__v3Refresh;
+      window.__v3Refresh = function () {
+        if (typeof prevV3Refresh === "function") prevV3Refresh();
+        syncUniInputsFromUnderlying();
+        syncKpis();
+        highlightActiveCatLegend();
+      };
+
+      syncUniInputsFromUnderlying();
+      applySubTab();
+
+      // Reorder 자산 → 요약 to natural flow: 현재(KPI·구성) → 과거 추이(스냅샷) → 목표(마일스톤) → 미래 시뮬(What-if)
+      const assetsPane = $("app-assets");
+      const awGoals = $("v3GoalsCard");
+      const awWhatIf = $("v5WhatIfCard");
+      const awSnapSec = $("awSnapChart")?.closest("section");
+      if (assetsPane && awSnapSec && awGoals && awWhatIf) {
+        assetsPane.insertBefore(awSnapSec, awGoals);
+        awSnapSec.after(awGoals);
+        awGoals.after(awWhatIf);
+      }
     })();
   </script>
 </body>
