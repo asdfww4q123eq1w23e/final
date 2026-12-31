@@ -1711,20 +1711,44 @@ header { position: sticky; top: 0; z-index: 20;
       .v2-context-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     }
 
-    /* Smooth View Entrance (single-shot explicit trigger across all workspaces & sub-tabs) */
+    /* Smooth View Entrance (recommended combo: workspace Soft Cross-Scale 0.34s + sub-tab Directional Slide 0.32s) */
     @keyframes v2FadeUp {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes v2SoftScale {
+      from { opacity: 0; transform: scale(0.985); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes v2SlideFromRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes v2SlideFromLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
     }
     @keyframes pfCardReveal {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     .v2-tab-enter {
-      animation: v2FadeUp 0.24s cubic-bezier(.16, 1, .3, 1) both;
+      animation: v2SoftScale 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: center top;
+    }
+    .v2-tab-enter.dir-next {
+      animation: v2SlideFromRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .v2-tab-enter.dir-prev {
+      animation: v2SlideFromLeft 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    main.wrap {
+      overflow-x: clip;
     }
     @media (prefers-reduced-motion: reduce) {
-      .v2-tab-enter {
+      .v2-tab-enter,
+      .v2-tab-enter.dir-next,
+      .v2-tab-enter.dir-prev {
         animation: none !important;
       }
     }
@@ -4773,7 +4797,7 @@ header { position: sticky; top: 0; z-index: 20;
       grid-template-columns: 100% 100% !important;
       width: 100% !important;
       align-items: start !important;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
       will-change: transform;
     }
     .inv-ho-slide-track.is-detail {
@@ -7327,11 +7351,11 @@ header { position: sticky; top: 0; z-index: 20;
     }
     .modal-backdrop.open {
       display: flex;
-      animation: v2BackdropIn 0.2s ease both;
+      animation: v2BackdropIn 0.4s ease both;
     }
     .modal-backdrop.open > .cloud-modal {
       box-sizing: border-box !important;
-      animation: v2ModalSlideUp 0.28s cubic-bezier(.16, 1, .3, 1) both;
+      animation: v2ModalSlideUp 0.48s cubic-bezier(.16, 1, .3, 1) both;
       will-change: transform, opacity;
     }
     .modal-backdrop .cloud-modal *,
@@ -7366,7 +7390,7 @@ header { position: sticky; top: 0; z-index: 20;
         border-radius: 20px 20px 0 0 !important;
         border-bottom: 0 !important;
         padding: 12px 16px calc(20px + env(safe-area-inset-bottom)) !important;
-        animation: v2SheetSlideUp 0.3s cubic-bezier(.16, 1, .3, 1) both;
+        animation: v2SheetSlideUp 0.5s cubic-bezier(.16, 1, .3, 1) both;
       }
       .modal-backdrop .cloud-modal-head {
         position: sticky !important;
@@ -7447,6 +7471,35 @@ header { position: sticky; top: 0; z-index: 20;
     #app-invest #view-accounts > .queue-head:first-child {
       display: none !important;
     }
+    /* What-if 연도별 클릭 상세 안내 바 */
+    #v5WiChart .wi-hint {
+      font-size: 11px; color: var(--muted); font-weight: 600;
+    }
+    #v5WiChart .wi-year-bar {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
+      margin: 8px 0 4px; padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+      font-size: 12px; font-variant-numeric: tabular-nums;
+      animation: v2FadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #v5WiChart .wi-year-bar[hidden] { display: none !important; }
+    #v5WiChart .wi-year-items {
+      display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; color: var(--muted); flex: 1 1 auto; min-width: 0;
+    }
+    #v5WiChart .wi-year-items strong { color: var(--text); font-weight: 800; }
+    #v5WiChart .wi-year-title {
+      font-weight: 800; color: var(--accent); white-space: nowrap;
+    }
+    #v5WiChart .wi-year-close {
+      border: 0; background: transparent; color: var(--muted); font-size: 15px; font-weight: 700;
+      cursor: pointer; padding: 0 4px; line-height: 1.2; flex: 0 0 auto;
+    }
+    #v5WiChart .wi-year-close:hover { color: var(--text); }
+    #v5WiChart .wi-col-hit { cursor: pointer; }
+    #v5WiChart .wi-col-hit:hover rect.wi-col-bg { fill: color-mix(in srgb, var(--accent) 7%, transparent); }
+
     @media (prefers-reduced-motion: reduce) {
       .modal-backdrop.open,
       .modal-backdrop.open > .cloud-modal {
@@ -9746,7 +9799,7 @@ header { position: sticky; top: 0; z-index: 20;
         const o = opts || {};
         const target = Number(targetVal) || 0;
         const key = o.key || el.id || "";
-        const duration = Number(o.duration) || 520;
+        const duration = Number(o.duration) || 720;
         const force = Boolean(o.force);
         const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (key) {
@@ -9809,12 +9862,12 @@ header { position: sticky; top: 0; z-index: 20;
           if (body) {
             body.animate(
               [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }],
-              { duration: 160, easing: "ease-out" }
+              { duration: 360, easing: "ease-out" }
             );
           }
           const anim = details.animate(
             { height: [`${startH}px`, `${endH}px`] },
-            { duration: 220, easing: "cubic-bezier(.4, 0, .2, 1)" }
+            { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)" }
           );
           details.__foldAnim = anim;
           anim.onfinish = () => {
@@ -9833,12 +9886,12 @@ header { position: sticky; top: 0; z-index: 20;
           if (body) {
             body.animate(
               [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "translateY(0)" }],
-              { duration: 240, easing: "cubic-bezier(.16, 1, .3, 1)" }
+              { duration: 440, easing: "cubic-bezier(.16, 1, .3, 1)" }
             );
           }
           const anim = details.animate(
             { height: [`${startH}px`, `${endH}px`] },
-            { duration: 260, easing: "cubic-bezier(.16, 1, .3, 1)" }
+            { duration: 460, easing: "cubic-bezier(.16, 1, .3, 1)" }
           );
           details.__foldAnim = anim;
           anim.onfinish = () => {
@@ -17207,20 +17260,22 @@ const PRESETS = {
       try { savedTheme = localStorage.getItem(THEME_KEY) || "carbon"; } catch (e) {}
       applyTheme(savedTheme);
 
-      window.__v2ReplayEnter = function (els) {
+      window.__v2ReplayEnter = function (els, dir) {
+        const dirCls = dir === "next" ? "dir-next" : (dir === "prev" ? "dir-prev" : "");
         (els || []).forEach((el) => {
           if (!el || el.hidden) return;
-          el.classList.remove("v2-tab-enter");
+          el.classList.remove("v2-tab-enter", "dir-next", "dir-prev");
           void el.offsetWidth;
           el.classList.add("v2-tab-enter");
+          if (dirCls) el.classList.add(dirCls);
           clearTimeout(el.__v2AnimTimer);
           const onEnd = () => {
-            el.classList.remove("v2-tab-enter");
+            el.classList.remove("v2-tab-enter", "dir-next", "dir-prev");
             el.removeEventListener("animationend", onEnd);
             clearTimeout(el.__v2AnimTimer);
           };
           el.addEventListener("animationend", onEnd);
-          el.__v2AnimTimer = setTimeout(onEnd, 320);
+          el.__v2AnimTimer = setTimeout(onEnd, 660);
         });
       };
       function switchAppMode(mode) {
@@ -17263,10 +17318,13 @@ const PRESETS = {
         if (m === "assets" && typeof window.__renderAssetsHub === "function") {
           window.__renderAssetsHub();
         }
-        if (activePane) window.__v2ReplayEnter([activePane]);
+        if (activePane) window.__v2ReplayEnter([activePane], "scale");
         if (typeof window.__v2ReplayCounters === "function") {
           const pfx = m === "ledger" ? "ledger_" : (m === "invest" ? "inv_" : "aw_");
-          window.__v2ReplayCounters(pfx);
+          clearTimeout(window.__v2CuDelayTimer);
+          window.__v2CuDelayTimer = setTimeout(() => {
+            window.__v2ReplayCounters(pfx);
+          }, 160);
         }
         window.__v2SwitchingMode = false;
         try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
@@ -17987,8 +18045,13 @@ const PRESETS = {
         else if (step === 2) track.classList.add("is-step-2");
       }
 
+      const AW_TAB_ORDER = ["all", "bs", "cash", "debt", "whatif"];
       function applySubView(v) {
-        activeSubView = ["all", "bs", "cash", "debt", "whatif"].includes(v) ? v : "all";
+        const nextView = AW_TAB_ORDER.includes(v) ? v : "all";
+        const prevIdx = AW_TAB_ORDER.indexOf(activeSubView);
+        const nextIdx = AW_TAB_ORDER.indexOf(nextView);
+        const dir = prevIdx === -1 || prevIdx === nextIdx ? "scale" : (nextIdx > prevIdx ? "next" : "prev");
+        activeSubView = nextView;
         document.querySelectorAll("[data-av]").forEach((b) => {
           b.classList.toggle("active", b.dataset.av === activeSubView);
         });
@@ -18000,7 +18063,7 @@ const PRESETS = {
           if (show) shown.push(sec);
         });
         if (!window.__v2SwitchingMode && typeof window.__v2ReplayEnter === "function") {
-          window.__v2ReplayEnter(shown);
+          window.__v2ReplayEnter(shown, dir);
         }
         if (activeSubView !== "all") {
           setAwSlideStep(0);
@@ -20161,7 +20224,15 @@ const PRESETS = {
         bar.querySelectorAll("[data-seg]").forEach((b) => b.classList.toggle("active", b.dataset.seg === activeId));
       }
 
+      const V4_L_ORDER = ["summary", "records", "plan", "analysis"];
+      const V4_I_ORDER = ["overview", "portfolio", "invest", "setup"];
+      let lastLCat = state.lCat;
+      let lastICat = state.iCat;
       function applyLedger() {
+        const prevIdx = V4_L_ORDER.indexOf(lastLCat);
+        const nextIdx = V4_L_ORDER.indexOf(state.lCat);
+        const dir = prevIdx === -1 || nextIdx === -1 || prevIdx === nextIdx ? "scale" : (nextIdx > prevIdx ? "next" : "prev");
+        lastLCat = state.lCat;
         document.querySelectorAll("[data-v4-l]").forEach((b) => b.classList.toggle("active", b.dataset.v4L === state.lCat));
         const views = [ledgerHome, ledgerPlan, ledgerAnalysis, ledgerAccounts, ledgerSettings].filter(Boolean);
         views.forEach((v) => v.classList.remove("active"));
@@ -20186,13 +20257,17 @@ const PRESETS = {
           ledgerHome?.classList.add("active");
         }
         if (!window.__v2SwitchingMode && typeof window.__v2ReplayEnter === "function") {
-          window.__v2ReplayEnter(animTargets);
+          window.__v2ReplayEnter(animTargets, dir);
         }
         try { localStorage.setItem(L_TAB_KEY, state.lCat); } catch (e) {}
         if (typeof window.__v3Refresh === "function") window.__v3Refresh();
       }
 
       function applyInvest() {
+        const prevIdx = V4_I_ORDER.indexOf(lastICat);
+        const nextIdx = V4_I_ORDER.indexOf(state.iCat);
+        const dir = prevIdx === -1 || nextIdx === -1 || prevIdx === nextIdx ? "scale" : (nextIdx > prevIdx ? "next" : "prev");
+        lastICat = state.iCat;
         document.querySelectorAll("[data-v4-i]").forEach((b) => b.classList.toggle("active", b.dataset.v4I === state.iCat));
         const views = [viewHome, viewDca, viewAccounts, viewRules, viewSettings].filter(Boolean);
         views.forEach((v) => v.classList.remove("active"));
@@ -20233,7 +20308,7 @@ const PRESETS = {
           }
         }
         if (!window.__v2SwitchingMode && typeof window.__v2ReplayEnter === "function") {
-          window.__v2ReplayEnter(animTargets);
+          window.__v2ReplayEnter(animTargets, dir);
         }
         try { localStorage.setItem(I_TAB_KEY, state.iCat); } catch (e) {}
         if (typeof window.__v3Refresh === "function") window.__v3Refresh();
@@ -20625,6 +20700,7 @@ const PRESETS = {
       }
 
       /* #4 What-If Compounding & Goal Accelerator Simulator */
+      let wiSelectedYear = null;
       function renderWhatIf() {
         const kpisEl = $("v5WiKpis");
         const chartEl = $("v5WiChart");
@@ -20694,21 +20770,77 @@ const PRESETS = {
           const y = yOf(v).toFixed(1);
           return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${padL - 6}" y="${Number(y) + 3}" text-anchor="end" fill="var(--muted)" font-size="10">${v >= 10000 ? (v / 10000).toFixed(1) + "억" : v.toLocaleString() + "만"}</text>`;
         }).join("");
-        const xLabels = plusPts.filter((_, i) => years <= 10 || i % 2 === 0 || i === years).map((p) =>
-          `<text x="${xOf(p.y).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="var(--muted)" font-size="10">${p.y}년</text>`
-        ).join("");
-        chartEl.innerHTML = `<div class="v3-chart-legend">
-            <span><span style="color:var(--ok);">●</span> 절약+적립 복리</span>
-            <span><span style="color:var(--accent);">●</span> 기본 적립 복리</span>
-            <span><span style="color:var(--warn);">●</span> 누적 납입원금</span>
+        const baseYearNum = new Date().getFullYear();
+        if (wiSelectedYear !== null && (wiSelectedYear < 0 || wiSelectedYear > years)) {
+          wiSelectedYear = null;
+        }
+        const xLabels = plusPts.filter((_, i) => years <= 10 || i % 2 === 0 || i === years || i === wiSelectedYear).map((p) => {
+          const active = p.y === wiSelectedYear;
+          return `<text x="${xOf(p.y).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="${active ? "var(--accent)" : "var(--muted)"}" font-size="10" font-weight="${active ? "800" : "600"}">${p.y}년</text>`;
+        }).join("");
+        const colW = (W - padL - padR) / Math.max(1, years);
+        const hitRects = plusPts.map((p) => {
+          const rx = Math.max(0, xOf(p.y) - colW / 2);
+          const rw = Math.min(W, rx + colW) - rx;
+          const active = p.y === wiSelectedYear;
+          return `<g class="wi-col-hit" data-wi-yr="${p.y}">
+            <rect class="wi-col-bg" x="${rx.toFixed(1)}" y="${padT}" width="${rw.toFixed(1)}" height="${(H - padT - padB).toFixed(1)}" fill="${active ? "color-mix(in srgb, var(--accent) 9%, transparent)" : "transparent"}"></rect>
+          </g>`;
+        }).join("");
+        let markerSvg = "";
+        let detailHtml = `<div class="wi-year-bar" id="v5WiYearBar" hidden></div>`;
+        if (wiSelectedYear !== null && plusPts[wiSelectedYear] && basePts[wiSelectedYear]) {
+          const pp = plusPts[wiSelectedYear];
+          const bp = basePts[wiSelectedYear];
+          const mx = xOf(pp.y).toFixed(1);
+          const profit = r1(pp.total - pp.principal);
+          const diff = r1(pp.total - bp.total);
+          markerSvg = `<line x1="${mx}" y1="${padT}" x2="${mx}" y2="${H - padB}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="${mx}" cy="${yOf(pp.principal).toFixed(1)}" r="4" fill="var(--warn)" stroke="var(--panel)" stroke-width="1.5"/>
+            <circle cx="${mx}" cy="${yOf(bp.total).toFixed(1)}" r="4.2" fill="var(--accent)" stroke="var(--panel)" stroke-width="1.5"/>
+            <circle cx="${mx}" cy="${yOf(pp.total).toFixed(1)}" r="4.8" fill="var(--ok)" stroke="var(--panel)" stroke-width="1.6"/>`;
+          detailHtml = `<div class="wi-year-bar" id="v5WiYearBar">
+            <div class="wi-year-items">
+              <span class="wi-year-title">${pp.y === 0 ? "현재" : `${pp.y}년 후`} (${baseYearNum + pp.y}년)</span>
+              <span><span style="color:var(--ok);">●</span> 절약+적립 <strong class="v5-mask">${fmtMan(pp.total)}</strong></span>
+              <span><span style="color:var(--accent);">●</span> 기본 <strong class="v5-mask">${fmtMan(bp.total)}</strong></span>
+              <span><span style="color:var(--warn);">●</span> 원금 <strong class="v5-mask">${fmtMan(pp.principal)}</strong></span>
+              <span>복리 수익 <strong class="v5-mask" style="color:${profit >= 0 ? "var(--ok)" : "var(--bad)"};">${profit >= 0 ? "+" : ""}${fmtMan(profit)}</strong></span>
+              ${diff > 0 ? `<span>추가 효과 <strong class="v5-mask" style="color:var(--accent);">+${fmtMan(diff)}</strong></span>` : ""}
+            </div>
+            <button type="button" class="wi-year-close" id="v5WiYearCloseBtn" aria-label="연도 선택 닫기">×</button>
+          </div>`;
+        }
+        chartEl.innerHTML = `<div class="v3-chart-legend" style="justify-content:space-between;align-items:center;">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+              <span><span style="color:var(--ok);">●</span> 절약+적립 복리</span>
+              <span><span style="color:var(--accent);">●</span> 기본 적립 복리</span>
+              <span><span style="color:var(--warn);">●</span> 누적 납입원금</span>
+            </div>
+            <span class="wi-hint">연도를 눌러 금액 확인</span>
           </div>
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+          ${detailHtml}
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;" role="img" aria-label="What-if 연도별 자산 복리 추이 그래프">
             ${yTicks}
-            <polyline points="${line(plusPts, "principal")}" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4"/>
-            <polyline points="${line(basePts, "total")}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-            <polyline points="${line(plusPts, "total")}" fill="none" stroke="var(--ok)" stroke-width="2.6"/>
+            ${hitRects}
+            <polyline points="${line(plusPts, "principal")}" fill="none" stroke="var(--warn)" stroke-width="1.8" stroke-dasharray="5 4" style="pointer-events:none;"/>
+            <polyline points="${line(basePts, "total")}" fill="none" stroke="var(--accent)" stroke-width="2.2" style="pointer-events:none;"/>
+            <polyline points="${line(plusPts, "total")}" fill="none" stroke="var(--ok)" stroke-width="2.6" style="pointer-events:none;"/>
+            ${markerSvg}
             ${xLabels}
           </svg>`;
+
+        chartEl.querySelectorAll("[data-wi-yr]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const yr = Number(el.dataset.wiYr);
+            wiSelectedYear = wiSelectedYear === yr ? null : yr;
+            renderWhatIf();
+          });
+        });
+        $("v5WiYearCloseBtn")?.addEventListener("click", () => {
+          wiSelectedYear = null;
+          renderWhatIf();
+        });
       }
 
       /* #5 DRIP Snowball 10-Year Projection */
@@ -21969,3 +22101,4 @@ const PRESETS = {
   </script>
 </body>
 </html>
+
