@@ -6973,11 +6973,14 @@ header { position: sticky; top: 0; z-index: 20;
     #app-ledger .plan-acc-input-wrap {
       width: auto !important;
       display: inline-flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
       align-items: center !important;
       justify-content: flex-end !important;
-      gap: 6px !important;
+      gap: 8px !important;
       flex-shrink: 0 !important;
       white-space: nowrap;
+      margin: 0 !important;
     }
     #app-ledger .plan-acc-input-wrap > span:first-child {
       font-size: 11px;
@@ -7307,6 +7310,148 @@ header { position: sticky; top: 0; z-index: 20;
       }
       .inv-ho-card { padding: 16px 12px !important; }
       #app-invest #view-home > .card { margin-bottom: 0 !important; }
+    }
+
+    /* ===== v59: Modal Slide-Up Motion + Accordion Fold Motion + Invest Analysis Header ===== */
+    @keyframes v2BackdropIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes v2ModalSlideUp {
+      from { opacity: 0; transform: translateY(28px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes v2SheetSlideUp {
+      from { opacity: 0; transform: translateY(100%); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: v2BackdropIn 0.2s ease both;
+    }
+    .modal-backdrop.open > .cloud-modal {
+      box-sizing: border-box !important;
+      animation: v2ModalSlideUp 0.28s cubic-bezier(.16, 1, .3, 1) both;
+      will-change: transform, opacity;
+    }
+    .modal-backdrop .cloud-modal *,
+    .modal-backdrop .cloud-modal *::before,
+    .modal-backdrop .cloud-modal *::after {
+      box-sizing: border-box;
+    }
+    .modal-backdrop .cloud-modal input,
+    .modal-backdrop .cloud-modal select,
+    .modal-backdrop .cloud-modal textarea {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    @media (max-width: 720px) {
+      .modal-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      .modal-backdrop.open > .cloud-modal {
+        box-sizing: border-box !important;
+        max-width: 100vw !important;
+        width: 100% !important;
+        max-height: 86vh !important;
+        max-height: 86dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        border-radius: 20px 20px 0 0 !important;
+        border-bottom: 0 !important;
+        padding: 12px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+        animation: v2SheetSlideUp 0.3s cubic-bezier(.16, 1, .3, 1) both;
+      }
+      .modal-backdrop .cloud-modal-head {
+        position: sticky !important;
+        top: -12px !important;
+        z-index: 4 !important;
+        background: var(--panel) !important;
+        margin: -12px -16px 12px !important;
+        padding: 12px 16px !important;
+        border-bottom: 1px solid var(--line) !important;
+      }
+      /* #calEntryModal 모바일 2열 컴팩트 그리드 (360px/390px에서 저장 버튼까지 한 화면 표시) */
+      #calEntryModal #entryForm.form-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px 12px !important;
+      }
+      #calEntryModal #entryForm.form-grid > label {
+        gap: 4px !important;
+        font-size: 11px !important;
+        min-width: 0 !important;
+      }
+      #calEntryModal #entryForm.form-grid > label.full,
+      #calEntryModal #entryForm.form-grid > .full {
+        grid-column: 1 / -1 !important;
+      }
+      #calEntryModal #entryForm.form-grid input,
+      #calEntryModal #entryForm.form-grid select {
+        min-height: 40px !important;
+        height: 40px !important;
+        padding: 8px 10px !important;
+        font-size: 13.5px !important;
+        border-radius: 10px !important;
+      }
+      #calEntryModal #entryForm.form-grid input[type="date"] {
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        padding-right: 6px !important;
+      }
+      #calEntryModal #receivedAmountField,
+      #calEntryModal #receivedDateField {
+        margin-top: 4px !important;
+        padding-top: 8px !important;
+        border-top: 1px dashed var(--line) !important;
+      }
+      #calEntryModal #submitEntry {
+        min-height: 44px !important;
+        font-size: 14px !important;
+        border-radius: 12px !important;
+      }
+      /* 월급 추가 / 고정비 추가 모바일 간격 최적화 */
+      #planSalaryModal .plan-modal-form,
+      #planFixedModal .plan-modal-form {
+        gap: 8px !important;
+      }
+      #planSalaryModal .plan-modal-form input,
+      #planFixedModal .plan-modal-form input,
+      #planFixedModal .plan-modal-form select {
+        min-height: 40px !important;
+        padding: 8px 10px !important;
+        font-size: 14px !important;
+      }
+      #planSalaryModal .plan-modal-actions,
+      #planFixedModal .plan-modal-actions {
+        margin-top: 8px !important;
+      }
+    }
+    /* Accordion fold visual polish */
+    .v6-fold > summary {
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .v6-fold > summary::after {
+      transition: color 0.18s ease, transform 0.22s ease;
+    }
+    .v6-fold.is-animating {
+      overflow: hidden !important;
+    }
+    /* 투자 → 분석 상단 '투자 분석 · 사용자 입력값' 라인 숨김 */
+    #app-invest #view-accounts > .queue-head:first-child {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .modal-backdrop.open,
+      .modal-backdrop.open > .cloud-modal {
+        animation: none !important;
+      }
     }
 
   </style>
@@ -9592,6 +9737,123 @@ header { position: sticky; top: 0; z-index: 20;
     </div>
   </div>
 
+  <script>
+    /* ===== Global KPI Count-Up Engine & Smooth Accordion Controller (loaded first) ===== */
+    (function () {
+      window.__v2CountState = window.__v2CountState || {};
+      window.__v2CountUp = function (el, targetVal, fmtFn, opts) {
+        if (!el) return;
+        const o = opts || {};
+        const target = Number(targetVal) || 0;
+        const key = o.key || el.id || "";
+        const duration = Number(o.duration) || 520;
+        const force = Boolean(o.force);
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (key) {
+          window.__v2CountState[key] = { el, target, fmtFn };
+        }
+        const prev = el.dataset.cuVal !== undefined ? Number(el.dataset.cuVal) : NaN;
+        if (el.__cuRaf) {
+          cancelAnimationFrame(el.__cuRaf);
+          el.__cuRaf = 0;
+        }
+        const from = force ? 0 : (Number.isFinite(prev) ? prev : 0);
+        el.dataset.cuVal = String(target);
+        if (reduced || (!force && Number.isFinite(prev) && Math.abs(prev - target) < 1e-6) || (target === 0 && from === 0)) {
+          el.textContent = fmtFn(target);
+          return;
+        }
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = from + (target - from) * eased;
+          el.textContent = p >= 1 ? fmtFn(target) : fmtFn(cur);
+          if (p < 1) {
+            el.__cuRaf = requestAnimationFrame(step);
+          } else {
+            el.__cuRaf = 0;
+          }
+        };
+        el.__cuRaf = requestAnimationFrame(step);
+      };
+      window.__v2ReplayCounters = function (prefix) {
+        const st = window.__v2CountState || {};
+        Object.entries(st).forEach(([k, info]) => {
+          if (prefix && !k.startsWith(prefix)) return;
+          if (info && info.el && info.fmtFn) {
+            window.__v2CountUp(info.el, info.target, info.fmtFn, { key: k, force: true });
+          }
+        });
+      };
+
+      // Smooth height + opacity accordion for all <details class="v6-fold">
+      const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.addEventListener("click", (e) => {
+        const summary = e.target.closest("details.v6-fold > summary");
+        if (!summary) return;
+        if (e.target.closest("button, a, input, select, label")) return;
+        const details = summary.parentElement;
+        if (!details || reduced() || typeof details.animate !== "function") return;
+        e.preventDefault();
+        if (details.__foldAnim) {
+          details.__foldAnim.cancel();
+          details.__foldAnim = null;
+        }
+        const isOpen = details.open;
+        const body = details.querySelector(".v6-fold-body");
+        details.classList.add("is-animating");
+        const startH = details.offsetHeight;
+        if (isOpen) {
+          const endH = summary.offsetHeight;
+          if (body) {
+            body.animate(
+              [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }],
+              { duration: 160, easing: "ease-out" }
+            );
+          }
+          const anim = details.animate(
+            { height: [`${startH}px`, `${endH}px`] },
+            { duration: 220, easing: "cubic-bezier(.4, 0, .2, 1)" }
+          );
+          details.__foldAnim = anim;
+          anim.onfinish = () => {
+            details.open = false;
+            details.style.height = "";
+            details.classList.remove("is-animating");
+            details.__foldAnim = null;
+          };
+          anim.oncancel = () => {
+            details.style.height = "";
+            details.classList.remove("is-animating");
+          };
+        } else {
+          details.open = true;
+          const endH = details.scrollHeight;
+          if (body) {
+            body.animate(
+              [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "translateY(0)" }],
+              { duration: 240, easing: "cubic-bezier(.16, 1, .3, 1)" }
+            );
+          }
+          const anim = details.animate(
+            { height: [`${startH}px`, `${endH}px`] },
+            { duration: 260, easing: "cubic-bezier(.16, 1, .3, 1)" }
+          );
+          details.__foldAnim = anim;
+          anim.onfinish = () => {
+            details.style.height = "";
+            details.classList.remove("is-animating");
+            details.__foldAnim = null;
+          };
+          anim.oncancel = () => {
+            details.style.height = "";
+            details.classList.remove("is-animating");
+          };
+        }
+      });
+    })();
+  </script>
   <script src="./data.js"></script>
   <script>
 "use strict";
@@ -10112,13 +10374,32 @@ const PRESETS = {
       }
       if (!histTipScrollBound) {
         histTipScrollBound = true;
-        window.addEventListener("scroll", hideHistTipGlobal, true);
+        window.addEventListener("scroll", () => {
+          if (!window.__histTipLocked) hideHistTipGlobal();
+        }, true);
+        document.addEventListener("click", (e) => {
+          if (!window.__histTipLocked) return;
+          if (e.target && e.target.closest && e.target.closest(".hist-seg")) return;
+          window.__histTipLocked = null;
+          document.querySelectorAll("svg.has-seg-hover").forEach((sv) => {
+            sv.classList.remove("has-seg-hover");
+            sv.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+          });
+          hideHistTipGlobal();
+        });
       }
       return tip;
     }
     function hideHistTipGlobal() {
       const tip = document.getElementById("histFloatTip");
       if (tip) tip.hidden = true;
+    }
+    function segClientPos(evt, seg) {
+      if (evt && Number.isFinite(evt.clientX) && Number.isFinite(evt.clientY) && (evt.clientX !== 0 || evt.clientY !== 0)) {
+        return { clientX: evt.clientX, clientY: evt.clientY };
+      }
+      const r = seg.getBoundingClientRect();
+      return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
     }
     function fmtCheon(manVal) {
       const v = (Number(manVal) || 0) / 1000;
@@ -10365,13 +10646,23 @@ const PRESETS = {
 
       box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 480)}px;" role="img" aria-label="월별 자산 비중 및 목표 비중 100% 백분위 그래프">${grids}${cols}</svg>`;
 
+      window.__histTipLocked = null;
       const wtSvgEl = box.querySelector("svg");
       const clearWtSegFocus = () => {
+        if (window.__histTipLocked) return;
         if (wtSvgEl) {
           wtSvgEl.classList.remove("has-seg-hover");
           wtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
         }
         hideHistTipGlobal();
+      };
+      const applyWtSegFocus = (seg, info, evt) => {
+        if (wtSvgEl) {
+          wtSvgEl.classList.add("has-seg-hover");
+          wtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+        }
+        seg.classList.add("is-seg-active");
+        if (info.key !== "__MISSING__") showHistSegTip(segClientPos(evt, seg), info);
       };
       const readSegInfo = (segEl) => ({
         month: segEl.dataset.segM,
@@ -10387,18 +10678,31 @@ const PRESETS = {
 
       box.querySelectorAll(".hist-seg").forEach((seg) => {
         const info = readSegInfo(seg);
+        const lockKey = `wt|${info.month}|${info.kind}|${info.key}`;
         seg.addEventListener("mouseenter", (evt) => {
-          if (wtSvgEl) {
-            wtSvgEl.classList.add("has-seg-hover");
-            wtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
-          }
-          seg.classList.add("is-seg-active");
-          if (info.key !== "__MISSING__") showHistSegTip(evt, info);
+          if (window.__histTipLocked) return;
+          applyWtSegFocus(seg, info, evt);
         });
         seg.addEventListener("mousemove", (evt) => {
+          if (window.__histTipLocked) return;
           if (info.key !== "__MISSING__") showHistSegTip(evt, info);
         });
         seg.addEventListener("mouseleave", clearWtSegFocus);
+        seg.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          if (info.key === "__MISSING__") return;
+          if (window.__histTipLocked === lockKey) {
+            window.__histTipLocked = null;
+            clearWtSegFocus();
+          } else {
+            document.querySelectorAll("svg.has-seg-hover").forEach((sv) => {
+              sv.classList.remove("has-seg-hover");
+              sv.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+            });
+            window.__histTipLocked = lockKey;
+            applyWtSegFocus(seg, info, evt);
+          }
+        });
       });
       if (wtSvgEl) wtSvgEl.addEventListener("mouseleave", clearWtSegFocus);
 
@@ -10559,12 +10863,22 @@ const PRESETS = {
       box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 480)}px;" role="img" aria-label="월별 실제 및 목표 자산 금액 누적 막대 그래프 (단위: 천만)">${grids}${cols}${princLine}</svg>`;
 
       const amtSvgEl = box.querySelector("svg");
+      window.__histTipLocked = null;
       const clearAmtSegFocus = () => {
+        if (window.__histTipLocked) return;
         if (amtSvgEl) {
           amtSvgEl.classList.remove("has-seg-hover");
           amtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
         }
         hideHistTipGlobal();
+      };
+      const applyAmtSegFocus = (seg, info, evt) => {
+        if (amtSvgEl) {
+          amtSvgEl.classList.add("has-seg-hover");
+          amtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+        }
+        seg.classList.add("is-seg-active");
+        showHistSegTip(segClientPos(evt, seg), info);
       };
       const readAmtSegInfo = (segEl) => ({
         month: segEl.dataset.segM,
@@ -10581,18 +10895,30 @@ const PRESETS = {
 
       box.querySelectorAll(".hist-seg").forEach((seg) => {
         const info = readAmtSegInfo(seg);
+        const lockKey = `amt|${info.month}|${info.kind}|${info.key}`;
         seg.addEventListener("mouseenter", (evt) => {
-          if (amtSvgEl) {
-            amtSvgEl.classList.add("has-seg-hover");
-            amtSvgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
-          }
-          seg.classList.add("is-seg-active");
-          showHistSegTip(evt, info);
+          if (window.__histTipLocked) return;
+          applyAmtSegFocus(seg, info, evt);
         });
         seg.addEventListener("mousemove", (evt) => {
+          if (window.__histTipLocked) return;
           showHistSegTip(evt, info);
         });
         seg.addEventListener("mouseleave", clearAmtSegFocus);
+        seg.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          if (window.__histTipLocked === lockKey) {
+            window.__histTipLocked = null;
+            clearAmtSegFocus();
+          } else {
+            document.querySelectorAll("svg.has-seg-hover").forEach((sv) => {
+              sv.classList.remove("has-seg-hover");
+              sv.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+            });
+            window.__histTipLocked = lockKey;
+            applyAmtSegFocus(seg, info, evt);
+          }
+        });
       });
       if (amtSvgEl) amtSvgEl.addEventListener("mouseleave", clearAmtSegFocus);
 
@@ -11868,16 +12194,28 @@ const PRESETS = {
         });
       }
 
-      // Home execution queue
+      // Home execution queue (with smooth number count-up)
+      const fmtBuyMan = (n) => `${Number(n || 0).toFixed(1)}만 원`;
+      const cuFn = window.__v2CountUp;
       document.getElementById("qBuyTitle").textContent = `1. 주식 적립식 집행 (SCHD ${d.ratio.schdPct} : QLD ${d.ratio.qldPct})`;
-      document.getElementById("qBuy").textContent = `${d.totalBuy.toFixed(1)}만 원`;
+      const qBuyEl = document.getElementById("qBuy");
+      if (qBuyEl) {
+        if (typeof cuFn === "function") cuFn(qBuyEl, d.totalBuy, fmtBuyMan, { key: "inv_buy_total" });
+        else qBuyEl.textContent = fmtBuyMan(d.totalBuy);
+      }
       document.getElementById("qBuySub").textContent = `SCHD ${d.schdBuy.toFixed(1)}만 · QLD ${d.qldBuy.toFixed(1)}만`;
       const qSchdEl = document.getElementById("qSchdBuyCard");
       const qQldEl = document.getElementById("qQldBuyCard");
       const qSchdWaitEl = document.getElementById("qSchdWaitBadge");
       const qQldWaitEl = document.getElementById("qQldWaitBadge");
-      if (qSchdEl) qSchdEl.textContent = `${d.schdBuy.toFixed(1)}만 원`;
-      if (qQldEl) qQldEl.textContent = `${d.qldBuy.toFixed(1)}만 원`;
+      if (qSchdEl) {
+        if (typeof cuFn === "function") cuFn(qSchdEl, d.schdBuy, fmtBuyMan, { key: "inv_schd_buy" });
+        else qSchdEl.textContent = fmtBuyMan(d.schdBuy);
+      }
+      if (qQldEl) {
+        if (typeof cuFn === "function") cuFn(qQldEl, d.qldBuy, fmtBuyMan, { key: "inv_qld_buy" });
+        else qQldEl.textContent = fmtBuyMan(d.qldBuy);
+      }
       if (qSchdWaitEl) {
         qSchdWaitEl.hidden = !(d.schdWait > 0);
         if (d.schdWait > 0) qSchdWaitEl.textContent = `대기 +${d.schdWait.toFixed(1)}만`;
@@ -12225,19 +12563,41 @@ const PRESETS = {
         }
 
         let hoLockedKey = null;
-        const bindHoMain = (container) => {
+        const bindHoMain = (container, isDonut) => {
           container.querySelectorAll("[data-ho-key]").forEach((el) => {
             el.addEventListener("mouseenter", () => setHoFocus(el.dataset.hoKey));
-            el.addEventListener("click", () => {
-              if (openHoDetail(el.dataset.hoKey)) return;
-              hoLockedKey = hoLockedKey === el.dataset.hoKey ? null : el.dataset.hoKey;
+            el.addEventListener("click", (evt) => {
+              evt.stopPropagation();
+              const k = el.dataset.hoKey;
+              const hit = rows.find((x) => x.key === k);
+              if (isDonut && hit && hit.hasSub) {
+                if (hoLockedKey === k) {
+                  hoLockedKey = null;
+                  setHoFocus(null);
+                  openHoDetail(k);
+                } else {
+                  hoLockedKey = k;
+                  setHoFocus(k);
+                }
+                return;
+              }
+              if (openHoDetail(k)) return;
+              hoLockedKey = hoLockedKey === k ? null : k;
               setHoFocus(hoLockedKey);
             });
           });
+          if (isDonut) {
+            container.onclick = (evt) => {
+              if (!evt.target.closest("[data-ho-key]")) {
+                hoLockedKey = null;
+                setHoFocus(null);
+              }
+            };
+          }
           container.onmouseleave = () => setHoFocus(hoLockedKey);
         };
-        bindHoMain(hoDonut);
-        bindHoMain(hoList);
+        bindHoMain(hoDonut, true);
+        bindHoMain(hoList, false);
 
         if (hoState.detailBucket) {
           renderHoDetail(hoState.detailBucket);
@@ -14059,14 +14419,18 @@ const PRESETS = {
         const savedB = info.raw.accountBudgets || {};
         const hasSavedPcts = Object.keys(savedPcts).some((k) => (Number(savedPcts[k]) || 0) > 0);
         accounts.forEach((a) => {
-          const b = Math.max(0, Number(savedB[a.id]) || 0);
-          if (hasSavedPcts || savedPcts[a.id] !== undefined) {
-            const pct = Math.min(100, Math.max(0, Number(savedPcts[a.id]) || 0));
-            accPcts[a.id] = Number(pct.toFixed(1));
-            accBudgets[a.id] = totalLiving > 0 ? Math.round((totalLiving * accPcts[a.id]) / 100) : b;
-          } else {
-            accPcts[a.id] = totalLiving > 0 ? Number(((b / totalLiving) * 100).toFixed(1)) : 0;
+          const b = Math.max(0, Math.round(Number(savedB[a.id]) || 0));
+          const pct = Math.min(999, Math.max(0, Number(savedPcts[a.id]) || 0));
+          if (b > 0 || savedB[a.id] !== undefined) {
             accBudgets[a.id] = b;
+            accPcts[a.id] = totalLiving > 0 ? Number(((b / totalLiving) * 100).toFixed(1)) : 0;
+          } else if (hasSavedPcts && totalLiving > 0 && pct > 0) {
+            // 이전 퍼센트 저장 데이터 호환: 금액이 전혀 없으면 비율에서 환산
+            accBudgets[a.id] = Math.round((totalLiving * pct) / 100);
+            accPcts[a.id] = Number(pct.toFixed(1));
+          } else {
+            accBudgets[a.id] = 0;
+            accPcts[a.id] = 0;
           }
         });
         const effSal = info.effectiveSalary;
@@ -14097,11 +14461,14 @@ const PRESETS = {
       function syncDraftAccountBudgets(draft, totalLiving) {
         const accounts = accountList();
         const nextB = {};
+        const nextP = {};
         accounts.forEach((a) => {
-          const pct = Math.min(100, Math.max(0, Number(draft.accountBudgetPcts[a.id]) || 0));
-          nextB[a.id] = totalLiving > 0 ? Math.round((totalLiving * pct) / 100) : 0;
+          const b = Math.max(0, Math.round(Number(draft.accountBudgets && draft.accountBudgets[a.id]) || 0));
+          nextB[a.id] = b;
+          nextP[a.id] = totalLiving > 0 ? Number(((b / totalLiving) * 100).toFixed(1)) : 0;
         });
         draft.accountBudgets = nextB;
+        draft.accountBudgetPcts = nextP;
       }
 
       function syncPlanSaveUI(isDirty) {
@@ -14348,14 +14715,13 @@ const PRESETS = {
             }).join("")
           : `<div class="plan-empty">등록된 고정비가 없습니다. 상단 <strong>+ 고정비 추가</strong> 버튼을 눌러 등록하세요.</div>`;
 
-        // Card 3: 생활비 계좌별 배분 (퍼센트 기준!) & 남은 금액 퍼센트
+        // Card 3: 생활비 계좌별 배분 (금액 직접 입력 — 월급 미입력·예산 초과 배분 허용)
         syncDraftAccountBudgets(draft, totalLiving);
         const tx = entries(m);
-        const accPcts = draft.accountBudgetPcts || {};
         const accBudgets = draft.accountBudgets || {};
-        const accPctSum = Number(accounts.reduce((s, a) => s + Math.max(0, Number(accPcts[a.id]) || 0), 0).toFixed(1));
         const accAllocSum = accounts.reduce((s, a) => s + Math.max(0, Number(accBudgets[a.id]) || 0), 0);
         const accUnalloc = totalLiving - accAllocSum;
+        const accPctRatio = totalLiving > 0 ? (accAllocSum / totalLiving) * 100 : 0;
         const accSpentTotal = accounts.reduce((s, a) => {
           const r = accountTotals(tx.filter((e) => e.accountId === a.id));
           return s + r.net;
@@ -14364,8 +14730,16 @@ const PRESETS = {
 
         const accPctBadge = $("planAccPctSumBadge");
         if (accPctBadge) {
-          accPctBadge.textContent = `배분 ${accPctSum.toFixed(1)}%`;
-          accPctBadge.className = `plan-pct-badge ${accPctSum > 100.05 ? "over" : Math.abs(accPctSum - 100) <= 0.5 && totalLiving > 0 ? "ok" : ""}`;
+          if (totalLiving > 0) {
+            accPctBadge.textContent = `예산 대비 ${accPctRatio.toFixed(1)}%`;
+            accPctBadge.className = `plan-pct-badge ${accPctRatio > 100.05 ? "over" : Math.abs(accPctRatio - 100) <= 0.5 ? "ok" : ""}`;
+          } else if (accAllocSum > 0) {
+            accPctBadge.textContent = "직접 입력";
+            accPctBadge.className = "plan-pct-badge";
+          } else {
+            accPctBadge.textContent = "배분 0%";
+            accPctBadge.className = "plan-pct-badge";
+          }
         }
 
         $("planLivingBudgetOut").textContent = money(totalLiving);
@@ -14373,7 +14747,15 @@ const PRESETS = {
         $("planAccAllocSumOut").textContent = money(accAllocSum);
         const unallocAlert = $("planAccUnallocAlert");
         if (unallocAlert) {
-          if (accUnalloc === 0) {
+          if (totalLiving <= 0) {
+            if (accAllocSum > 0) {
+              unallocAlert.hidden = false;
+              unallocAlert.className = "plan-unalloc-pill";
+              unallocAlert.textContent = "예산 미설정";
+            } else {
+              unallocAlert.hidden = true;
+            }
+          } else if (accUnalloc === 0) {
             unallocAlert.hidden = true;
           } else if (accUnalloc > 0) {
             unallocAlert.hidden = false;
@@ -14392,8 +14774,8 @@ const PRESETS = {
           $("planAccountList").innerHTML = `<div class="plan-empty">등록된 계좌가 없습니다.<br/>우측 상단 <strong>계좌 관리 →</strong> 버튼을 눌러 계좌를 먼저 등록하세요.</div>`;
         } else {
           $("planAccountList").innerHTML = accounts.map((a) => {
-            const pct = Math.min(100, Math.max(0, Number(accPcts[a.id]) || 0));
-            const budget = Math.max(0, Number(accBudgets[a.id]) || 0);
+            const budget = Math.max(0, Math.round(Number(accBudgets[a.id]) || 0));
+            const sharePct = totalLiving > 0 ? (budget / totalLiving) * 100 : 0;
             const r = accountTotals(tx.filter((e) => e.accountId === a.id));
             const spent = r.net;
             const left = budget - spent;
@@ -14402,28 +14784,29 @@ const PRESETS = {
             const overPct = budget > 0 && left < 0 ? (Math.abs(left) / budget) * 100 : 0;
             const fillColor = usedRatio >= 100 ? "#ef4444" : usedRatio >= 80 ? "#f59e0b" : "#10b981";
             const settleSub = r.settlement > 0 ? ` (지출 ${money(r.expense)} − 정산금 ${money(r.settlement)})` : "";
-            const disabledAttr = totalLiving <= 0 ? " disabled" : "";
+            const shareTag = totalLiving > 0 && budget > 0
+              ? `<span class="plan-acc-amt-out" data-plan-acc-share="${esc(a.id)}" style="${sharePct > 100.05 ? "color:var(--bad);" : ""}">예산의 ${sharePct.toFixed(1)}%</span>`
+              : `<span class="plan-acc-amt-out" data-plan-acc-share="${esc(a.id)}" hidden></span>`;
             return `
-              <div class="plan-acc-card">
+              <div class="plan-acc-card" data-plan-acc-card="${esc(a.id)}">
                 <div class="plan-acc-top">
                   <div class="plan-acc-title-wrap">
                     <strong>${esc(a.name)}</strong>
-                    <span class="plan-acc-amt-out" data-plan-acc-amt="${esc(a.id)}">${money(budget)}</span>
+                    ${shareTag}
                   </div>
-                  <span class="plan-pct-wrap">
-                    <input type="number" min="0" max="100" step="0.5" class="plan-pct-input" data-plan-acc-pct="${esc(a.id)}" value="${pct}" aria-label="${esc(a.name)} 배분 비율(%)"${disabledAttr} />%
-                  </span>
-                </div>
-                <div class="plan-acc-slider-row">
-                  <input type="range" min="0" max="100" step="1" class="plan-slider" data-plan-acc-slider="${esc(a.id)}" value="${Math.round(pct)}" aria-label="${esc(a.name)} 배분 비율 슬라이더"${disabledAttr} />
+                  <label class="plan-acc-input-wrap">
+                    <span>배분</span>
+                    <input type="number" min="0" step="10000" inputmode="numeric" data-plan-acc-amt-input="${esc(a.id)}" value="${budget > 0 ? budget : ""}" placeholder="0" aria-label="${esc(a.name)} 배분 금액(원)" />
+                    <span>원</span>
+                  </label>
                 </div>
                 <div class="plan-acc-gauge">
-                  <div class="plan-acc-fill" style="width:${Math.min(100, Math.max(0, usedRatio))}%;background:${fillColor};"></div>
+                  <div class="plan-acc-fill" data-plan-acc-fill="${esc(a.id)}" style="width:${Math.min(100, Math.max(0, usedRatio))}%;background:${fillColor};"></div>
                 </div>
                 <div class="plan-acc-stats">
                   <span>실사용 <strong>${money(spent)}</strong>${settleSub} · ${r.count}건</span>
-                  <span class="${left < 0 ? "neg" : "pos"}">
-                    ${budget > 0 ? (left < 0 ? `초과 <strong>${money(Math.abs(left))}</strong> (+${overPct.toFixed(1)}%)` : `남은 금액 <strong>${money(left)}</strong> (${remainPct.toFixed(1)}%)`) : "배분 비율 미설정"}
+                  <span data-plan-acc-stat="${esc(a.id)}" class="${left < 0 ? "neg" : "pos"}">
+                    ${budget > 0 ? (left < 0 ? `초과 <strong>${money(Math.abs(left))}</strong> (+${overPct.toFixed(1)}%)` : `남은 금액 <strong>${money(left)}</strong> (${remainPct.toFixed(1)}%)`) : "배분 금액 미입력"}
                   </span>
                 </div>
               </div>`;
@@ -15715,7 +16098,14 @@ const PRESETS = {
         if ($("expenseTitle")) {
           $("expenseTitle").innerHTML = `${mNum}월 총지출 <span class="sum-hero-period">(${pRange})</span>`;
         }
-        $("expenseValue").textContent = money(s.expense);
+        const expValEl = $("expenseValue");
+      if (expValEl) {
+        if (typeof window.__v2CountUp === "function") {
+          window.__v2CountUp(expValEl, s.expense, money, { key: "ledger_expense" });
+        } else {
+          expValEl.textContent = money(s.expense);
+        }
+      }
         if ($("expenseCount")) $("expenseCount").textContent = `${m} 급여월 · 지출 ${s.expenses.length}건`;
         if ($("settlementValue")) $("settlementValue").textContent = money(s.settlement);
         if ($("settlementCount")) $("settlementCount").textContent = `실제 입금 ${s.settlements.length}건`;
@@ -16049,44 +16439,108 @@ const PRESETS = {
         $(pctId).addEventListener("change", (e) => applyPctDraft(e.target.value, true, e.target));
       });
 
-      function applyAccountPctDraft(aid, pctVal, showClampToast, srcEl) {
+      function applyAccountAmtDraft(aid, rawVal, rerenderAll) {
         const m = currentPlanMonth();
         const draft = ensurePlanDraft(m);
-        const totalLiving = Math.max(0, draft.living);
-        if (totalLiving <= 0) {
-          if (showClampToast) toast("생활비 예산을 먼저 배분하세요.");
+        const totalLiving = Math.max(0, Math.round(Number(draft.living) || 0));
+        const amt = Math.max(0, Math.round(Number(rawVal) || 0));
+        if (!draft.accountBudgets) draft.accountBudgets = {};
+        if (!draft.accountBudgetPcts) draft.accountBudgetPcts = {};
+        draft.accountBudgets[aid] = amt;
+        draft.accountBudgetPcts[aid] = totalLiving > 0 ? Number(((amt / totalLiving) * 100).toFixed(1)) : 0;
+        draft.dirty = true;
+        syncPlanSaveUI(true);
+        if (rerenderAll) {
+          renderPlan();
           return;
         }
+        // Live update summary strip & row visuals without losing input focus
         const accounts = accountList();
-        const otherPct = accounts
-          .filter((a) => a.id !== aid)
-          .reduce((s, a) => s + Math.max(0, Number(draft.accountBudgetPcts[a.id]) || 0), 0);
-        const maxPct = Math.max(0, Number((100 - otherPct).toFixed(1)));
-        let p = Math.max(0, Math.min(100, Number(pctVal) || 0));
-        let hitMax = false;
-        if (p > maxPct) {
-          p = maxPct;
-          hitMax = true;
+        const tx = entries(m);
+        const accAllocSum = accounts.reduce((s, a) => s + Math.max(0, Number(draft.accountBudgets[a.id]) || 0), 0);
+        const accUnalloc = totalLiving - accAllocSum;
+        const accPctRatio = totalLiving > 0 ? (accAllocSum / totalLiving) * 100 : 0;
+        const accSpentTotal = accounts.reduce((s, a) => s + accountTotals(tx.filter((e) => e.accountId === a.id)).net, 0);
+        const accRemainTotal = accAllocSum - accSpentTotal;
+
+        const accPctBadge = $("planAccPctSumBadge");
+        if (accPctBadge) {
+          if (totalLiving > 0) {
+            accPctBadge.textContent = `예산 대비 ${accPctRatio.toFixed(1)}%`;
+            accPctBadge.className = `plan-pct-badge ${accPctRatio > 100.05 ? "over" : Math.abs(accPctRatio - 100) <= 0.5 ? "ok" : ""}`;
+          } else if (accAllocSum > 0) {
+            accPctBadge.textContent = "직접 입력";
+            accPctBadge.className = "plan-pct-badge";
+          } else {
+            accPctBadge.textContent = "배분 0%";
+            accPctBadge.className = "plan-pct-badge";
+          }
         }
-        p = Number(p.toFixed(1));
-        draft.accountBudgetPcts[aid] = p;
-        draft.accountBudgets[aid] = Math.round((totalLiving * p) / 100);
-        draft.dirty = true;
-        if (srcEl) srcEl.value = srcEl.type === "range" ? Math.round(p) : p;
-        if (showClampToast && hitMax) {
-          toast(`생활비 계좌 배분 합계는 100%를 넘을 수 없어 ${p}%로 맞췄습니다.`);
+        $("planAccAllocSumOut").textContent = money(accAllocSum);
+        const unallocAlert = $("planAccUnallocAlert");
+        if (unallocAlert) {
+          if (totalLiving <= 0) {
+            if (accAllocSum > 0) {
+              unallocAlert.hidden = false;
+              unallocAlert.className = "plan-unalloc-pill";
+              unallocAlert.textContent = "예산 미설정";
+            } else {
+              unallocAlert.hidden = true;
+            }
+          } else if (accUnalloc === 0) {
+            unallocAlert.hidden = true;
+          } else if (accUnalloc > 0) {
+            unallocAlert.hidden = false;
+            unallocAlert.className = "plan-unalloc-pill";
+            unallocAlert.textContent = `미배분 ${money(accUnalloc)}`;
+          } else {
+            unallocAlert.hidden = false;
+            unallocAlert.className = "plan-unalloc-pill over";
+            unallocAlert.textContent = `초과 배분 ${money(Math.abs(accUnalloc))}`;
+          }
         }
-        renderPlan();
+        $("planAccSpentRemainOut").textContent = `${compactMoney(accSpentTotal)} / ${compactMoney(accRemainTotal)}`;
+        $("planAccSpentRemainOut").className = `v ${accRemainTotal < 0 ? "neg" : "pos"}`;
+
+        const shareEl = $("planAccountList").querySelector(`[data-plan-acc-share="${aid}"]`);
+        if (shareEl) {
+          if (totalLiving > 0 && amt > 0) {
+            const sharePct = (amt / totalLiving) * 100;
+            shareEl.hidden = false;
+            shareEl.style.color = sharePct > 100.05 ? "var(--bad)" : "";
+            shareEl.textContent = `예산의 ${sharePct.toFixed(1)}%`;
+          } else {
+            shareEl.hidden = true;
+          }
+        }
+        const r = accountTotals(tx.filter((e) => e.accountId === aid));
+        const spent = r.net;
+        const left = amt - spent;
+        const usedRatio = amt > 0 ? (spent / amt) * 100 : (spent > 0 ? 100 : 0);
+        const remainPct = amt > 0 ? Math.max(0, (left / amt) * 100) : 0;
+        const overPct = amt > 0 && left < 0 ? (Math.abs(left) / amt) * 100 : 0;
+        const fillEl = $("planAccountList").querySelector(`[data-plan-acc-fill="${aid}"]`);
+        if (fillEl) {
+          fillEl.style.width = `${Math.min(100, Math.max(0, usedRatio))}%`;
+          fillEl.style.background = usedRatio >= 100 ? "#ef4444" : usedRatio >= 80 ? "#f59e0b" : "#10b981";
+        }
+        const statEl = $("planAccountList").querySelector(`[data-plan-acc-stat="${aid}"]`);
+        if (statEl) {
+          statEl.className = left < 0 ? "neg" : "pos";
+          statEl.innerHTML = amt > 0
+            ? (left < 0 ? `초과 <strong>${money(Math.abs(left))}</strong> (+${overPct.toFixed(1)}%)` : `남은 금액 <strong>${money(left)}</strong> (${remainPct.toFixed(1)}%)`)
+            : "배분 금액 미입력";
+        }
       }
       $("planAccountList").addEventListener("input", (e) => {
-        const aid = e.target.dataset.planAccSlider;
+        const aid = e.target.dataset.planAccAmtInput;
         if (!aid) return;
-        applyAccountPctDraft(aid, e.target.value, false, e.target);
+        applyAccountAmtDraft(aid, e.target.value, false);
       });
       $("planAccountList").addEventListener("change", (e) => {
-        const aid = e.target.dataset.planAccPct || e.target.dataset.planAccSlider;
+        const aid = e.target.dataset.planAccAmtInput;
         if (!aid) return;
-        applyAccountPctDraft(aid, e.target.value, true, e.target);
+        applyAccountAmtDraft(aid, e.target.value, true);
       });
       $("planGoAccountsBtn").addEventListener("click", () => switchView("accounts"));
       $("homeGoPlanBtn").addEventListener("click", () => switchView("plan"));
@@ -16600,6 +17054,7 @@ const PRESETS = {
         if (lastDate !== today()) { lastDate = today(); render(); updateForm(); }
       }, 60000);
 
+      window.__openCalEntryModal = openCalEntryModal;
       window.__v3LedgerAPI = {
         getState: () => {
           const m = homeMonth();
@@ -16809,6 +17264,10 @@ const PRESETS = {
           window.__renderAssetsHub();
         }
         if (activePane) window.__v2ReplayEnter([activePane]);
+        if (typeof window.__v2ReplayCounters === "function") {
+          const pfx = m === "ledger" ? "ledger_" : (m === "invest" ? "inv_" : "aw_");
+          window.__v2ReplayCounters(pfx);
+        }
         window.__v2SwitchingMode = false;
         try { localStorage.setItem(MODE_KEY, m); } catch (e) {}
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -17019,6 +17478,22 @@ const PRESETS = {
           tip.hidden = true;
           document.body.appendChild(tip);
         }
+        if (!window.__histTipGlobalBound) {
+          window.__histTipGlobalBound = true;
+          window.addEventListener("scroll", () => {
+            if (!window.__histTipLocked) hideAwSegTip();
+          }, true);
+          document.addEventListener("click", (e) => {
+            if (!window.__histTipLocked) return;
+            if (e.target && e.target.closest && e.target.closest(".hist-seg")) return;
+            window.__histTipLocked = null;
+            document.querySelectorAll("svg.has-seg-hover").forEach((sv) => {
+              sv.classList.remove("has-seg-hover");
+              sv.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+            });
+            hideAwSegTip();
+          });
+        }
         const shortM = info.month.length === 7 ? info.month.slice(2) : info.month;
         const pctTxt = info.pct !== null ? ` (${Number(info.pct).toFixed(1)}%)` : "";
         tip.innerHTML = `<span class="ft-dot" style="background:${esc(info.color)};"></span><span>${esc(shortM)} ${esc(info.label)} · <strong>${awFmtCheon(info.val)}</strong>${pctTxt}</span>`;
@@ -17119,13 +17594,26 @@ const PRESETS = {
 
         box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 440)}px;" role="img" aria-label="월별 전체 자산 추이 누적 막대 그래프 (단위: 천만)">${grids}${cols}</svg>`;
 
+        window.__histTipLocked = null;
         const svgEl = box.querySelector("svg");
         const clearFocus = () => {
+          if (window.__histTipLocked) return;
           if (svgEl) {
             svgEl.classList.remove("has-seg-hover");
             svgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
           }
           hideAwSegTip();
+        };
+        const applyAwFocus = (seg, info, evt) => {
+          if (svgEl) {
+            svgEl.classList.add("has-seg-hover");
+            svgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+          }
+          seg.classList.add("is-seg-active");
+          const pos = (evt && Number.isFinite(evt.clientX) && Number.isFinite(evt.clientY) && (evt.clientX !== 0 || evt.clientY !== 0))
+            ? evt
+            : (() => { const r = seg.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; })();
+          showAwSegTip(pos, info);
         };
         box.querySelectorAll(".hist-seg").forEach((seg) => {
           const info = {
@@ -17135,16 +17623,30 @@ const PRESETS = {
             val: Number(seg.dataset.awVal) || 0,
             pct: seg.dataset.awPct !== "" ? Number(seg.dataset.awPct) : null
           };
+          const lockKey = `aw|${info.month}|${info.label}`;
           seg.addEventListener("mouseenter", (evt) => {
-            if (svgEl) {
-              svgEl.classList.add("has-seg-hover");
-              svgEl.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
-            }
-            seg.classList.add("is-seg-active");
+            if (window.__histTipLocked) return;
+            applyAwFocus(seg, info, evt);
+          });
+          seg.addEventListener("mousemove", (evt) => {
+            if (window.__histTipLocked) return;
             showAwSegTip(evt, info);
           });
-          seg.addEventListener("mousemove", (evt) => showAwSegTip(evt, info));
           seg.addEventListener("mouseleave", clearFocus);
+          seg.addEventListener("click", (evt) => {
+            evt.stopPropagation();
+            if (window.__histTipLocked === lockKey) {
+              window.__histTipLocked = null;
+              clearFocus();
+            } else {
+              document.querySelectorAll("svg.has-seg-hover").forEach((sv) => {
+                sv.classList.remove("has-seg-hover");
+                sv.querySelectorAll(".hist-seg.is-seg-active").forEach((s) => s.classList.remove("is-seg-active"));
+              });
+              window.__histTipLocked = lockKey;
+              applyAwFocus(seg, info, evt);
+            }
+          });
         });
         if (svgEl) svgEl.addEventListener("mouseleave", clearFocus);
         box.querySelectorAll("[data-aw-col-m]").forEach((el) => {
@@ -17510,18 +18012,28 @@ const PRESETS = {
         const { lk, cashTotal, investTotal, debtTotal, grossTotal, netWorth } = computeTotals();
         const debtRatio = grossTotal > 0 ? (debtTotal / grossTotal) * 100 : 0;
 
-        $("awNetWorthOut").textContent = fmtMan(grossTotal);
+        const cuAw = window.__v2CountUp;
+        const fmtAwPos = (v) => fmtMan(Math.round(v));
+        const fmtAwDebt = (v) => Math.round(v) > 0 ? `-${fmtMan(Math.round(v))}` : "0만 원";
+        if (typeof cuAw === "function") {
+          cuAw($("awNetWorthOut"), grossTotal, fmtAwPos, { key: "aw_gross" });
+          cuAw($("awCashTotalOut"), cashTotal, fmtAwPos, { key: "aw_cash" });
+          cuAw($("awInvestTotalOut"), investTotal, fmtAwPos, { key: "aw_invest" });
+          cuAw($("awDebtTotalOut"), debtTotal, fmtAwDebt, { key: "aw_debt" });
+        } else {
+          $("awNetWorthOut").textContent = fmtMan(grossTotal);
+          $("awCashTotalOut").textContent = fmtMan(cashTotal);
+          $("awInvestTotalOut").textContent = fmtMan(investTotal);
+          $("awDebtTotalOut").textContent = debtTotal > 0 ? `-${fmtMan(debtTotal)}` : "0만 원";
+        }
         $("awNetWorthOut").className = "v";
         $("awGrossAssetSub").textContent = `순자산 ${fmtMan(netWorth)}`;
-        $("awCashTotalOut").textContent = fmtMan(cashTotal);
         $("awCashTotalSub").textContent = state.cashItems.length
           ? `직접 입력 ${state.cashItems.length}건`
           : "등록된 현금 없음";
-        $("awInvestTotalOut").textContent = fmtMan(investTotal);
         $("awInvestTotalSub").textContent = lk.brokerCashTotal > 0
           ? `주식·원자재·코인 + 증권현금 ${lk.brokerCashTotal.toLocaleString()}만`
           : "주식 · 원자재 · 비트코인";
-        $("awDebtTotalOut").textContent = debtTotal > 0 ? `-${fmtMan(debtTotal)}` : "0만 원";
         const weightedRate = debtTotal > 0
           ? state.debts.reduce((s, d) => s + (d.amt * (d.rate || 0)), 0) / debtTotal
           : 0;
@@ -17631,12 +18143,18 @@ const PRESETS = {
               }
             }
           };
-          const bind = (container) => {
+          const bind = (container, isDonut) => {
             container.querySelectorAll("[data-aw-key]").forEach((el) => {
               el.addEventListener("mouseenter", () => setFocus(el.dataset.awKey));
-              el.addEventListener("click", () => {
+              el.addEventListener("click", (evt) => {
+                evt.stopPropagation();
                 const hit = positive.find((x) => x.key === el.dataset.awKey);
                 if (hit && hit.hasSub && typeof onDrill === "function") {
+                  if (isDonut && lockedKey !== hit.key) {
+                    lockedKey = hit.key;
+                    setFocus(lockedKey);
+                    return;
+                  }
                   lockedKey = null;
                   setFocus(null);
                   onDrill(hit.key);
@@ -17646,10 +18164,18 @@ const PRESETS = {
                 setFocus(lockedKey);
               });
             });
+            if (isDonut) {
+              container.onclick = (evt) => {
+                if (!evt.target.closest("[data-aw-key]")) {
+                  lockedKey = null;
+                  setFocus(null);
+                }
+              };
+            }
             container.addEventListener("mouseleave", () => setFocus(lockedKey));
           };
-          bind(dEl);
-          bind(lEl);
+          bind(dEl, true);
+          bind(lEl, false);
         };
 
         // 2단계 데이터 준비: 현금 / 투자 / 부채
@@ -19364,7 +19890,14 @@ const PRESETS = {
       });
 
       /* #8 Quick FAB Events */
-      $("v3FabBtn")?.addEventListener("click", openQuickModal);
+      $("v3FabBtn")?.addEventListener("click", () => {
+        if (typeof window.__openCalEntryModal === "function") {
+          const dStr = window.__v3LedgerAPI?.getState()?.today || "";
+          window.__openCalEntryModal(dStr, false);
+        } else {
+          openQuickModal();
+        }
+      });
       $("v3QuickCloseBtn")?.addEventListener("click", closeQuickModal);
       $("v3QuickModal")?.addEventListener("click", (e) => {
         if (e.target === $("v3QuickModal")) closeQuickModal();
