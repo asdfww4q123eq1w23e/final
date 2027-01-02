@@ -8599,8 +8599,8 @@ header { position: sticky; top: 0; z-index: 20;
             <label>평단가
               <input id="holdingAvgPrice" type="number" min="0" step="0.01" placeholder="예: 28.50" />
             </label>
-            <label>매입금액 (만 원)
-              <input id="holdingCostAmt" type="number" min="0" step="0.1" placeholder="예: 2400" />
+            <label><span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">매입금액 (만 원)<small id="holdingCostHint" style="font-size:10px;font-weight:700;color:var(--accent);"></small></span>
+              <input id="holdingCostAmt" type="number" min="0" step="0.1" placeholder="수량×평단 자동 계산" />
             </label>
             <label>평가금액 (만 원)
               <input id="holdingAmt" type="number" min="0" step="0.1" placeholder="예: 2800" />
@@ -13905,6 +13905,36 @@ const PRESETS = {
       document.getElementById("holdingGroup").disabled = e.target.value !== "stock";
     });
 
+    // 수량 · 평단 · 통화 입력 시 매입금액(만 원) 자동 계산 (직접 수정 시 덮어쓰지 않음)
+    let holdingCostManual = false;
+    function autoCalcHoldingCost() {
+      const costInp = document.getElementById("holdingCostAmt");
+      const hintEl = document.getElementById("holdingCostHint");
+      if (!costInp || holdingCostManual) return;
+      const qty = Math.max(0, parseFloat(document.getElementById("holdingQty")?.value) || 0);
+      const avg = Math.max(0, parseFloat(document.getElementById("holdingAvgPrice")?.value) || 0);
+      const cur = document.getElementById("holdingCurrency")?.value === "KRW" ? "KRW" : "USD";
+      if (qty > 0 && avg > 0) {
+        const fx = cur === "USD" ? (Number(liveData?.usdKrw) || 1350) : 1;
+        costInp.value = round1((qty * avg * fx) / 10000);
+        if (hintEl) hintEl.textContent = cur === "USD" ? `환율 ${Math.round(fx).toLocaleString()}원` : "자동";
+      } else {
+        costInp.value = "";
+        if (hintEl) hintEl.textContent = "";
+      }
+    }
+    ["holdingQty", "holdingAvgPrice"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", autoCalcHoldingCost);
+    });
+    document.getElementById("holdingCurrency")?.addEventListener("change", autoCalcHoldingCost);
+    document.getElementById("holdingCostAmt")?.addEventListener("input", (e) => {
+      const hasVal = String(e.target.value || "").trim() !== "";
+      holdingCostManual = hasVal;
+      const hintEl = document.getElementById("holdingCostHint");
+      if (hintEl) hintEl.textContent = hasVal ? "직접 입력" : "";
+      if (!hasVal) autoCalcHoldingCost();
+    });
+
     document.getElementById("holdingForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const accountId = document.getElementById("holdingAccount")?.value || "";
@@ -13941,6 +13971,9 @@ const PRESETS = {
       holdings.isCustom = true;
       saveJson(HOLDINGS_KEY, holdings);
       applyHoldingsToStockBucket();
+      holdingCostManual = false;
+      const hintEl = document.getElementById("holdingCostHint");
+      if (hintEl) hintEl.textContent = "";
       document.getElementById("holdingForm").reset();
       if (document.getElementById("holdingAccount")) document.getElementById("holdingAccount").value = accountId;
       document.getElementById("holdingBroker").value = broker;
@@ -13973,10 +14006,22 @@ const PRESETS = {
         showToast(`${item.ticker} → ${getGroupMeta(item.group).label} 분류로 변경했습니다.`);
       } else if (field === "currency") {
         item.currency = target.value === "KRW" ? "KRW" : "USD";
+        if ((item.broker || "manual") === "manual" && item.qty > 0 && item.avgPrice > 0) {
+          const fx = item.currency === "USD" ? (Number(liveData?.usdKrw) || 1350) : 1;
+          item.costAmt = round1((item.qty * item.avgPrice * fx) / 10000);
+        }
       } else if (field === "qty") {
         item.qty = Math.max(0, parseFloat(target.value) || 0);
+        if ((item.broker || "manual") === "manual" && item.qty > 0 && item.avgPrice > 0) {
+          const fx = (item.currency || "USD") === "USD" ? (Number(liveData?.usdKrw) || 1350) : 1;
+          item.costAmt = round1((item.qty * item.avgPrice * fx) / 10000);
+        }
       } else if (field === "avgPrice") {
         item.avgPrice = Math.max(0, parseFloat(target.value) || 0);
+        if ((item.broker || "manual") === "manual" && item.qty > 0 && item.avgPrice > 0) {
+          const fx = (item.currency || "USD") === "USD" ? (Number(liveData?.usdKrw) || 1350) : 1;
+          item.costAmt = round1((item.qty * item.avgPrice * fx) / 10000);
+        }
       } else if (field === "costAmt") {
         item.costAmt = round1(Math.max(0, parseFloat(target.value) || 0));
       } else if (field === "amt") {
@@ -22654,4 +22699,5 @@ const PRESETS = {
   </script>
 </body>
 </html>
+
 
