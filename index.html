@@ -8668,8 +8668,8 @@ header { position: sticky; top: 0; z-index: 20;
             <label>티커 / 종목코드
               <input id="holdingTicker" type="text" maxlength="20" placeholder="예: SCHD, GLD, 458730" required />
             </label>
-            <label>종목명 (선택)
-              <input id="holdingName" type="text" maxlength="40" placeholder="예: TIGER 배당다우" />
+            <label><span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;">종목명 (선택)<small id="holdingNameHint" style="font-size:10px;font-weight:700;color:var(--accent);"></small></span>
+              <input id="holdingName" type="text" maxlength="40" placeholder="종목코드 입력 시 자동 조회" />
             </label>
             <label>대분류
               <select id="holdingBucket">
@@ -11524,19 +11524,26 @@ const PRESETS = {
       let updatedCount = 0;
       (holdings.items || []).forEach((it) => {
         if ((it.broker || "manual") !== "manual") return;
-        const qty = Number(it.qty) || 0;
-        if (qty <= 0) return;
         const q = resolveLiveQuote(it.ticker);
-        if (!q || !(Number(q.price) > 0)) return;
-        const cur = String(q.currency || it.currency || "USD").toUpperCase();
-        const evluWon = Number(q.price) * qty * (cur === "USD" ? fx : 1);
-        const newAmt = round1(evluWon / 10000);
-        if (newAmt > 0) {
-          it.amt = newAmt;
-          it.autoPriceSymbol = q.symbol;
-          it.autoPriceAt = liveData.pricesUpdatedAt || liveData.updatedAt || "";
-          updatedCount++;
+        if (!q) return;
+        let touched = false;
+        if (!it.name && q.name && String(q.name).trim()) {
+          it.name = String(q.name).trim().slice(0, 40);
+          touched = true;
         }
+        const qty = Number(it.qty) || 0;
+        if (qty > 0 && Number(q.price) > 0) {
+          const cur = String(q.currency || it.currency || "USD").toUpperCase();
+          const evluWon = Number(q.price) * qty * (cur === "USD" ? fx : 1);
+          const newAmt = round1(evluWon / 10000);
+          if (newAmt > 0) {
+            it.amt = newAmt;
+            it.autoPriceSymbol = q.symbol;
+            it.autoPriceAt = liveData.pricesUpdatedAt || liveData.updatedAt || "";
+            touched = true;
+          }
+        }
+        if (touched) updatedCount++;
       });
       if (updatedCount > 0) {
         holdings.isCustom = true;
@@ -14021,6 +14028,101 @@ const PRESETS = {
       document.getElementById("holdingGroup").disabled = e.target.value !== "stock";
     });
 
+    // 종목코드/티커 입력 시 종목명 · 통화 자동 조회 (캐시 우선 → quote-proxy 조회, 직접 수정한 이름은 보호)
+    let holdingNameManual = false;
+    let holdingLookupTimer = null;
+    let holdingLookupSeq = 0;
+    function applyResolvedTickerMeta(tk, q) {
+      const nameInp = document.getElementById("holdingName");
+      const nameHint = document.getElementById("holdingNameHint");
+      const curSel = document.getElementById("holdingCurrency");
+      if (!q) return false;
+      let filled = false;
+      if (q.name && String(q.name).trim() && nameInp && !holdingNameManual) {
+        nameInp.value = String(q.name).trim().slice(0, 40);
+        if (nameHint) nameHint.textContent = "자동 조회";
+        filled = true;
+      }
+      const qCur = String(q.currency || "").toUpperCase();
+      if ((qCur === "KRW" || qCur === "USD") && curSel && curSel.value !== qCur) {
+        curSel.value = qCur;
+        autoCalcHoldingCost();
+      }
+      return filled;
+    }
+    async function lookupTickerName(forceFetch) {
+      const tkInp = document.getElementById("holdingTicker");
+      const nameHint = document.getElementById("holdingNameHint");
+      const tk = (tkInp?.value || "").trim().toUpperCase();
+      if (!tk || tk.length < 2) {
+        if (nameHint && !holdingNameManual) nameHint.textContent = "";
+        return;
+      }
+      // 1) Check already cached liveData.prices first (0ms)
+      const cached = resolveLiveQuote(tk);
+      if (cached && cached.name) {
+        applyResolvedTickerMeta(tk, cached);
+        return;
+      }
+      // 2) Query quote-proxy if configured
+      const baseUrl = getV7ProxyUrl();
+      if (!baseUrl) {
+        if (nameHint && !holdingNameManual) nameHint.textContent = "프록시 미설정";
+        return;
+      }
+      const seq = ++holdingLookupSeq;
+      if (nameHint && !holdingNameManual) nameHint.textContent = "조회 중…";
+      try {
+        const reqUrl = `${baseUrl}?symbols=${encodeURIComponent(tk)}`;
+        const headers = { Accept: "application/json" };
+        if (baseUrl.includes(".supabase.co/functions/")) {
+          headers["apikey"] = V7_ANON_KEY;
+          headers["Authorization"] = `Bearer ${V7_ANON_KEY}`;
+        }
+        const resp = await fetch(reqUrl, { headers });
+        if (seq !== holdingLookupSeq) return;
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const payload = await resp.json();
+        if (seq !== holdingLookupSeq) return;
+        if (payload && payload.prices && typeof payload.prices === "object") {
+          if (!liveData) {
+            liveData = { ...DEFAULT_SNAP, sourceLabel: "실시간 프록시", sources: {}, prices: {} };
+          }
+          if (typeof payload.usdKrw === "number" && payload.usdKrw > 500) {
+            liveData.usdKrw = payload.usdKrw;
+            autoCalcHoldingCost();
+          }
+          liveData.prices = { ...(liveData.prices || {}), ...payload.prices };
+          liveData.pricesUpdatedAt = payload.updatedAt || formatNowStamp();
+          const hit = resolveLiveQuote(tk);
+          if (hit && hit.name) {
+            applyResolvedTickerMeta(tk, hit);
+            return;
+          }
+        }
+        if (nameHint && !holdingNameManual) nameHint.textContent = "미확인 종목";
+      } catch (_) {
+        if (seq === holdingLookupSeq && nameHint && !holdingNameManual) {
+          nameHint.textContent = "조회 실패";
+        }
+      }
+    }
+    document.getElementById("holdingTicker")?.addEventListener("input", () => {
+      clearTimeout(holdingLookupTimer);
+      holdingLookupTimer = setTimeout(() => lookupTickerName(false), 550);
+    });
+    document.getElementById("holdingTicker")?.addEventListener("blur", () => {
+      clearTimeout(holdingLookupTimer);
+      lookupTickerName(true);
+    });
+    document.getElementById("holdingName")?.addEventListener("input", (e) => {
+      const hasVal = String(e.target.value || "").trim() !== "";
+      holdingNameManual = hasVal;
+      const nameHint = document.getElementById("holdingNameHint");
+      if (nameHint) nameHint.textContent = hasVal ? "직접 입력" : "";
+      if (!hasVal) lookupTickerName(false);
+    });
+
     // 수량 · 평단 · 통화 입력 시 매입금액(만 원) 자동 계산 (직접 수정 시 덮어쓰지 않음)
     let holdingCostManual = false;
     function autoCalcHoldingCost() {
@@ -14088,8 +14190,12 @@ const PRESETS = {
       saveJson(HOLDINGS_KEY, holdings);
       applyHoldingsToStockBucket();
       holdingCostManual = false;
+      holdingNameManual = false;
+      clearTimeout(holdingLookupTimer);
       const hintEl = document.getElementById("holdingCostHint");
       if (hintEl) hintEl.textContent = "";
+      const nameHintEl = document.getElementById("holdingNameHint");
+      if (nameHintEl) nameHintEl.textContent = "";
       document.getElementById("holdingForm").reset();
       if (document.getElementById("holdingAccount")) document.getElementById("holdingAccount").value = accountId;
       document.getElementById("holdingBroker").value = broker;
