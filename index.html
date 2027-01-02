@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>자산관리 허브 · Smart Finance</title>
+  <title>[버전 1] 슬라이드+최적화</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
@@ -7714,9 +7714,33 @@ header { position: sticky; top: 0; z-index: 20;
       }
     }
 
+  
+    /* === MOBILE PERF FIX (compare test) === */
+    @media (max-width: 760px) {
+      html body,
+      html[data-tone] body,
+      html[data-theme] body,
+      body {
+        background-attachment: scroll !important;
+      }
+      .card, section.card, .v5-card, .aw-card, .stock-breakdown-card, .v6-fold {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      header {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+      .mob-nav {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+    }
+
   </style>
 </head>
 <body>
+<div style="position:fixed;left:10px;top:62px;z-index:9999;background:#2563eb;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3);">버전 1 · 슬라이드+최적화</div>
   <header>
     <div class="wrap top">
       <div class="head-left">
@@ -22795,5 +22819,6 @@ const PRESETS = {
   </script>
 </body>
 </html>
+
 
 
