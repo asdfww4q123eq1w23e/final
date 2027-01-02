@@ -8615,7 +8615,7 @@ header { position: sticky; top: 0; z-index: 20;
             <div class="v6-fold-body" style="padding:10px;">
               <div class="holding-list" id="holdingList" style="margin-top:0;"></div>
               <div class="btn-row" style="margin-top:10px;">
-                <button type="button" class="btn sec sm" id="resetHoldingsBtn">목업값 복원</button>
+                <button type="button" class="btn sec sm" id="resetHoldingsBtn">샘플 불러오기</button>
                 <button type="button" class="btn danger sm" id="clearHoldingsBtn">전체 비우기</button>
                 <button type="button" class="btn ok sm" data-iv="accounts">분석 보기 →</button>
               </div>
@@ -8628,7 +8628,7 @@ header { position: sticky; top: 0; z-index: 20;
             <div>
               <h2>시세 · 분류 · 연동 설정</h2>
             </div>
-            <span class="tag-muted" id="holdingDataTag">목업 기본값</span>
+            <span class="tag-muted" id="holdingDataTag">기본 상태 (0원)</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px;">
             <strong style="color:var(--muted);font-weight:700;">참고 지표 상태</strong>
@@ -10080,10 +10080,10 @@ const PRESETS = {
     };
 
     const BUCKET_META = [
-      { key: "cash", name: "현금", inputId: "bucketCash", color: "#38bdf8", defaultAmt: 3200 },
-      { key: "stock", name: "주식", inputId: "bucketStock", color: "#4f8cff", defaultAmt: 5400 },
-      { key: "commodity", name: "원자재", inputId: "bucketCommodity", color: "#f59e0b", defaultAmt: 950 },
-      { key: "btc", name: "비트코인", inputId: "bucketBtc", color: "#a78bfa", defaultAmt: 450 }
+      { key: "cash", name: "현금", inputId: "bucketCash", color: "#38bdf8", defaultAmt: 0 },
+      { key: "stock", name: "주식", inputId: "bucketStock", color: "#4f8cff", defaultAmt: 0 },
+      { key: "commodity", name: "원자재", inputId: "bucketCommodity", color: "#f59e0b", defaultAmt: 0 },
+      { key: "btc", name: "비트코인", inputId: "bucketBtc", color: "#a78bfa", defaultAmt: 0 }
     ];
 
     const DEFAULT_SNAP = {
@@ -10097,7 +10097,8 @@ const PRESETS = {
       updatedAt: null
     };
 
-    const DEFAULT_BUCKETS = { cash: 3200, stock: 5400, commodity: 950, btc: 450, isCustom: false };
+    const DEFAULT_BUCKETS = { cash: 0, stock: 0, commodity: 0, btc: 0, isCustom: false };
+    const MOCK_BUCKETS = { cash: 3200, stock: 5400, commodity: 950, btc: 450, isCustom: true };
     const DEFAULT_SETTINGS = { budget: 100, preset: "neu" };
 
     const POOL_KEY = "am_wait_pool_v1";
@@ -10281,6 +10282,15 @@ const PRESETS = {
       syncToStock: true,
       syncCashOnly: true,
       isCustom: false,
+      aliases: { SCHD: "", QLD: "", ETC1: "S&P500", ETC2: "개별주", ETC3: "", ETC4: "" },
+      accounts: JSON.parse(JSON.stringify(DEFAULT_INVEST_ACCOUNTS)),
+      cashByBroker: JSON.parse(JSON.stringify(DEFAULT_CASH_BY_BROKER)),
+      items: []
+    };
+    const MOCK_HOLDINGS = {
+      syncToStock: true,
+      syncCashOnly: true,
+      isCustom: true,
       aliases: { SCHD: "", QLD: "", ETC1: "S&P500", ETC2: "개별주", ETC3: "", ETC4: "" },
       accounts: JSON.parse(JSON.stringify(DEFAULT_INVEST_ACCOUNTS)),
       cashByBroker: JSON.parse(JSON.stringify(DEFAULT_CASH_BY_BROKER)),
@@ -12113,7 +12123,7 @@ const PRESETS = {
 
     function renderHoldingsSettings() {
       const tag = document.getElementById("holdingDataTag");
-      tag.textContent = holdings.isCustom ? "사용자 설정값" : "목업 기본값";
+      tag.textContent = holdings.isCustom ? "사용자 설정값" : "기본 상태 (0원)";
       tag.classList.toggle("custom", Boolean(holdings.isCustom));
 
       const items = holdings.items || [];
@@ -13140,7 +13150,7 @@ const PRESETS = {
 
       document.getElementById("accDataTag").textContent = activeSnap
         ? `과거 조회 (${activeSnap.month})`
-        : (buckets.isCustom ? "사용자 입력값" : "목업 기본값");
+        : (buckets.isCustom ? "사용자 입력값" : "기본 상태 (0원)");
       document.getElementById("accDataTag").classList.toggle("custom", Boolean(activeSnap || buckets.isCustom));
 
       const presetObj = PRESETS[settings.preset];
@@ -14059,13 +14069,13 @@ const PRESETS = {
     });
 
     document.getElementById("resetHoldingsBtn").addEventListener("click", () => {
-      if (!confirm("종목 분류를 목업 기본값(SCHD / QLD / VOO / AAPL)으로 복원할까요?")) return;
-      holdings = normalizeHoldings(DEFAULT_HOLDINGS);
-      holdings.isCustom = false;
+      if (!confirm("종목 목록에 샘플 데이터(SCHD / QLD / VOO / AAPL)를 채울까요?")) return;
+      holdings = normalizeHoldings(MOCK_HOLDINGS);
+      holdings.isCustom = true;
       saveJson(HOLDINGS_KEY, holdings);
       applyHoldingsToStockBucket();
       render();
-      showToast("목업 기본값으로 복원했습니다.");
+      showToast("샘플 종목을 불러왔습니다.");
     });
 
     document.getElementById("clearHoldingsBtn").addEventListener("click", () => {
@@ -14173,12 +14183,12 @@ const PRESETS = {
     }
 
     document.getElementById("resetBucketsBtn").addEventListener("click", () => {
-      if (!confirm("계좌 금액을 목업 기본값(3,200 / 5,400 / 950 / 450만 원)으로 복원할까요?")) return;
-      buckets = { ...DEFAULT_BUCKETS };
+      if (!confirm("계좌 금액에 샘플 값(3,200 / 5,400 / 950 / 450만 원)을 채울까요?")) return;
+      buckets = { ...MOCK_BUCKETS };
       saveJson(ACCOUNTS_KEY, buckets);
       syncInputsFromState();
       render();
-      showToast("목업 기본값으로 복원했습니다.");
+      showToast("샘플 금액을 불러왔습니다.");
     });
 
     // Settings
@@ -18455,7 +18465,7 @@ const PRESETS = {
       }
 
       function readLinkedData() {
-        const acc = readJson(ACCOUNTS_KEY, { cash: 0, stock: 5400, commodity: 950, btc: 450 });
+        const acc = readJson(ACCOUNTS_KEY, { cash: 0, stock: 0, commodity: 0, btc: 0 });
         const hold = (typeof window.__getInvestHoldings === "function" && window.__getInvestHoldings())
           || readJson(HOLDINGS_KEY, { cashByBroker: {}, items: [] });
         const stock = r1(Math.max(0, Number(acc.stock) || 0));
@@ -22644,4 +22654,3 @@ const PRESETS = {
   </script>
 </body>
 </html>
-
