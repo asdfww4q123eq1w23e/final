@@ -357,6 +357,7 @@ header { position: sticky; top: 0; z-index: 20;
     }
     .mob-nav-group button.active { background: rgba(79,140,255,0.22); color: #fff; }
     .mob-nav-group[data-nav-mode="invest"] { grid-template-columns: repeat(5, 1fr); }
+    .mob-nav-group[data-nav-mode="invest"] button { font-size: 10.5px; padding: 7px 1px; }
     .mob-nav-group[data-nav-mode="ledger"] { grid-template-columns: repeat(5, 1fr); }
     .mob-nav-group[data-nav-mode="assets"] { grid-template-columns: repeat(5, 1fr); }
     .mob-nav-group[data-nav-mode="assets"] button { font-size: 10.5px; padding: 7px 1px; }
@@ -921,11 +922,80 @@ header { position: sticky; top: 0; z-index: 20;
       background: var(--panel-2); border: 1px solid var(--line);
     }
     #app-invest .cash-broker-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); gap: 10px; margin-top: 10px;
     }
     #app-invest .cash-broker-item {
-      padding: 9px 10px; border-radius: 9px; background: #0b101d; border: 1px solid var(--line);
-      display: grid; gap: 5px;
+      padding: 12px; border-radius: 12px; background: #0b101d; border: 1px solid var(--line);
+      display: grid; gap: 8px; min-width: 0;
+    }
+    #app-invest .inv-acc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    #app-invest .inv-acc-head-left {
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+    }
+    #app-invest .inv-acc-del {
+      border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--line));
+      background: transparent; color: var(--bad);
+      border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    #app-invest .inv-acc-del:hover {
+      background: color-mix(in srgb, var(--bad) 14%, transparent);
+    }
+    #app-invest .inv-acc-add-bar {
+      display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; margin-top: 10px;
+    }
+    #app-invest .inv-acc-add-bar input[type="text"] {
+      flex: 1 1 auto; width: auto !important; min-width: 0; padding: 8px 10px; font-size: 12px;
+    }
+    #app-invest .inv-acc-add-bar select {
+      flex: 0 0 132px; width: 132px !important; padding: 8px 10px; font-size: 12px;
+    }
+    #app-invest .inv-acc-add-bar button {
+      flex: 0 0 auto; white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      #app-invest .inv-acc-add-bar { flex-wrap: wrap; }
+      #app-invest .inv-acc-add-bar input[type="text"] { flex: 1 1 100%; width: 100% !important; }
+      #app-invest .inv-acc-add-bar select { flex: 1 1 0; width: auto !important; }
+    }
+    #app-invest .inv-acc-stats {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 11px; color: var(--muted); padding-top: 6px;
+      border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+    }
+    #app-invest .inv-acc-stats strong { color: var(--text); font-weight: 700; }
+    #app-invest .inv-acc-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+    }
+    #app-invest .inv-acc-chip {
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
+      border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    #app-invest .inv-acc-chip:hover { color: var(--text); border-color: var(--accent); }
+    #app-invest .inv-acc-chip.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    #app-invest .inv-acc-pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      white-space: nowrap;
+    }
+    #app-invest .vh-kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px;
+    }
+    #app-invest .vh-kpi {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      min-width: 0;
+    }
+    #app-invest .vh-kpi .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+    #app-invest .vh-kpi .v { font-size: 15px; font-weight: 900; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 640px) {
+      #app-invest .vh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     #app-invest .cash-broker-item label { max-width: none; font-size: 10px; color: var(--muted); }
     #app-invest .cash-broker-item input { padding: 6px 8px; font-size: 12px; }
@@ -5619,6 +5689,15 @@ header { position: sticky; top: 0; z-index: 20;
       font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap;
       min-width: 0; overflow: hidden; text-overflow: ellipsis;
     }
+    .pf-name-txt, .inv-ho-lbl-txt {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .inv-ho-name {
+      min-width: 0;
+    }
     /* 보유 종목 · 손익 통합 스타일 (목표 비중 · 리밸런싱과 동일 4열 그리드) */
     .pf-kpi-strip {
       display: grid;
@@ -7638,6 +7717,10 @@ header { position: sticky; top: 0; z-index: 20;
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               <span>적립·매수</span>
             </button>
+            <button type="button" data-v4-i="holdings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+              <span>계좌·종목</span>
+            </button>
             <button type="button" data-v4-i="setup">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span>설정·규칙</span>
@@ -8435,92 +8518,45 @@ header { position: sticky; top: 0; z-index: 20;
           </details>
         </section>
 
-        <section id="view-settings" class="view card">
-          <div class="queue-head" style="margin-bottom:10px;">
-            <div>
-              <h2>종목 분류 · 계좌 연동 설정</h2>
+        <section id="view-holdings" class="view card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:15px;">투자 계좌 · 종목 관리</strong>
+              <span class="inv-ho-pill" style="font-size:11px;">가계부 계좌와 별도</span>
             </div>
-            <span class="tag-muted" id="holdingDataTag">목업 기본값</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px;">
-            <strong style="color:var(--muted);font-weight:700;">참고 지표 상태</strong>
-            <span class="tag-muted" id="settingsSnapStatusTag">스냅샷 기본값</span>
+            <span class="queue-sub">입력값은 포트폴리오·자산 탭에 자동 반영됩니다.</span>
           </div>
 
-          <details class="v6-fold" id="v2FoldBrokerSync" style="margin:0 0 12px;">
-            <summary><span>증권사 연동 현황 (한국투자 · 토스 · 키움)</span></summary>
-            <div class="v6-fold-body" style="padding:10px;">
-              <div class="v6-broker-strip" id="v6BrokerSyncStrip"></div>
-            </div>
-          </details>
-
-          <details class="v6-fold" id="v2FoldPricePanel" style="margin:0 0 12px;">
-            <summary><span>실시간 시세 · 환율 연동 (수동 종목 전용)</span></summary>
-            <div class="v6-fold-body" style="padding:10px;">
-              <div class="v7-price-panel" id="v7PricePanel" style="margin:0;border:0;padding:0;background:transparent;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <div class="queue-sub" id="v7PriceMeta" style="flex:1;min-width:180px;">프록시 URL을 등록하면 수동 종목 추가 시 즉시 현재가와 환율을 받아옵니다. API 종목(한투·토스·키움)은 증권사 원본 값을 유지합니다.</div>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                    <span class="tag-muted" id="v7FxBadge">환율 확인 중</span>
-                    <button type="button" class="btn sm" id="v7LiveFetchBtn">실시간 시세 조회</button>
-                    <button type="button" class="btn ok sm" id="v7ApplyPricesBtn">시세 일괄 반영</button>
-                  </div>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px;">
-                  <input id="v7ProxyUrlInput" type="url" placeholder="https://dabywwcfpujdeemmsbtx.supabase.co/functions/v1/quote-proxy" style="flex:1;min-width:220px;padding:7px 10px;font-size:12px;" aria-label="실시간 시세 프록시 URL" />
-                  <button type="button" class="btn sec sm" id="v7SaveProxyBtn">URL 저장</button>
-                </div>
-                <div class="v7-price-chips" id="v7PriceChips"></div>
-              </div>
-            </div>
-          </details>
-
-          <div hidden aria-hidden="true">
-            <div class="kpis" style="margin-top:0;">
-              <div class="kpi"><div class="v" id="holdingCountOut">0개</div></div>
-              <div class="kpi"><div class="v" id="holdingTotalOut">0만 원</div><div class="s" id="holdingPnlSubOut">손익 0만 원</div></div>
-              <div class="kpi"><div class="v" id="holdingCommodityOut">0만 원</div></div>
-              <div class="kpi"><div class="v" id="holdingCashOut">0만 원</div><div class="s" id="holdingCashSubOut">예수금 + 현금 분류</div></div>
-            </div>
-            <input type="checkbox" id="holdingSyncCashCheck" checked />
-            <input type="checkbox" id="holdingSyncCheck" checked />
+          <div class="vh-kpis">
+            <div class="vh-kpi"><div class="k">투자 계좌</div><div class="v" id="vhAccCount">3개</div></div>
+            <div class="vh-kpi"><div class="k">등록 종목</div><div class="v" id="vhHoldCount">0개</div></div>
+            <div class="vh-kpi"><div class="k">주식 평가</div><div class="v" id="vhStockTotal">0만 원</div></div>
+            <div class="vh-kpi"><div class="k">예수금·현금</div><div class="v" id="vhCashTotal">0만 원</div></div>
           </div>
 
-          <details class="v6-fold" id="v2FoldAccountHolding" style="margin:0 0 12px;">
-            <summary><span>계좌/종목 관리</span></summary>
-            <div class="v6-fold-body" style="padding:12px;">
           <div class="cash-broker-box" style="margin-top:0;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:13px;">연동 계좌 예수금 (현금 · 만 원)</strong>
-              <span class="queue-sub">주식·원자재·현금은 설정 탭 입력값으로 포트폴리오에 항상 자동 반영됩니다.</span>
+              <strong style="font-size:13px;">투자 계좌 관리 (계좌명 · 예수금)</strong>
+              <span class="queue-sub">계좌명을 자유롭게 수정하거나 새 계좌를 추가하세요.</span>
             </div>
-            <div class="cash-broker-grid" id="cashBrokerGrid">
-              <div class="cash-broker-item">
-                <strong style="font-size:12px;color:#60a5fa;">한국투자증권</strong>
-                <label>예수금 합계 (만 원)
-                  <input type="number" min="0" step="0.1" id="cashBrokerKis" data-broker-cash="kis" />
-                </label>
-                <span class="sl-sub" id="cashBrokerKisMeta">미연동</span>
-              </div>
-              <div class="cash-broker-item">
-                <strong style="font-size:12px;color:#4ade80;">토스증권</strong>
-                <label>예수금 합계 (만 원)
-                  <input type="number" min="0" step="0.1" id="cashBrokerToss" data-broker-cash="toss" />
-                </label>
-                <span class="sl-sub" id="cashBrokerTossMeta">미연동</span>
-              </div>
-              <div class="cash-broker-item">
-                <strong style="font-size:12px;color:#fbbf24;">키움증권</strong>
-                <label>예수금 합계 (만 원)
-                  <input type="number" min="0" step="0.1" id="cashBrokerKiwoom" data-broker-cash="kiwoom" />
-                </label>
-                <span class="sl-sub" id="cashBrokerKiwoomMeta">미연동</span>
-              </div>
+            <div class="inv-acc-add-bar">
+              <input type="text" id="invAccNewName" maxlength="24" placeholder="새 투자 계좌명 (예: 한국투자 ISA, 미래에셋 IRP)" aria-label="새 투자 계좌명" />
+              <select id="invAccNewBroker" aria-label="연동 유형">
+                <option value="manual">직접 관리</option>
+                <option value="kis">한국투자증권</option>
+                <option value="toss">토스증권</option>
+                <option value="kiwoom">키움증권</option>
+              </select>
+              <button type="button" class="btn sm" id="invAccAddBtn">+ 계좌 추가</button>
             </div>
+            <div class="cash-broker-grid" id="cashBrokerGrid"></div>
           </div>
 
-          <form id="holdingForm" class="holding-form">
-            <label>증권사
+          <form id="holdingForm" class="holding-form" style="margin-top:12px;">
+            <label>투자 계좌
+              <select id="holdingAccount"></select>
+            </label>
+            <label>증권사 (연동)
               <select id="holdingBroker">
                 <option value="manual">수동 입력</option>
                 <option value="kis">한국투자증권</option>
@@ -8572,7 +8608,9 @@ header { position: sticky; top: 0; z-index: 20;
             <button type="submit" class="btn hf-btn">종목 추가</button>
           </form>
 
-          <details class="v6-fold" id="v2FoldHoldingList" style="margin-top:12px;">
+          <div class="inv-acc-filter-bar" id="holdingAccFilterBar" aria-label="투자 계좌 필터"></div>
+
+          <details class="v6-fold" id="v2FoldHoldingList" open style="margin-top:12px;">
             <summary><span id="v2HoldingListSumLabel">등록된 종목 목록 (0개)</span></summary>
             <div class="v6-fold-body" style="padding:10px;">
               <div class="holding-list" id="holdingList" style="margin-top:0;"></div>
@@ -8583,8 +8621,58 @@ header { position: sticky; top: 0; z-index: 20;
               </div>
             </div>
           </details>
+        </section>
+
+        <section id="view-settings" class="view card">
+          <div class="queue-head" style="margin-bottom:10px;">
+            <div>
+              <h2>시세 · 분류 · 연동 설정</h2>
+            </div>
+            <span class="tag-muted" id="holdingDataTag">목업 기본값</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px;">
+            <strong style="color:var(--muted);font-weight:700;">참고 지표 상태</strong>
+            <span class="tag-muted" id="settingsSnapStatusTag">스냅샷 기본값</span>
+          </div>
+
+          <details class="v6-fold" id="v2FoldBrokerSync" style="margin:0 0 12px;">
+            <summary><span>증권사 연동 현황 (한국투자 · 토스 · 키움)</span></summary>
+            <div class="v6-fold-body" style="padding:10px;">
+              <div class="v6-broker-strip" id="v6BrokerSyncStrip"></div>
             </div>
           </details>
+
+          <details class="v6-fold" id="v2FoldPricePanel" style="margin:0 0 12px;">
+            <summary><span>실시간 시세 · 환율 연동 (수동 종목 전용)</span></summary>
+            <div class="v6-fold-body" style="padding:10px;">
+              <div class="v7-price-panel" id="v7PricePanel" style="margin:0;border:0;padding:0;background:transparent;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div class="queue-sub" id="v7PriceMeta" style="flex:1;min-width:180px;">프록시 URL을 등록하면 수동 종목 추가 시 즉시 현재가와 환율을 받아옵니다. API 종목(한투·토스·키움)은 증권사 원본 값을 유지합니다.</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span class="tag-muted" id="v7FxBadge">환율 확인 중</span>
+                    <button type="button" class="btn sm" id="v7LiveFetchBtn">실시간 시세 조회</button>
+                    <button type="button" class="btn ok sm" id="v7ApplyPricesBtn">시세 일괄 반영</button>
+                  </div>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px;">
+                  <input id="v7ProxyUrlInput" type="url" placeholder="https://dabywwcfpujdeemmsbtx.supabase.co/functions/v1/quote-proxy" style="flex:1;min-width:220px;padding:7px 10px;font-size:12px;" aria-label="실시간 시세 프록시 URL" />
+                  <button type="button" class="btn sec sm" id="v7SaveProxyBtn">URL 저장</button>
+                </div>
+                <div class="v7-price-chips" id="v7PriceChips"></div>
+              </div>
+            </div>
+          </details>
+
+          <div hidden aria-hidden="true">
+            <div class="kpis" style="margin-top:0;">
+              <div class="kpi"><div class="v" id="holdingCountOut">0개</div></div>
+              <div class="kpi"><div class="v" id="holdingTotalOut">0만 원</div><div class="s" id="holdingPnlSubOut">손익 0만 원</div></div>
+              <div class="kpi"><div class="v" id="holdingCommodityOut">0만 원</div></div>
+              <div class="kpi"><div class="v" id="holdingCashOut">0만 원</div><div class="s" id="holdingCashSubOut">예수금 + 현금 분류</div></div>
+            </div>
+            <input type="checkbox" id="holdingSyncCashCheck" checked />
+            <input type="checkbox" id="holdingSyncCheck" checked />
+          </div>
 
           <details class="v6-fold" id="v2FoldGroupManage" style="margin:0 0 12px;">
             <summary><span>주식 소분류 관리</span></summary>
@@ -9584,6 +9672,10 @@ header { position: sticky; top: 0; z-index: 20;
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         <span>적립·매수</span>
       </button>
+      <button type="button" data-v4-i="holdings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span>계좌·종목</span>
+      </button>
       <button type="button" data-v4-i="setup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>설정</span>
@@ -10065,12 +10157,16 @@ const PRESETS = {
       }
       if (btn && !silent) { btn.disabled = false; btn.textContent = "실시간 시세 반영"; }
       if (price) {
+        const changed = Math.round(Number(btcHolding.priceKrw) || 0) !== price;
         btcHolding.priceKrw = price;
         btcHolding.source = source;
         btcHolding.updatedAt = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-        saveBtcHolding();
-        applyHoldingsToStockBucket();
-        render();
+        if (!silent || changed) {
+          saveBtcHolding();
+          applyHoldingsToStockBucket();
+          render();
+          if (typeof window.__renderAssetsHub === "function") window.__renderAssetsHub();
+        }
         if (!silent) showToast(`BTC 실시간 시세 반영: ${price.toLocaleString("ko-KR")}원`);
         return true;
       }
@@ -10174,20 +10270,28 @@ const PRESETS = {
       toss:   { krw: 0, usd: 0, totalMan: 0, updatedAt: null },
       kiwoom: { krw: 0, usd: 0, totalMan: 0, updatedAt: null }
     };
+    const BUILTIN_ACC_IDS = new Set(["kis", "toss", "kiwoom"]);
+    const DEFAULT_INVEST_ACCOUNTS = [
+      { id: "kis",    broker: "kis",    name: "한국투자증권", cashMan: 0 },
+      { id: "toss",   broker: "toss",   name: "토스증권",     cashMan: 0 },
+      { id: "kiwoom", broker: "kiwoom", name: "키움증권",     cashMan: 0 }
+    ];
 
     const DEFAULT_HOLDINGS = {
       syncToStock: true,
       syncCashOnly: true,
       isCustom: false,
       aliases: { SCHD: "", QLD: "", ETC1: "S&P500", ETC2: "개별주", ETC3: "", ETC4: "" },
+      accounts: JSON.parse(JSON.stringify(DEFAULT_INVEST_ACCOUNTS)),
       cashByBroker: JSON.parse(JSON.stringify(DEFAULT_CASH_BY_BROKER)),
       items: [
-        { id: "h_schd", broker: "manual", ticker: "SCHD", name: "Schwab US Dividend Equity", bucket: "stock", group: "SCHD", currency: "USD", qty: 730, avgPrice: 27.10, costAmt: 2650, amt: 2800 },
-        { id: "h_qld",  broker: "manual", ticker: "QLD",  name: "ProShares Ultra QQQ",       bucket: "stock", group: "QLD",  currency: "USD", qty: 105, avgPrice: 91.20, costAmt: 1280, amt: 1400 },
-        { id: "h_voo",  broker: "manual", ticker: "VOO",  name: "Vanguard S&P 500 ETF",      bucket: "stock", group: "ETC1", currency: "USD", qty: 10,  avgPrice: 495.0, costAmt: 660,  amt: 700 },
-        { id: "h_aapl", broker: "manual", ticker: "AAPL", name: "Apple Inc.",                bucket: "stock", group: "ETC2", currency: "USD", qty: 16,  avgPrice: 218.5, costAmt: 465,  amt: 500 }
+        { id: "h_schd", broker: "manual", accountId: "", ticker: "SCHD", name: "Schwab US Dividend Equity", bucket: "stock", group: "SCHD", currency: "USD", qty: 730, avgPrice: 27.10, costAmt: 2650, amt: 2800 },
+        { id: "h_qld",  broker: "manual", accountId: "", ticker: "QLD",  name: "ProShares Ultra QQQ",       bucket: "stock", group: "QLD",  currency: "USD", qty: 105, avgPrice: 91.20, costAmt: 1280, amt: 1400 },
+        { id: "h_voo",  broker: "manual", accountId: "", ticker: "VOO",  name: "Vanguard S&P 500 ETF",      bucket: "stock", group: "ETC1", currency: "USD", qty: 10,  avgPrice: 495.0, costAmt: 660,  amt: 700 },
+        { id: "h_aapl", broker: "manual", accountId: "", ticker: "AAPL", name: "Apple Inc.",                bucket: "stock", group: "ETC2", currency: "USD", qty: 16,  avgPrice: 218.5, costAmt: 465,  amt: 500 }
       ]
     };
+    let selectedInvestAccFilter = "all";
 
     function getGroupMeta(key) {
       return HOLDING_GROUPS.find((g) => g.key === key) || HOLDING_GROUPS[0] || DEFAULT_HOLDING_GROUPS[0];
@@ -10197,6 +10301,38 @@ const PRESETS = {
     }
     function getBrokerMeta(key) {
       return BROKER_META[key] || BROKER_META.manual;
+    }
+    function getInvestAccounts() {
+      return Array.isArray(holdings.accounts) && holdings.accounts.length
+        ? holdings.accounts
+        : DEFAULT_INVEST_ACCOUNTS;
+    }
+    function getInvestAccountById(accId) {
+      if (!accId) return null;
+      return getInvestAccounts().find((a) => a.id === accId) || null;
+    }
+    function getInvestAccountName(accId) {
+      const acc = getInvestAccountById(accId);
+      if (acc && acc.name) return acc.name;
+      if (BROKER_META[accId]) return BROKER_META[accId].name;
+      return "";
+    }
+    function getHoldingAccountId(it) {
+      if (it && it.accountId && getInvestAccountById(it.accountId)) return it.accountId;
+      if (it && BUILTIN_ACC_IDS.has(it.broker)) return it.broker;
+      return "";
+    }
+    function getInvestAccountCash(acc) {
+      if (!acc) return 0;
+      if (BUILTIN_ACC_IDS.has(acc.id)) {
+        return round1(Math.max(0, Number(holdings.cashByBroker?.[acc.id]?.totalMan) || 0));
+      }
+      return round1(Math.max(0, Number(acc.cashMan) || 0));
+    }
+    function customAccountsCashTotal() {
+      return round1(getInvestAccounts()
+        .filter((a) => !BUILTIN_ACC_IDS.has(a.id))
+        .reduce((s, a) => s + Math.max(0, Number(a.cashMan) || 0), 0));
     }
     function getGroupDisplayName(key) {
       const g = getGroupMeta(key);
@@ -10213,11 +10349,13 @@ const PRESETS = {
     }
     function linkedBrokerCashTotal() {
       const cb = holdings.cashByBroker || {};
-      return round1(["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0));
+      const builtInSum = ["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0);
+      return round1(builtInSum + customAccountsCashTotal());
     }
     function hasAnySyncedCashData() {
       const cb = holdings.cashByBroker || {};
       if (["kis", "toss", "kiwoom"].some((k) => Boolean(cb[k]?.updatedAt) || (Number(cb[k]?.totalMan) || 0) > 0)) return true;
+      if (getInvestAccounts().some((a) => !BUILTIN_ACC_IDS.has(a.id) && (Number(a.cashMan) || 0) > 0)) return true;
       return (holdings.items || []).some((it) => it.bucket === "cash" && (Number(it.amt) || 0) > 0);
     }
     function linkedCashTotal() {
@@ -10267,6 +10405,7 @@ const PRESETS = {
             return {
               id: typeof it.id === "string" && it.id ? it.id : `h_${Date.now()}_${idx}`,
               broker: validBrokers.has(it.broker) ? it.broker : "manual",
+              accountId: typeof it.accountId === "string" ? it.accountId.trim() : "",
               ticker,
               name: typeof it.name === "string" ? it.name.trim() : "",
               bucket: validBuckets.has(it.bucket) ? it.bucket : "stock",
@@ -10285,6 +10424,19 @@ const PRESETS = {
           if (typeof raw.aliases[g.key] === "string") aliases[g.key] = raw.aliases[g.key].trim();
         });
       }
+      const rawAccs = Array.isArray(raw.accounts) ? raw.accounts : [];
+      const accMap = new Map();
+      DEFAULT_INVEST_ACCOUNTS.forEach((d) => accMap.set(d.id, { ...d }));
+      rawAccs.forEach((a, idx) => {
+        if (!a || typeof a !== "object") return;
+        const id = typeof a.id === "string" && a.id.trim() ? a.id.trim() : `acc_${idx}`;
+        const broker = validBrokers.has(a.broker) ? a.broker : (BUILTIN_ACC_IDS.has(id) ? id : "manual");
+        const fallbackName = BROKER_META[broker]?.name || "투자 계좌";
+        const name = typeof a.name === "string" && a.name.trim() ? a.name.trim() : fallbackName;
+        const cashMan = BUILTIN_ACC_IDS.has(id) ? 0 : round1(Math.max(0, Number(a.cashMan) || 0));
+        accMap.set(id, { id, broker, name, cashMan });
+      });
+      const accounts = [...accMap.values()];
       const cashByBroker = JSON.parse(JSON.stringify(DEFAULT_CASH_BY_BROKER));
       if (raw.cashByBroker && typeof raw.cashByBroker === "object") {
         ["kis", "toss", "kiwoom"].forEach((k) => {
@@ -10304,6 +10456,7 @@ const PRESETS = {
         syncCashOnly: true,
         isCustom: Boolean(raw.isCustom),
         aliases,
+        accounts,
         cashByBroker,
         items
       };
@@ -11636,14 +11789,19 @@ const PRESETS = {
       const sorted = items.slice().sort((a, b) => (b.amt || 0) - (a.amt || 0));
       const rows = sorted.map((it, idx) => {
         const g = getGroupMeta(it.group);
+        const gName = getGroupDisplayName(it.group);
+        const tkUp = String(it.ticker || "").trim().toUpperCase();
+        const subParts = [];
+        if (it.name && it.ticker) subParts.push(it.ticker);
+        if (gName && gName.trim().toUpperCase() !== tkUp) subParts.push(gName);
         return {
           key: it.id,
-          label: it.ticker,
+          label: it.name || it.ticker,
           groupLabel: g.label,
           groupColor: g.color,
           brokerKey: it.broker || "manual",
           color: ITEM_PALETTE[idx % ITEM_PALETTE.length],
-          sub: it.name ? `${it.name} · ${getGroupDisplayName(it.group)}` : getGroupDisplayName(it.group),
+          sub: subParts.join(" · "),
           qtyText: formatQty(it.qty),
           avgText: formatAvgPrice(it.avgPrice, it.currency),
           costAmt: round1(it.costAmt || 0),
@@ -11869,7 +12027,7 @@ const PRESETS = {
           return `
             <div class="pf-hold-wrap">
               <div class="pf-row">
-                <span class="pf-name" title="${escapeHtml(en.label)}"><span class="inv-ho-dot" style="background:${en.color};"></span>${escapeHtml(en.label)}</span>
+                <span class="pf-name" title="${escapeHtml(en.sub ? `${en.label} (${en.sub})` : en.label)}"><span class="inv-ho-dot" style="background:${en.color};"></span><span class="pf-name-txt">${escapeHtml(en.label)}</span></span>
                 <span class="pf-hold-amt">${en.amt.toLocaleString()}만</span>
                 ${barHtml}
                 <span class="pf-row-ratio-txt">${ratioTxt}</span>
@@ -11941,7 +12099,7 @@ const PRESETS = {
           return `<tr>
             <td><span class="broker-pill" style="background:${bm.color}22;color:${bm.color};border-color:${bm.color}55;">${bm.label}</span></td>
             <td><span style="color:${bkm.color};font-weight:700;">${bkm.label}</span></td>
-            <td><strong>${escapeHtml(it.ticker)}</strong>${it.name ? `<div style="font-size:10px;color:var(--muted);">${escapeHtml(it.name)}</div>` : ""}</td>
+            <td><strong>${escapeHtml(it.name || it.ticker)}</strong>${it.name && it.ticker ? `<div style="font-size:10px;color:var(--muted);">${escapeHtml(it.ticker)}</div>` : ""}</td>
             <td>${escapeHtml(grpLabel)}</td>
             <td class="right">${formatQty(it.qty)}</td>
             <td class="right">${formatAvgPrice(it.avgPrice, it.currency)}</td>
@@ -11990,16 +12148,77 @@ const PRESETS = {
         const cls = minAgo >= 60 * 72 ? "old" : minAgo >= 60 * 24 ? "stale" : "fresh";
         return { text: stamp, rel, cls };
       };
+      const accounts = getInvestAccounts();
+      const vhAccCountEl = document.getElementById("vhAccCount");
+      const vhHoldCountEl = document.getElementById("vhHoldCount");
+      const vhStockTotalEl = document.getElementById("vhStockTotal");
+      const vhCashTotalEl = document.getElementById("vhCashTotal");
+      if (vhAccCountEl) vhAccCountEl.textContent = `${accounts.length}개`;
+      if (vhHoldCountEl) vhHoldCountEl.textContent = `${items.length}개`;
+      if (vhStockTotalEl) vhStockTotalEl.textContent = `${stockTotal.toLocaleString()}만 원`;
+      if (vhCashTotalEl) vhCashTotalEl.textContent = `${round1(brokerCashTotal + cashItemsTotal).toLocaleString()}만 원`;
+
+      // Dynamic invest accounts grid (editable account names + deposits + per-account holding summary)
+      const accGridEl = document.getElementById("cashBrokerGrid");
+      const accSig = accounts.map((a) => `${a.id}|${a.broker}|${a.name}`).join(";;");
+      if (accGridEl && accGridEl.dataset.sig !== accSig) {
+        accGridEl.dataset.sig = accSig;
+        accGridEl.innerHTML = accounts.map((acc) => {
+          const isBuiltin = BUILTIN_ACC_IDS.has(acc.id);
+          const bm = getBrokerMeta(acc.broker || "manual");
+          const inputId = acc.id === "kis" ? "cashBrokerKis" : acc.id === "toss" ? "cashBrokerToss" : acc.id === "kiwoom" ? "cashBrokerKiwoom" : "";
+          const metaId = acc.id === "kis" ? "cashBrokerKisMeta" : acc.id === "toss" ? "cashBrokerTossMeta" : acc.id === "kiwoom" ? "cashBrokerKiwoomMeta" : `accMeta_${acc.id}`;
+          const cashAttr = isBuiltin ? `data-broker-cash="${escapeHtml(acc.id)}"` : `data-acc-cash="${escapeHtml(acc.id)}"`;
+          const val = getInvestAccountCash(acc);
+          return `<div class="cash-broker-item" data-acc-card="${escapeHtml(acc.id)}">
+            <div class="inv-acc-head">
+              <div class="inv-acc-head-left">
+                <span class="sl-dot" style="background:${bm.color};"></span>
+                <span class="broker-pill" style="background:${bm.color}22;color:${bm.color};border-color:${bm.color}55;">${isBuiltin ? `${bm.label} · API` : bm.label}</span>
+              </div>
+              ${!isBuiltin ? `<button type="button" class="inv-acc-del" data-acc-del="${escapeHtml(acc.id)}">삭제</button>` : ""}
+            </div>
+            <label>계좌명
+              <input type="text" maxlength="24" data-acc-name="${escapeHtml(acc.id)}" value="${escapeHtml(acc.name)}" placeholder="예: 한국투자 ISA" />
+            </label>
+            <label>예수금 합계 (만 원)
+              <input type="number" min="0" step="0.1" ${inputId ? `id="${inputId}"` : ""} ${cashAttr} value="${val}" />
+            </label>
+            <span class="sl-sub" id="${escapeHtml(metaId)}">미연동</span>
+            <div class="inv-acc-stats" data-acc-stat="${escapeHtml(acc.id)}"></div>
+          </div>`;
+        }).join("");
+      }
+
+      accounts.forEach((acc) => {
+        const isBuiltin = BUILTIN_ACC_IDS.has(acc.id);
+        const inpEl = isBuiltin
+          ? accGridEl?.querySelector(`[data-broker-cash="${acc.id}"]`)
+          : accGridEl?.querySelector(`[data-acc-cash="${acc.id}"]`);
+        const curVal = getInvestAccountCash(acc);
+        if (inpEl && document.activeElement !== inpEl) inpEl.value = curVal;
+
+        const matchedItems = items.filter((it) => getHoldingAccountId(it) === acc.id);
+        const matchedSum = round1(matchedItems.reduce((s, it) => s + (Number(it.amt) || 0), 0));
+        const statEl = accGridEl?.querySelector(`[data-acc-stat="${acc.id}"]`);
+        if (statEl) {
+          statEl.innerHTML = `<span>보유 <strong>${matchedItems.length}종목</strong></span><span>평가 <strong>${matchedSum.toLocaleString()}만</strong></span>`;
+        }
+        if (!isBuiltin) {
+          const metaEl = document.getElementById(`accMeta_${acc.id}`);
+          if (metaEl) metaEl.textContent = curVal > 0 ? `수동 입력됨 · ${curVal.toLocaleString()}만 원` : "예수금 0원";
+        }
+      });
+
       const brokerInputs = [
-        ["kis", "한국투자증권", "cashBrokerKis", "cashBrokerKisMeta"],
-        ["toss", "토스증권", "cashBrokerToss", "cashBrokerTossMeta"],
-        ["kiwoom", "키움증권", "cashBrokerKiwoom", "cashBrokerKiwoomMeta"]
+        ["kis", "한국투자증권", "cashBrokerKisMeta"],
+        ["toss", "토스증권", "cashBrokerTossMeta"],
+        ["kiwoom", "키움증권", "cashBrokerKiwoomMeta"]
       ];
       const stripHtml = [];
-      brokerInputs.forEach(([key, label, inputId, metaId]) => {
+      brokerInputs.forEach(([key, fallbackLabel, metaId]) => {
+        const label = getInvestAccountName(key) || fallbackLabel;
         const entry = cb[key] || { krw: 0, usd: 0, totalMan: 0, updatedAt: null };
-        const el = document.getElementById(inputId);
-        if (el && document.activeElement !== el) el.value = entry.totalMan || 0;
         const metaEl = document.getElementById(metaId);
         const sync = formatBrokerSyncKst(entry.updatedAt);
         if (metaEl) {
@@ -12014,22 +12233,65 @@ const PRESETS = {
         const statusText = entry.updatedAt
           ? `${sync.text} (${sync.rel})`
           : (entry.totalMan || 0) > 0 ? "수동 입력" : "미연동";
-        stripHtml.push(`<div class="v6-bchip ${sync.cls}"><span class="bname"><span class="bdot"></span>${label}</span><span class="btime">${statusText}</span></div>`);
+        stripHtml.push(`<div class="v6-bchip ${sync.cls}"><span class="bname"><span class="bdot"></span>${escapeHtml(label)}</span><span class="btime">${statusText}</span></div>`);
       });
       const stripEl = document.getElementById("v6BrokerSyncStrip");
       if (stripEl) stripEl.innerHTML = stripHtml.join("");
       renderV7PricePanel();
 
+      // Sync #holdingAccount select dropdown in add form
+      const hAccSel = document.getElementById("holdingAccount");
+      if (hAccSel) {
+        const prevAccVal = hAccSel.value;
+        hAccSel.innerHTML = `<option value="">계좌 미지정</option>` + accounts.map((a) =>
+          `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`
+        ).join("");
+        if (prevAccVal && (prevAccVal === "" || accounts.some((a) => a.id === prevAccVal))) {
+          hAccSel.value = prevAccVal;
+        }
+      }
+
+      // Account filter bar above holdings list
+      if (selectedInvestAccFilter !== "all" && selectedInvestAccFilter !== "__none__" && !accounts.some((a) => a.id === selectedInvestAccFilter)) {
+        selectedInvestAccFilter = "all";
+      }
+      const fBarEl = document.getElementById("holdingAccFilterBar");
+      if (fBarEl) {
+        const noneCount = items.filter((it) => !getHoldingAccountId(it)).length;
+        const chips = [
+          `<button type="button" class="inv-acc-chip${selectedInvestAccFilter === "all" ? " active" : ""}" data-acc-filter="all">전체 (${items.length})</button>`,
+          ...accounts.map((a) => {
+            const cnt = items.filter((it) => getHoldingAccountId(it) === a.id).length;
+            return `<button type="button" class="inv-acc-chip${selectedInvestAccFilter === a.id ? " active" : ""}" data-acc-filter="${escapeHtml(a.id)}">${escapeHtml(a.name)} (${cnt})</button>`;
+          })
+        ];
+        if (noneCount > 0) {
+          chips.push(`<button type="button" class="inv-acc-chip${selectedInvestAccFilter === "__none__" ? " active" : ""}" data-acc-filter="__none__">미지정 (${noneCount})</button>`);
+        }
+        fBarEl.innerHTML = chips.join("");
+      }
+
+      const filteredItems = selectedInvestAccFilter === "all"
+        ? items
+        : selectedInvestAccFilter === "__none__"
+          ? items.filter((it) => !getHoldingAccountId(it))
+          : items.filter((it) => getHoldingAccountId(it) === selectedInvestAccFilter);
+
       const listEl = document.getElementById("holdingList");
-      if (!items.length) {
-        listEl.innerHTML = `<div class="empty-msg">등록된 종목이 없습니다. 위 입력칸에서 주식 · 원자재 · 현금 종목을 추가하세요.</div>`;
+      if (!filteredItems.length) {
+        listEl.innerHTML = `<div class="empty-msg">${items.length ? "선택한 계좌에 등록된 종목이 없습니다." : "등록된 종목이 없습니다. 위 입력칸에서 주식 · 원자재 · 현금 종목을 추가하세요."}</div>`;
       } else {
-        listEl.innerHTML = items.map((it) => {
+        listEl.innerHTML = filteredItems.map((it) => {
           const bkt = it.bucket || "stock";
           const g = getGroupMeta(it.group);
           const bkm = getBucketMeta(bkt);
           const bm = getBrokerMeta(it.broker || "manual");
+          const curAccId = getHoldingAccountId(it);
+          const curAccName = curAccId ? getInvestAccountName(curAccId) : "";
           const pnl = calcPnl(it.amt, it.costAmt);
+          const accOpts = `<option value="">계좌 미지정</option>` + accounts.map((a) =>
+            `<option value="${escapeHtml(a.id)}" ${a.id === curAccId ? "selected" : ""}>${escapeHtml(a.name)}</option>`
+          ).join("");
           const grpOpts = HOLDING_GROUPS.map((grp) =>
             `<option value="${grp.key}" ${grp.key === it.group ? "selected" : ""}>${escapeHtml(getGroupDisplayName(grp.key))}</option>`
           ).join("");
@@ -12045,18 +12307,22 @@ const PRESETS = {
                 <div class="holding-info">
                   <strong>
                     <span class="sl-dot" style="background:${bkt === "stock" ? g.color : bkm.color};"></span>
-                    ${escapeHtml(it.ticker)}
+                    ${escapeHtml(it.name || it.ticker)}
+                    ${curAccName ? `<span class="inv-acc-pill">${escapeHtml(curAccName)}</span>` : ""}
                     <span class="broker-pill" style="background:${bm.color}22;color:${bm.color};border-color:${bm.color}55;">${bm.label}</span>
                     ${(it.broker || "manual") === "manual" && resolveLiveQuote(it.ticker) && (Number(it.qty) || 0) > 0 ? `<span class="v7-auto-badge" title="연동 시세로 평가금액 자동 계산">자동 시세</span>` : ""}
                     <span class="grp-pill" style="background:${bkm.color}24;color:${bkm.color};border-color:${bkm.color}66;">${bkm.label}</span>
                     ${bkt === "stock" ? `<span class="grp-pill" style="background:${g.color}24;color:${g.color};border-color:${g.color}66;">${escapeHtml(g.label)}</span>` : ""}
                   </strong>
-                  <span>${escapeHtml(it.name || "종목명 미입력")}</span>
+                  <span>${escapeHtml(it.name ? (it.ticker || "") : "종목명 미입력")}</span>
                 </div>
                 <button type="button" class="btn danger sm" data-hdel="${escapeHtml(it.id)}">삭제</button>
               </div>
               <div class="holding-card-grid">
-                <label>증권사
+                <label>투자 계좌
+                  <select data-hfield="accountId" data-hid="${escapeHtml(it.id)}">${accOpts}</select>
+                </label>
+                <label>증권사 (연동)
                   <select data-hfield="broker" data-hid="${escapeHtml(it.id)}">${brokerOpts}</select>
                 </label>
                 <label>대분류
@@ -12093,7 +12359,11 @@ const PRESETS = {
       }
 
       const listSumLbl = document.getElementById("v2HoldingListSumLabel");
-      if (listSumLbl) listSumLbl.textContent = `등록된 종목 목록 (${items.length}개)`;
+      if (listSumLbl) {
+        listSumLbl.textContent = selectedInvestAccFilter === "all"
+          ? `등록된 종목 목록 (${items.length}개)`
+          : `등록된 종목 목록 (${filteredItems.length} / ${items.length}개)`;
+      }
       syncHoldingGroupSelect();
 
       document.getElementById("groupAliasList").innerHTML = HOLDING_GROUPS.map((g) => `
@@ -12404,23 +12674,28 @@ const PRESETS = {
             }).filter((x) => x.amt > 0).sort((a, b) => b.amt - a.amt);
             return { total, totalCost, count: items.length, entries };
           }
-          const entries = items.slice().sort((a, b) => (b.amt || 0) - (a.amt || 0)).map((it, idx) => ({
-            key: it.id || `s_${idx}`,
-            label: it.ticker || it.name || "종목",
-            sub: it.group ? getGroupDisplayName(it.group) : "",
-            color: ITEM_PALETTE[idx % ITEM_PALETTE.length],
-            amt: round1(it.amt),
-            costAmt: round1(it.costAmt || 0)
-          }));
+          const entries = items.slice().sort((a, b) => (b.amt || 0) - (a.amt || 0)).map((it, idx) => {
+            const gName = it.group ? getGroupDisplayName(it.group) : "";
+            const tkUp = String(it.ticker || "").trim().toUpperCase();
+            const subParts = [];
+            if (it.name && it.ticker) subParts.push(it.ticker);
+            if (gName && gName.trim().toUpperCase() !== tkUp) subParts.push(gName);
+            return {
+              key: it.id || `s_${idx}`,
+              label: it.name || it.ticker || "종목",
+              sub: subParts.join(" · "),
+              color: ITEM_PALETTE[idx % ITEM_PALETTE.length],
+              amt: round1(it.amt),
+              costAmt: round1(it.costAmt || 0)
+            };
+          });
           return { total, totalCost, count: items.length, entries };
         }
         const entries = [];
         if (bucketKey === "cash") {
-          const bNames = { kis: "한국투자증권 예수금", toss: "토스증권 예수금", kiwoom: "키움증권 예수금" };
-          const cb = holdings.cashByBroker || {};
-          ["kis", "toss", "kiwoom"].forEach((k, idx) => {
-            const v = round1(Math.max(0, Number(cb[k]?.totalMan) || 0));
-            if (v > 0) entries.push({ key: `cb_${k}`, label: bNames[k], sub: "예수금", color: ITEM_PALETTE[idx % ITEM_PALETTE.length], amt: v, costAmt: 0 });
+          getInvestAccounts().forEach((acc, idx) => {
+            const v = getInvestAccountCash(acc);
+            if (v > 0) entries.push({ key: `cb_${acc.id}`, label: acc.name, sub: "예수금", color: ITEM_PALETTE[idx % ITEM_PALETTE.length], amt: v, costAmt: 0 });
           });
         }
         (holdings.items || [])
@@ -12428,8 +12703,8 @@ const PRESETS = {
           .forEach((it, idx) => {
             entries.push({
               key: it.id || `${bucketKey}_${idx}`,
-              label: it.ticker || it.name || "자산",
-              sub: it.name && it.ticker ? it.name : "",
+              label: it.name || it.ticker || "자산",
+              sub: it.name && it.ticker ? it.ticker : "",
               color: ITEM_PALETTE[(entries.length) % ITEM_PALETTE.length],
               amt: round1(it.amt),
               costAmt: round1(it.costAmt || 0)
@@ -12606,7 +12881,7 @@ const PRESETS = {
             const subSpan = e.sub ? `<span class="inv-ho-sub-lbl">${escapeHtml(e.sub)}</span>` : "";
             return `<div class="inv-ho-row" data-hd-key="${escapeHtml(e.key)}">
               <div class="inv-ho-row-top">
-                <span class="inv-ho-name"><span class="inv-ho-dot" style="background:${e.color};"></span>${escapeHtml(e.label)}${retTag}</span>
+                <span class="inv-ho-name" title="${escapeHtml(e.label)}"><span class="inv-ho-dot" style="background:${e.color};"></span><span class="inv-ho-lbl-txt">${escapeHtml(e.label)}</span>${retTag}</span>
                 <span class="inv-ho-nums"><span class="inv-ho-amt">${e.amt.toLocaleString()}만</span><span class="inv-ho-pct">${pct.toFixed(1)}%</span></span>
               </div>
               <div class="inv-ho-bar-line">
@@ -12636,7 +12911,7 @@ const PRESETS = {
             if (tEl && mEl && sEl) {
               if (hit) {
                 const hp = sub.total > 0 ? (hit.amt / sub.total) * 100 : 0;
-                tEl.textContent = hit.label;
+                tEl.textContent = hit.label.length > 12 ? hit.label.slice(0, 11) + "…" : hit.label;
                 mEl.textContent = `${hit.amt.toLocaleString()}만`;
                 sEl.textContent = `${hp.toFixed(1)}%`;
               } else {
@@ -13123,9 +13398,8 @@ const PRESETS = {
             })()
           : m.key === "cash"
             ? (() => {
-                const cb = holdings.cashByBroker || {};
-                const parts = ["kis", "toss", "kiwoom"]
-                  .map((k) => ({ name: BROKER_META[k].label, amt: round1(Math.max(0, Number(cb[k]?.totalMan) || 0)) }))
+                const parts = getInvestAccounts()
+                  .map((a) => ({ name: a.name, amt: getInvestAccountCash(a) }))
                   .filter((x) => x.amt > 0);
                 const cashItems = (holdings.items || []).filter((it) => it.bucket === "cash" && (Number(it.amt) || 0) > 0);
                 const cashItemSum = round1(cashItems.reduce((s, it) => s + Number(it.amt), 0));
@@ -13526,16 +13800,95 @@ const PRESETS = {
       render();
     });
 
+    document.getElementById("invAccAddBtn")?.addEventListener("click", () => {
+      const nameInp = document.getElementById("invAccNewName");
+      const brkSel = document.getElementById("invAccNewBroker");
+      const name = (nameInp?.value || "").trim();
+      const broker = brkSel?.value || "manual";
+      if (!name) { showToast("추가할 투자 계좌명을 입력해 주세요."); return; }
+      if (!Array.isArray(holdings.accounts)) holdings.accounts = JSON.parse(JSON.stringify(DEFAULT_INVEST_ACCOUNTS));
+      if (holdings.accounts.some((a) => a.name.trim().toLowerCase() === name.toLowerCase())) {
+        showToast("이미 존재하는 투자 계좌명입니다.");
+        return;
+      }
+      const newId = "acc_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
+      holdings.accounts.push({ id: newId, broker, name, cashMan: 0 });
+      holdings.isCustom = true;
+      saveJson(HOLDINGS_KEY, holdings);
+      if (nameInp) nameInp.value = "";
+      render();
+      showToast(`'${name}' 투자 계좌를 추가했습니다.`);
+    });
+
     document.getElementById("cashBrokerGrid").addEventListener("input", (e) => {
       const bKey = e.target.dataset.brokerCash;
-      if (!bKey || !holdings.cashByBroker || !holdings.cashByBroker[bKey]) return;
-      const val = round1(Math.max(0, parseFloat(e.target.value) || 0));
-      holdings.cashByBroker[bKey].totalMan = val;
-      holdings.cashByBroker[bKey].updatedAt = null;
+      if (bKey && holdings.cashByBroker && holdings.cashByBroker[bKey]) {
+        const val = round1(Math.max(0, parseFloat(e.target.value) || 0));
+        holdings.cashByBroker[bKey].totalMan = val;
+        holdings.cashByBroker[bKey].updatedAt = null;
+        holdings.isCustom = true;
+        saveJson(HOLDINGS_KEY, holdings);
+        applyHoldingsToStockBucket();
+        render();
+        return;
+      }
+      const accId = e.target.dataset.accCash;
+      if (accId) {
+        const acc = getInvestAccountById(accId);
+        if (!acc) return;
+        acc.cashMan = round1(Math.max(0, parseFloat(e.target.value) || 0));
+        holdings.isCustom = true;
+        saveJson(HOLDINGS_KEY, holdings);
+        applyHoldingsToStockBucket();
+        render();
+      }
+    });
+
+    document.getElementById("cashBrokerGrid").addEventListener("change", (e) => {
+      const accId = e.target.dataset.accName;
+      if (!accId) return;
+      const acc = getInvestAccountById(accId);
+      if (!acc) return;
+      const nextName = e.target.value.trim();
+      if (!nextName) {
+        e.target.value = acc.name;
+        showToast("계좌명은 비워둘 수 없습니다.");
+        return;
+      }
+      acc.name = nextName;
+      holdings.isCustom = true;
+      saveJson(HOLDINGS_KEY, holdings);
+      render();
+      showToast(`투자 계좌명을 '${nextName}'(으)로 변경했습니다.`);
+    });
+
+    document.getElementById("cashBrokerGrid").addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-acc-del]");
+      if (!delBtn) return;
+      const accId = delBtn.dataset.accDel;
+      if (BUILTIN_ACC_IDS.has(accId)) return;
+      const acc = getInvestAccountById(accId);
+      if (!acc) return;
+      const usedCount = holdings.items.filter((it) => it.accountId === accId).length;
+      const msg = usedCount > 0
+        ? `'${acc.name}' 계좌를 삭제할까요?\n소속된 ${usedCount}개 종목은 '계좌 미지정'으로 이동됩니다.`
+        : `'${acc.name}' 계좌를 삭제할까요?`;
+      if (!confirm(msg)) return;
+      holdings.accounts = holdings.accounts.filter((a) => a.id !== accId);
+      holdings.items.forEach((it) => { if (it.accountId === accId) it.accountId = ""; });
+      if (selectedInvestAccFilter === accId) selectedInvestAccFilter = "all";
       holdings.isCustom = true;
       saveJson(HOLDINGS_KEY, holdings);
       applyHoldingsToStockBucket();
       render();
+      showToast(`'${acc.name}' 계좌를 삭제했습니다.`);
+    });
+
+    document.getElementById("holdingAccFilterBar")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-acc-filter]");
+      if (!btn) return;
+      selectedInvestAccFilter = btn.dataset.accFilter || "all";
+      renderHoldingsSettings();
     });
 
     document.getElementById("holdingBucket").addEventListener("change", (e) => {
@@ -13544,6 +13897,7 @@ const PRESETS = {
 
     document.getElementById("holdingForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const accountId = document.getElementById("holdingAccount")?.value || "";
       const broker = document.getElementById("holdingBroker").value;
       const ticker = document.getElementById("holdingTicker").value.trim().toUpperCase();
       const name = document.getElementById("holdingName").value.trim();
@@ -13556,7 +13910,7 @@ const PRESETS = {
       const amt = round1(Math.max(0, parseFloat(document.getElementById("holdingAmt").value) || 0));
       if (!ticker) { showToast("티커/종목코드를 입력해 주세요."); return; }
 
-      const existing = holdings.items.find((it) => it.ticker === ticker && (it.broker || "manual") === broker);
+      const existing = holdings.items.find((it) => it.ticker === ticker && (it.broker || "manual") === broker && (it.accountId || "") === accountId);
       if (existing) {
         existing.bucket = bucket;
         existing.group = group;
@@ -13566,18 +13920,19 @@ const PRESETS = {
         if (avgPrice > 0) existing.avgPrice = avgPrice;
         existing.costAmt = round1((existing.costAmt || 0) + costAmt);
         existing.amt = round1((existing.amt || 0) + amt);
-        showToast(`${ticker} (${getBrokerMeta(broker).label}) 금액·수량을 합산하고 분류를 업데이트했습니다.`);
+        showToast(`${name || ticker} (${getInvestAccountName(accountId) || getBrokerMeta(broker).label}) 금액·수량을 합산하고 분류를 업데이트했습니다.`);
       } else {
         holdings.items.push({
           id: `h_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          broker, ticker, name, bucket, group, currency, qty, avgPrice, costAmt, amt
+          broker, accountId, ticker, name, bucket, group, currency, qty, avgPrice, costAmt, amt
         });
-        showToast(`${ticker} (${getBucketMeta(bucket).label}${bucket === "stock" ? " · " + getGroupMeta(group).label : ""}) 추가했습니다.`);
+        showToast(`${name || ticker} (${getBucketMeta(bucket).label}${bucket === "stock" ? " · " + getGroupMeta(group).label : ""}) 추가했습니다.`);
       }
       holdings.isCustom = true;
       saveJson(HOLDINGS_KEY, holdings);
       applyHoldingsToStockBucket();
       document.getElementById("holdingForm").reset();
+      if (document.getElementById("holdingAccount")) document.getElementById("holdingAccount").value = accountId;
       document.getElementById("holdingBroker").value = broker;
       document.getElementById("holdingBucket").value = bucket;
       document.getElementById("holdingGroup").value = group;
@@ -13595,7 +13950,10 @@ const PRESETS = {
       if (!hid || !field) return;
       const item = holdings.items.find((it) => it.id === hid);
       if (!item) return;
-      if (field === "broker") {
+      if (field === "accountId") {
+        item.accountId = target.value || "";
+        showToast(`${item.name || item.ticker} 계좌 → ${getInvestAccountName(item.accountId) || "미지정"} 변경했습니다.`);
+      } else if (field === "broker") {
         item.broker = target.value;
       } else if (field === "bucket") {
         item.bucket = target.value;
@@ -13989,6 +14347,9 @@ const PRESETS = {
         .filter((it) => (it.broker || "manual") === "manual" && (Number(it.qty) || 0) > 0 && it.ticker)
         .map((it) => it.ticker);
       if (startupTickers.length) fetchLiveQuotesFromProxy(startupTickers, true);
+    }
+    if (btcHolding && btcHolding.isCustom && (Number(btcHolding.qty) || 0) > 0) {
+      fetchLiveBtcPrice(true);
     }
 })();
   </script>
@@ -17803,12 +18164,6 @@ const PRESETS = {
         state.cashItems.filter((x) => ["입출금", "CMA", "현금"].includes(x.type)).forEach((x) => {
           liquidItems.push({ name: x.name, type: x.type, sub: x.memo || "", amt: r1(x.amt), maturity: x.maturity || "" });
         });
-        linked.brokerCashParts.forEach((p) => {
-          liquidItems.push({ name: `${p.label} 예수금`, type: "증권현금", sub: "투자 탭 연동", amt: r1(p.amt), maturity: "" });
-        });
-        linked.cashHoldings.forEach((it) => {
-          liquidItems.push({ name: it.name || it.ticker, type: "현금성 종목", sub: `${BROKER_LABELS[it.broker] || "직접"} · ${it.ticker || ""}`, amt: r1(Number(it.amt) || 0), maturity: "" });
-        });
 
         const savingsItems = state.cashItems.filter((x) => !["입출금", "CMA", "현금"].includes(x.type)).map((x) => ({
           name: x.name, type: x.type, sub: x.memo || "", amt: r1(x.amt), maturity: x.maturity || ""
@@ -17829,10 +18184,36 @@ const PRESETS = {
             pnlPct: cost > 0 ? ((amt - cost) / cost) * 100 : null
           });
         });
+        linked.brokerCashParts.forEach((p) => {
+          investItems.push({
+            name: `${p.label} 예수금`,
+            ticker: "",
+            type: "증권현금",
+            broker: p.label,
+            qty: 0,
+            cost: 0,
+            amt: r1(p.amt),
+            pnl: null,
+            pnlPct: null
+          });
+        });
+        linked.cashHoldings.forEach((it) => {
+          investItems.push({
+            name: it.name || it.ticker,
+            ticker: it.ticker || "",
+            type: "현금성 종목",
+            broker: BROKER_LABELS[it.broker] || "직접",
+            qty: Number(it.qty) || 0,
+            cost: r1(Number(it.costAmt) || 0),
+            amt: r1(Number(it.amt) || 0),
+            pnl: null,
+            pnlPct: null
+          });
+        });
         if (linked.btc > 0) {
           investItems.push({ name: "비트코인 (BTC)", ticker: "BTC", type: "가상자산", broker: "통합", qty: 0, cost: 0, amt: r1(linked.btc), pnl: null, pnlPct: null });
         }
-        const itemizedStock = r1(investItems.filter((x) => x.type !== "원자재" && x.type !== "가상자산").reduce((s, x) => s + x.amt, 0));
+        const itemizedStock = r1(investItems.filter((x) => !["원자재", "가상자산", "증권현금", "현금성 종목"].includes(x.type)).reduce((s, x) => s + x.amt, 0));
         if (linked.stock > itemizedStock + 0.5) {
           investItems.push({ name: "기타 주식 (버킷 잔액)", ticker: "", type: "주식", broker: "통합", qty: 0, cost: 0, amt: r1(linked.stock - itemizedStock), pnl: null, pnlPct: null });
         }
@@ -17904,9 +18285,9 @@ const PRESETS = {
         tAccEl.innerHTML = `
           <div class="bs-side">
             <div class="bs-side-title"><span>I. 자산 (Assets)</span><span class="bs-mask">${fmtMan(grossAssets)}</span></div>
-            ${mkLine("liquid", "1. 유동자산", `입출금·CMA·증권예수금 (${bsDetail ? bsDetail.liquidItems.length : 0}건)`, liquidTot, pctOf(liquidTot))}
+            ${mkLine("liquid", "1. 유동자산", `입출금·CMA·현금 (${bsDetail ? bsDetail.liquidItems.length : 0}건)`, liquidTot, pctOf(liquidTot))}
             ${mkLine("savings", "2. 예적금 · 만기자산", `예적금·청약·기타 (${bsDetail ? bsDetail.savingsItems.length : 0}건)`, savingsTot, pctOf(savingsTot))}
-            ${mkLine("invest", "3. 투자자산", `주식·원자재·코인 (${bsDetail ? bsDetail.investItems.length : 0}건)`, investTot, pctOf(investTot))}
+            ${mkLine("invest", "3. 투자자산", `주식·원자재·코인·예수금 (${bsDetail ? bsDetail.investItems.length : 0}건)`, investTot, pctOf(investTot))}
             <div class="bs-line total"><span>자산 총계</span><span class="bs-mask">${fmtMan(grossAssets)}</span></div>
           </div>
           <div class="bs-side">
@@ -18082,9 +18463,15 @@ const PRESETS = {
         const btc = r1(Math.max(0, Number(acc.btc) || 0));
 
         const cb = (hold && hold.cashByBroker) || {};
-        const brokerCashParts = ["kis", "toss", "kiwoom"]
-          .map((k) => ({ key: k, label: BROKER_LABELS[k], amt: r1(Math.max(0, Number(cb[k]?.totalMan) || 0)) }))
+        const accList = Array.isArray(hold?.accounts) ? hold.accounts : [];
+        const nameOf = (k) => accList.find((a) => a && a.id === k)?.name || BROKER_LABELS[k];
+        const builtinParts = ["kis", "toss", "kiwoom"]
+          .map((k) => ({ key: k, label: nameOf(k), amt: r1(Math.max(0, Number(cb[k]?.totalMan) || 0)) }))
           .filter((x) => x.amt > 0);
+        const customParts = accList
+          .filter((a) => a && !["kis", "toss", "kiwoom"].includes(a.id) && (Number(a.cashMan) || 0) > 0)
+          .map((a) => ({ key: a.id, label: a.name || "투자 계좌", amt: r1(Math.max(0, Number(a.cashMan) || 0)) }));
+        const brokerCashParts = [...builtinParts, ...customParts];
         const cashHoldings = ((hold && Array.isArray(hold.items)) ? hold.items : [])
           .filter((it) => it && it.bucket === "cash" && (Number(it.amt) || 0) > 0);
         const cashHoldSum = r1(cashHoldings.reduce((s, it) => s + Number(it.amt), 0));
@@ -18234,7 +18621,7 @@ const PRESETS = {
             const chev = s.hasSub ? `<span class="inv-ho-chev" aria-hidden="true">›</span>` : "";
             return `<button type="button" class="aw-ho-row" data-aw-key="${esc(s.key)}" data-has-sub="${s.hasSub ? "1" : "0"}">
               <div class="inv-ho-row-top">
-                <span class="inv-ho-name"><span class="inv-ho-dot" style="background:${s.color};"></span>${esc(s.label)}${badgeHtml}${subHtml}${chev}</span>
+                <span class="inv-ho-name" title="${esc(s.label)}"><span class="inv-ho-dot" style="background:${s.color};"></span><span class="inv-ho-lbl-txt">${esc(s.label)}</span>${badgeHtml}${subHtml}${chev}</span>
                 <span class="inv-ho-nums"><span class="inv-ho-amt">${fmtMan(s.amt)}</span><span class="inv-ho-pct">${pct.toFixed(1)}%</span></span>
               </div>
               <div class="inv-ho-bar-line">
@@ -18263,7 +18650,7 @@ const PRESETS = {
             if (topEl && mainEl && subEl) {
               if (hit) {
                 const hitShort = fmtManCompact(hit.amt);
-                topEl.textContent = hit.label;
+                topEl.textContent = hit.label.length > 12 ? hit.label.slice(0, 11) + "…" : hit.label;
                 mainEl.textContent = hitShort;
                 mainEl.setAttribute("font-size", hitShort.length > 9 ? "15.5" : "18.5");
                 subEl.textContent = `${((hit.amt / totalVal) * 100).toFixed(1)}%`;
@@ -18348,8 +18735,8 @@ const PRESETS = {
               : "";
             return {
               key: it.id || `stk_${idx}`,
-              label: it.ticker || it.name || "종목",
-              sub: it.ticker && it.name ? it.name : "",
+              label: it.name || it.ticker || "종목",
+              sub: it.name && it.ticker ? it.ticker : "",
               badgeHtml: pnlBadge,
               amt,
               color: AW_PALETTE[idx % AW_PALETTE.length]
@@ -18890,8 +19277,9 @@ const PRESETS = {
           if (item.key === "am_holdings_v1") {
             const hasItems = Array.isArray(parsed.items) && parsed.items.length > 0;
             const cb = parsed.cashByBroker || {};
-            const hasCash = Object.values(cb).some((v) => (Number(v) || 0) > 0);
-            return hasItems || hasCash;
+            const hasBuiltInCash = Object.values(cb).some((v) => (Number(v?.totalMan ?? v) || 0) > 0);
+            const hasCustomAcc = Array.isArray(parsed.accounts) && parsed.accounts.some((a) => a && !["kis", "toss", "kiwoom"].includes(a.id));
+            return hasItems || hasBuiltInCash || hasCustomAcc;
           }
           if (item.key === "am_snapshots_v1") {
             return Array.isArray(parsed.items) && parsed.items.some(
@@ -19327,12 +19715,16 @@ const PRESETS = {
       }
       if (btn && !silent) { btn.disabled = false; btn.textContent = "실시간 시세 반영"; }
       if (price) {
+        const changed = Math.round(Number(btcHolding.priceKrw) || 0) !== price;
         btcHolding.priceKrw = price;
         btcHolding.source = source;
         btcHolding.updatedAt = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
-        saveBtcHolding();
-        applyHoldingsToStockBucket();
-        render();
+        if (!silent || changed) {
+          saveBtcHolding();
+          applyHoldingsToStockBucket();
+          render();
+          if (typeof window.__renderAssetsHub === "function") window.__renderAssetsHub();
+        }
         if (!silent) showToast(`BTC 실시간 시세 반영: ${price.toLocaleString("ko-KR")}원`);
         return true;
       }
@@ -19437,7 +19829,10 @@ const PRESETS = {
         const acc = readJson(ACCOUNTS_KEY, { cash: 0, stock: 0, commodity: 0, btc: 0 });
         const hold = readJson(HOLDINGS_KEY, { cashByBroker: {}, items: [] });
         const cb = hold.cashByBroker || {};
-        const brokerCash = r1(["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0));
+        const customCash = Array.isArray(hold.accounts)
+          ? hold.accounts.filter((a) => a && !["kis", "toss", "kiwoom"].includes(a.id)).reduce((s, a) => s + Math.max(0, Number(a.cashMan) || 0), 0)
+          : 0;
+        const brokerCash = r1(["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0) + customCash);
         const holdCash = r1((hold.items || []).filter((it) => it.bucket === "cash").reduce((s, it) => s + Math.max(0, Number(it.amt) || 0), 0));
         const invStock = Math.max(0, Number(acc.stock) || 0);
         const invComm = Math.max(0, Number(acc.commodity) || 0);
@@ -20170,6 +20565,7 @@ const PRESETS = {
       const viewDca = document.getElementById("view-dca");
       const viewAccounts = document.getElementById("view-accounts");
       const viewRules = document.getElementById("view-rules");
+      const viewHoldings = document.getElementById("view-holdings");
       const viewSettings = document.getElementById("view-settings");
 
       const state = {
@@ -20184,7 +20580,7 @@ const PRESETS = {
         if (sL && ["summary", "records", "plan", "analysis"].includes(sL)) state.lCat = sL;
         else if (sL === "more") state.lCat = "plan";
         const sI = localStorage.getItem(I_TAB_KEY);
-        if (sI && ["overview", "portfolio", "invest", "setup"].includes(sI)) state.iCat = sI;
+        if (sI && ["overview", "portfolio", "invest", "holdings", "setup"].includes(sI)) state.iCat = sI;
       } catch (e) {}
 
       /* 1. Tag Ledger #ledger-view-home children: summary vs records */
@@ -20340,13 +20736,13 @@ const PRESETS = {
         });
       }
 
-      /* Segmented bar inside 투자 → 설정·규칙 (종목·예수금 | 규칙·복사) */
+      /* Segmented bar inside 투자 → 설정·규칙 (시세·분류·지표 | 규칙·복사) */
       const iSetupBarSet = makeSegBar("v4ISetupBarSet", [
-        { id: "settings", label: "종목 · 예수금 설정" },
+        { id: "settings", label: "시세 · 분류 · 지표" },
         { id: "rules", label: "규칙 · 복사" }
       ], (sub) => { state.iSetupSub = sub; applyInvest(); });
       const iSetupBarRule = makeSegBar("v4ISetupBarRule", [
-        { id: "settings", label: "종목 · 예수금 설정" },
+        { id: "settings", label: "시세 · 분류 · 지표" },
         { id: "rules", label: "규칙 · 복사" }
       ], (sub) => { state.iSetupSub = sub; applyInvest(); });
       if (viewSettings) viewSettings.prepend(iSetupBarSet);
@@ -20360,7 +20756,7 @@ const PRESETS = {
       }
 
       const V4_L_ORDER = ["summary", "records", "plan", "analysis"];
-      const V4_I_ORDER = ["overview", "portfolio", "invest", "setup"];
+      const V4_I_ORDER = ["overview", "portfolio", "invest", "holdings", "setup"];
       let lastLCat = state.lCat;
       let lastICat = state.iCat;
       function applyLedger() {
@@ -20404,7 +20800,7 @@ const PRESETS = {
         const dir = prevIdx === -1 || nextIdx === -1 || prevIdx === nextIdx ? "scale" : (nextIdx > prevIdx ? "next" : "prev");
         lastICat = state.iCat;
         document.querySelectorAll("[data-v4-i]").forEach((b) => b.classList.toggle("active", b.dataset.v4I === state.iCat));
-        const views = [viewHome, viewDca, viewAccounts, viewRules, viewSettings].filter(Boolean);
+        const views = [viewHome, viewDca, viewAccounts, viewHoldings, viewRules, viewSettings].filter(Boolean);
         views.forEach((v) => v.classList.remove("active"));
         const animTargets = [];
 
@@ -20431,6 +20827,9 @@ const PRESETS = {
             el.classList.toggle("v4-hidden", el.dataset.v4Igrp !== "trends");
           });
           if (viewAccounts) animTargets.push(viewAccounts);
+        } else if (state.iCat === "holdings") {
+          viewHoldings?.classList.add("active");
+          if (viewHoldings) animTargets.push(viewHoldings);
         } else if (state.iCat === "setup") {
           syncSeg(iSetupBarSet, state.iSetupSub);
           syncSeg(iSetupBarRule, state.iSetupSub);
@@ -20487,6 +20886,7 @@ const PRESETS = {
           if (target === "home") state.iCat = "overview";
           else if (target === "dca") state.iCat = "invest";
           else if (target === "accounts") { state.iCat = "portfolio"; state.iPortSub = "trends"; }
+          else if (target === "holdings") { state.iCat = "holdings"; }
           else if (target === "settings") { state.iCat = "setup"; state.iSetupSub = "settings"; }
           else if (target === "rules") { state.iCat = "setup"; state.iSetupSub = "rules"; }
           setTimeout(applyInvest, 0);
@@ -20855,7 +21255,10 @@ const PRESETS = {
         const acc = readJson(ACCOUNTS_KEY, { stock: 0, commodity: 0, btc: 0 });
         const hold = readJson(HOLDINGS_KEY, { cashByBroker: {}, items: [] });
         const cb = hold.cashByBroker || {};
-        const brokerCash = ["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0);
+        const customCash = Array.isArray(hold.accounts)
+          ? hold.accounts.filter((a) => a && !["kis", "toss", "kiwoom"].includes(a.id)).reduce((s, a) => s + Math.max(0, Number(a.cashMan) || 0), 0)
+          : 0;
+        const brokerCash = ["kis", "toss", "kiwoom"].reduce((s, k) => s + Math.max(0, Number(cb[k]?.totalMan) || 0), 0) + customCash;
         const holdCash = (hold.items || []).filter((x) => x.bucket === "cash").reduce((s, x) => s + Math.max(0, Number(x.amt) || 0), 0);
         const manualCash = (assets.cashItems || []).reduce((s, x) => s + Math.max(0, Number(x.amt) || 0), 0);
         const debt = (assets.debts || []).reduce((s, x) => s + Math.max(0, Number(x.amt) || 0), 0);
