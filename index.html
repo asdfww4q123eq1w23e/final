@@ -1204,6 +1204,34 @@ header { position: sticky; top: 0; z-index: 20;
     }
     .cloud-row strong { color: var(--text); font-weight: 700; }
     .cloud-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .cloud-actions.is-single { grid-template-columns: 1fr; }
+    .cloud-auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      padding: 4px; margin-bottom: 12px; border-radius: 12px;
+      background: var(--bg); border: 1px solid var(--line);
+    }
+    .cloud-auth-tabs button {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 8px; padding: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .cloud-auth-tabs button.active {
+      background: var(--accent); color: #ffffff;
+    }
+    .cloud-submit-btn {
+      background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+      padding: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; min-height: 44px;
+      margin-top: 4px;
+    }
+    .cloud-submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .cloud-status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 6px; font-size: 11.5px; font-weight: 700;
+      color: var(--ok);
+    }
+    .cloud-status-badge .cdot {
+      width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block;
+    }
     .cloud-actions .cloud-btn-main {
       background: var(--accent); color: #fff; border: 0; border-radius: 9px;
       padding: 10px 12px; font-size: 12px; font-weight: 700; cursor: pointer; min-height: 40px;
@@ -1711,7 +1739,7 @@ header { position: sticky; top: 0; z-index: 20;
       .v2-context-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     }
 
-    /* Smooth View Entrance (recommended combo: workspace Soft Cross-Scale 0.34s + sub-tab Directional Slide 0.32s) */
+    /* Smooth View Entrance (recommended combo: workspace Soft Cross-Scale + sub-tab Directional Slide) */
     @keyframes v2FadeUp {
       from { opacity: 0; transform: translateY(12px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -1726,6 +1754,18 @@ header { position: sticky; top: 0; z-index: 20;
     }
     @keyframes v2SlideFromLeft {
       from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes v2SoftScaleMob {
+      from { opacity: 0; transform: scale(0.965); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes v2SlideFromRightMob {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes v2SlideFromLeftMob {
+      from { opacity: 0; transform: translateX(-40px); }
       to   { opacity: 1; transform: translateX(0); }
     }
     @keyframes pfCardReveal {
@@ -1744,6 +1784,20 @@ header { position: sticky; top: 0; z-index: 20;
     }
     main.wrap {
       overflow-x: clip;
+    }
+    @media (max-width: 760px) {
+      .v2-tab-enter {
+        animation: v2SoftScaleMob 0.56s cubic-bezier(0.37, 0, 0.63, 1) both;
+      }
+      .v2-tab-enter.dir-next {
+        animation: v2SlideFromRightMob 0.54s cubic-bezier(0.37, 0, 0.63, 1) both;
+      }
+      .v2-tab-enter.dir-prev {
+        animation: v2SlideFromLeftMob 0.54s cubic-bezier(0.37, 0, 0.63, 1) both;
+      }
+      .inv-ho-slide-track {
+        transition: transform 0.52s cubic-bezier(0.37, 0, 0.63, 1) !important;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       .v2-tab-enter,
@@ -7378,20 +7432,20 @@ header { position: sticky; top: 0; z-index: 20;
         height: 100dvh !important;
         overflow: hidden !important;
       }
-      .modal-backdrop.open > .cloud-modal {
-        box-sizing: border-box !important;
-        max-width: 100vw !important;
-        width: 100% !important;
-        max-height: 86vh !important;
-        max-height: 86dvh !important;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        border-radius: 20px 20px 0 0 !important;
-        border-bottom: 0 !important;
-        padding: 12px 16px calc(20px + env(safe-area-inset-bottom)) !important;
-        animation: v2SheetSlideUp 0.5s cubic-bezier(.16, 1, .3, 1) both;
-      }
+    .modal-backdrop.open > .cloud-modal {
+      box-sizing: border-box !important;
+      max-width: 100vw !important;
+      width: 100% !important;
+      max-height: 86vh !important;
+      max-height: 86dvh !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      border-radius: 20px 20px 0 0 !important;
+      border-bottom: 0 !important;
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom)) !important;
+      animation: v2SheetSlideUp 0.52s cubic-bezier(0.37, 0, 0.63, 1) both;
+    }
       .modal-backdrop .cloud-modal-head {
         position: sticky !important;
         top: -12px !important;
@@ -9746,18 +9800,20 @@ header { position: sticky; top: 0; z-index: 20;
     </div>
   </div>
 
-  <!-- Supabase Cloud Sync Modal -->
+  <!-- Account Modal (Login / Signup / Auto-Save Status) -->
   <div class="modal-backdrop" id="cloudModal" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
     <div class="cloud-modal">
       <div class="cloud-modal-head">
-        <h2 id="cloudModalTitle">클라우드 동기화 (Supabase)</h2>
+        <h2 id="cloudModalTitle">계정</h2>
         <button type="button" class="cloud-close" id="cloudCloseBtn">닫기</button>
       </div>
 
       <div id="cloudLoggedOutPane">
-        <p style="margin:0 0 8px;font-size:12px;color:var(--muted);line-height:1.55;">
-          Supabase 계정으로 로그인하면 <strong>투자 데이터 · 종목 분류 · 가계부 전체</strong>가 PC와 모바일에서 자동 동기화됩니다.
-        </p>
+        <div class="cloud-auth-tabs" role="tablist" aria-label="로그인 또는 회원가입">
+          <button type="button" class="active" id="cloudTabLogin" role="tab" aria-selected="true">로그인</button>
+          <button type="button" id="cloudTabSignup" role="tab" aria-selected="false">회원가입</button>
+        </div>
+
         <form id="cloudLoginForm" class="cloud-form">
           <label>이메일
             <input id="cloudEmail" type="email" autocomplete="email" placeholder="example@email.com" required />
@@ -9765,24 +9821,37 @@ header { position: sticky; top: 0; z-index: 20;
           <label>비밀번호
             <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="비밀번호 입력" required />
           </label>
-          <button type="submit" class="cloud-btn-main" id="cloudLoginBtn" style="background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;min-height:42px;">로그인</button>
+          <button type="submit" class="cloud-submit-btn" id="cloudLoginBtn">로그인</button>
         </form>
+
+        <form id="cloudSignupForm" class="cloud-form" hidden>
+          <label>이메일
+            <input id="cloudSignupEmail" type="email" autocomplete="email" placeholder="example@email.com" required />
+          </label>
+          <label>비밀번호 (6자 이상)
+            <input id="cloudSignupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="6자 이상 입력" required />
+          </label>
+          <label>비밀번호 확인
+            <input id="cloudSignupPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="비밀번호 다시 입력" required />
+          </label>
+          <button type="submit" class="cloud-submit-btn" id="cloudSignupBtn">회원가입</button>
+        </form>
+
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;">
+          가입·로그인하면 내 가계부·투자·자산 데이터가 계정별로 안전하게 분리되어 <strong>자동 저장·자동 불러오기</strong>됩니다.
+        </p>
       </div>
 
       <div id="cloudLoggedInPane" hidden>
         <div class="cloud-user-box">
           <strong id="cloudUserEmail">-</strong>
-          <div style="color:var(--muted);" id="cloudSyncMeta">연결됨 · 동기화 대기 중</div>
+          <div class="cloud-status-badge"><span class="cdot"></span><span id="cloudSyncMeta">자동 저장 켜짐</span></div>
         </div>
-        <div class="cloud-list" id="cloudStatusList"></div>
-        <div class="cloud-actions">
-          <button type="button" class="cloud-btn-main" id="cloudPullBtn">서버에서 불러오기</button>
-          <button type="button" class="cloud-btn-ok" id="cloudPushBtn">내 데이터 서버로 올리기</button>
-          <button type="button" class="cloud-btn-sec" id="cloudSyncNowBtn">지금 동기화</button>
+        <div class="cloud-actions is-single">
           <button type="button" class="cloud-btn-danger" id="cloudLogoutBtn">로그아웃</button>
         </div>
-        <p style="margin:10px 0 0;font-size:11px;color:var(--muted);line-height:1.5;">
-          ※ 로그인 시 서버의 최신 데이터를 자동으로 불러오며, 데이터가 바뀔 때마다 자동으로 Supabase에 저장됩니다. 오프라인 상태에서는 브라우저 저장소(localStorage)만으로도 정상 작동합니다.
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.5;">
+          수정할 때마다 자동으로 저장되며, 다른 기기에서 열거나 다시 들어오면 최신 데이터를 자동으로 불러옵니다.
         </p>
       </div>
 
@@ -18673,16 +18742,21 @@ const PRESETS = {
         { key: "am_v3_prefs_v1", label: "v3 · 목표/프리셋/리밸런싱 설정" },
         { key: "am_v5_prefs_v1", label: "v5 · 실적/감사/시뮬레이터 설정" },
         { key: "am_v7_proxy_url_v1", label: "v7 · 실시간 시세 프록시 URL" },
+        { key: "am_btc_holding_v2", label: "투자 · 비트코인 수량·금액" },
+        { key: "am_stock_groups_v2", label: "투자 · 주식 소분류" },
+        { key: "am_stock_targets_v2", label: "투자 · 개별주식 목표비중" },
+        { key: "am_bubble_rules_v2", label: "투자 · 버블지수 단계별 비중" },
         { key: "payday-ledger-v3", label: "가계부 · 전체 데이터" }
       ];
       const SYNC_KEYS = new Set(SYNC_ITEMS.map((i) => i.key));
       const LINKED_KEY = "am_cloud_linked_uid_v1";
       const LAST_SYNC_KEY = "am_cloud_last_sync_v1";
       const AUTO_PULL_GUARD_KEY = "am_cloud_auto_pull_ts_v1";
-      const AUTO_CHECK_COOLDOWN_MS = 60 * 1000;
+      const AUTO_CHECK_COOLDOWN_MS = 20 * 1000;
 
       const $ = (id) => document.getElementById(id);
       const nativeSetItem = Storage.prototype.setItem;
+      const nativeRemoveItem = Storage.prototype.removeItem;
 
       let client = null;
       let currentUser = null;
@@ -18727,15 +18801,29 @@ const PRESETS = {
       function openModal() { $("cloudModal").classList.add("open"); }
       function closeModal() { $("cloudModal").classList.remove("open"); }
 
-      function renderStatusList() {
-        $("cloudStatusList").innerHTML = SYNC_ITEMS.map((item) => {
-          const hasLocal = localStorage.getItem(item.key) !== null;
-          const remoteTs = remoteMetaMap[item.key];
-          const right = remoteTs
-            ? `서버 ${formatTs(remoteTs)}`
-            : hasLocal ? "로컬만 있음" : "비어 있음";
-          return `<div class="cloud-row"><strong>${item.label}</strong><span>${right}</span></div>`;
-        }).join("");
+      function setAuthTab(mode) {
+        const isSignup = mode === "signup";
+        const tL = $("cloudTabLogin");
+        const tS = $("cloudTabSignup");
+        const fL = $("cloudLoginForm");
+        const fS = $("cloudSignupForm");
+        if (tL) { tL.classList.toggle("active", !isSignup); tL.setAttribute("aria-selected", !isSignup ? "true" : "false"); }
+        if (tS) { tS.classList.toggle("active", isSignup); tS.setAttribute("aria-selected", isSignup ? "true" : "false"); }
+        if (fL) fL.hidden = isSignup;
+        if (fS) fS.hidden = !isSignup;
+        showCloudMsg("", "");
+      }
+
+      function clearLocalAccountData() {
+        isApplyingRemote = true;
+        try {
+          SYNC_ITEMS.forEach((item) => nativeRemoveItem.call(localStorage, item.key));
+          nativeRemoveItem.call(localStorage, LAST_SYNC_KEY);
+          nativeRemoveItem.call(localStorage, LINKED_KEY);
+          try { sessionStorage.removeItem(AUTO_PULL_GUARD_KEY); } catch (e) {}
+        } finally {
+          isApplyingRemote = false;
+        }
       }
 
       function updateAuthUi() {
@@ -18745,18 +18833,36 @@ const PRESETS = {
         if (loggedIn) {
           $("cloudUserEmail").textContent = currentUser.email || "로그인 계정";
           const last = localStorage.getItem(LAST_SYNC_KEY);
-          $("cloudSyncMeta").textContent = last ? `마지막 동기화: ${formatTs(last)}` : "아직 동기화되지 않음";
-          renderStatusList();
+          $("cloudSyncMeta").textContent = last ? `자동 저장 켜짐 · 마지막 저장 ${formatTs(last)}` : "자동 저장 켜짐";
         }
       }
 
       function formatSupabaseError(err) {
         const msg = String(err?.message || err || "알 수 없는 오류");
-        if (err?.code === "42501" || msg.includes("permission denied")) {
-          return "테이블 권한이 없습니다. Supabase SQL Editor에서 다음을 실행해 주세요: GRANT SELECT, INSERT, UPDATE, DELETE ON public.user_state TO authenticated;";
+        const low = msg.toLowerCase();
+        if (err?.code === "42501" || low.includes("permission denied")) {
+          return "서버 저장 권한이 설정되지 않았습니다. 관리자에게 RLS/권한 설정을 요청해 주세요.";
         }
-        if (msg.includes("relation") && msg.includes("does not exist")) {
+        if (low.includes("relation") && low.includes("does not exist")) {
           return "user_state 테이블이 없습니다. 안내된 SQL을 먼저 실행해 주세요.";
+        }
+        if (low.includes("invalid login credentials")) {
+          return "이메일 또는 비밀번호가 올바르지 않습니다.";
+        }
+        if (low.includes("email not confirmed")) {
+          return "이메일 인증이 완료되지 않았습니다. 메일함에서 인증 링크를 눌러주세요.";
+        }
+        if (low.includes("user already registered") || low.includes("already been registered")) {
+          return "이미 가입된 이메일입니다. 로그인 탭을 이용해 주세요.";
+        }
+        if (low.includes("password should be at least")) {
+          return "비밀번호는 6자 이상으로 입력해 주세요.";
+        }
+        if (low.includes("rate limit") || low.includes("too many requests")) {
+          return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.";
+        }
+        if (low.includes("signup") && low.includes("disabled")) {
+          return "현재 회원가입이 비활성화되어 있습니다. Supabase 설정에서 회원가입 허용을 켜주세요.";
         }
         return msg;
       }
@@ -18769,7 +18875,10 @@ const PRESETS = {
           try { parsed = JSON.parse(raw); } catch (e) { return false; }
           if (!parsed || typeof parsed !== "object") return false;
           if (item.key === "am_indicators_v1") return Boolean(parsed.isCustom);
-          if (item.key === "am_settings_v1" || item.key === "am_v3_prefs_v1" || item.key === "am_v5_prefs_v1" || item.key === "am_v7_proxy_url_v1") return false;
+          if (item.key === "am_settings_v1" || item.key === "am_v3_prefs_v1" || item.key === "am_v5_prefs_v1" || item.key === "am_v7_proxy_url_v1" || item.key === "am_stock_groups_v2" || item.key === "am_stock_targets_v2" || item.key === "am_bubble_rules_v2") return false;
+          if (item.key === "am_btc_holding_v2") {
+            return (Number(parsed.qty) || 0) > 0 || (Number(parsed.amt) || 0) > 0;
+          }
           if (item.key === "am_wait_pool_v1") {
             return (Number(parsed.qld) || 0) > 0 || (Number(parsed.schd) || 0) > 0 ||
               (Array.isArray(parsed.logs) && parsed.logs.length > 0);
@@ -18858,16 +18967,14 @@ const PRESETS = {
         rows.forEach((r) => { remoteMetaMap[r.state_key] = nowIso; });
         nativeSetItem.call(localStorage, LAST_SYNC_KEY, nowIso);
         nativeSetItem.call(localStorage, LINKED_KEY, currentUser.id);
-        setCloudBtn("is-synced", "동기화됨");
+        setCloudBtn("is-synced", "자동 저장");
         updateAuthUi();
       }
 
       function schedulePush(key) {
         if (!client || !currentUser) return;
-        // 아직 첫 연결 방향을 고르지 않은 상태에서는 자동 덮어쓰기 방지
-        if (localStorage.getItem(LINKED_KEY) !== currentUser.id) return;
         pendingKeys.add(key);
-        setCloudBtn("is-syncing", "저장 대기…");
+        setCloudBtn("is-syncing", "저장 중…");
         clearTimeout(pushTimer);
         pushTimer = setTimeout(async () => {
           const batch = [...pendingKeys];
@@ -18875,10 +18982,10 @@ const PRESETS = {
           try {
             await pushKeys(batch);
           } catch (err) {
-            setCloudBtn("is-error", "오류");
+            setCloudBtn("is-error", "저장 오류");
             showCloudMsg("자동 저장 실패: " + formatSupabaseError(err), "err");
           }
-        }, 900);
+        }, 600);
       }
 
       // Hook localStorage.setItem cleanly so all Invest & Ledger writes auto-sync
@@ -18889,9 +18996,8 @@ const PRESETS = {
         }
       };
 
-      async function pullAllFromCloud(opts = {}) {
-        const { silent = false } = opts;
-        if (!client || !currentUser) return;
+      async function pullAllFromCloud() {
+        if (!client || !currentUser) return false;
         setCloudBtn("is-syncing", "불러오는 중…");
         const { data, error } = await client
           .from(TABLE_NAME)
@@ -18900,13 +19006,13 @@ const PRESETS = {
         if (error) throw error;
         const syncRows = (data || []).filter((row) => SYNC_KEYS.has(row.state_key));
         if (!syncRows.length) {
-          showCloudMsg("서버에 저장된 데이터가 아직 없습니다. '내 데이터 서버로 올리기'를 먼저 눌러주세요.", "warn");
-          setCloudBtn("is-synced", "동기화됨");
-          return;
+          setCloudBtn("is-synced", "자동 저장");
+          return false;
         }
         isApplyingRemote = true;
         let maxTs = null;
         try {
+          SYNC_ITEMS.forEach((item) => nativeRemoveItem.call(localStorage, item.key));
           syncRows.forEach((row) => {
             nativeSetItem.call(localStorage, row.state_key, JSON.stringify(row.state_value));
             remoteMetaMap[row.state_key] = row.updated_at;
@@ -18919,63 +19025,84 @@ const PRESETS = {
         } finally {
           isApplyingRemote = false;
         }
-        toast(silent ? "서버 최신 데이터를 자동으로 반영합니다…" : "서버 데이터를 불러왔습니다. 화면을 새로고침합니다.");
-        setTimeout(() => location.reload(), silent ? 300 : 450);
+        setCloudBtn("is-synced", "자동 저장");
+        toast("계정 데이터를 불러왔습니다.");
+        setTimeout(() => location.reload(), 260);
+        return true;
       }
 
-      async function inspectAfterAuth(isFreshLogin) {
+      async function inspectAfterAuth(isFreshLogin, isFreshSignup) {
         if (isInspecting || !client || !currentUser) return;
         isInspecting = true;
         lastInspectMs = Date.now();
         try {
-          const map = await fetchRemoteMeta();
-          const remoteLatest = latestIso(map);
-          const hasRemote = Boolean(remoteLatest);
-          const isLinked = localStorage.getItem(LINKED_KEY) === currentUser.id;
-          const localExists = hasAnyLocalData();
-          updateAuthUi();
+          const prevLinkedUid = localStorage.getItem(LINKED_KEY) || "";
+          const switchedUser = Boolean(prevLinkedUid && prevLinkedUid !== currentUser.id);
 
-          if (!isLinked) {
-            if (hasRemote && !localExists) {
-              showCloudMsg("서버 데이터를 자동으로 불러오는 중입니다…", "ok");
-              await pullAllFromCloud({ silent: true });
-              return;
-            }
-            if (hasRemote && localExists) {
-              setCloudBtn("is-update", "선택 필요");
-              showCloudMsg("이 브라우저에 기존 입력 데이터가 있어 자동 덮어쓰기를 보류했습니다. '서버에서 불러오기' 또는 '내 데이터 서버로 올리기' 중 하나를 선택해 주세요.", "warn");
-              openModal();
-              return;
-            }
-            setCloudBtn("is-synced", "연결됨");
-            showCloudMsg("처음 연결되었습니다! '내 데이터 서버로 올리기'를 눌러 현재 데이터를 서버에 저장하세요.", "ok");
-            if (isFreshLogin) openModal();
+          // 신규 회원가입: 이전 기기 캐시를 비우고 빈 계정으로 깔끔하게 시작
+          if (isFreshSignup) {
+            clearLocalAccountData();
+            nativeSetItem.call(localStorage, LINKED_KEY, currentUser.id);
+            setCloudBtn("is-synced", "자동 저장");
+            updateAuthUi();
+            closeModal();
+            toast("회원가입 완료! 입력하는 내용은 자동 저장됩니다.");
+            setTimeout(() => location.reload(), 260);
             return;
           }
 
-          const lastSync = localStorage.getItem(LAST_SYNC_KEY) || "";
-          if (remoteLatest && (!lastSync || remoteLatest > lastSync)) {
-            if (pendingKeys.size > 0) {
-              setCloudBtn("is-syncing", "저장 대기…");
-              showCloudMsg("이 브라우저에 저장 대기 중인 변경사항이 있어 자동 불러오기를 보류했습니다.", "warn");
+          // 다른 계정으로 로그인한 경우: 이전 계정 데이터 유출·덮어쓰기 방지
+          if (switchedUser) {
+            clearLocalAccountData();
+          }
+
+          const map = await fetchRemoteMeta();
+          const remoteLatest = latestIso(map);
+          const hasRemote = Boolean(remoteLatest);
+          const isLinked = prevLinkedUid === currentUser.id;
+          const localExists = hasAnyLocalData();
+          updateAuthUi();
+
+          // 서버에 데이터가 있으면: 자동으로 내려받아 최신 상태로 반영
+          if (hasRemote) {
+            const lastSync = localStorage.getItem(LAST_SYNC_KEY) || "";
+            const shouldPull = !isLinked || switchedUser || !lastSync || remoteLatest > lastSync;
+            if (shouldPull && pendingKeys.size === 0) {
+              let guardedTs = "";
+              try { guardedTs = sessionStorage.getItem(AUTO_PULL_GUARD_KEY) || ""; } catch (e) {}
+              if (switchedUser || !isLinked || guardedTs !== remoteLatest) {
+                await pullAllFromCloud();
+                return;
+              }
+            }
+          } else {
+            // 서버가 비어 있으면: 기존 소유자의 로컬 데이터가 있을 경우 자동으로 올려 마이그레이션
+            if (!switchedUser && localExists) {
+              await pushKeys(SYNC_ITEMS.map((i) => i.key));
+              if (isFreshLogin) {
+                closeModal();
+                toast("로그인 완료 · 기존 데이터를 자동으로 저장했습니다.");
+              }
               return;
             }
-            let guardedTs = "";
-            try { guardedTs = sessionStorage.getItem(AUTO_PULL_GUARD_KEY) || ""; } catch (e) {}
-            if (guardedTs !== remoteLatest) {
-              showCloudMsg(`서버 최신 데이터(${formatTs(remoteLatest)})를 자동으로 반영하는 중입니다…`, "ok");
-              await pullAllFromCloud({ silent: true });
+            nativeSetItem.call(localStorage, LINKED_KEY, currentUser.id);
+            if (switchedUser) {
+              setCloudBtn("is-synced", "자동 저장");
+              closeModal();
+              toast("새 계정으로 로그인했습니다.");
+              setTimeout(() => location.reload(), 260);
               return;
             }
           }
-          setCloudBtn("is-synced", "동기화됨");
+
+          setCloudBtn("is-synced", "자동 저장");
+          updateAuthUi();
           if (isFreshLogin) {
-            showCloudMsg("로그인되었습니다. 자동 동기화가 활성화되어 있습니다.", "ok");
             closeModal();
-            toast("로그인 완료 · 서버와 최신 상태입니다.");
+            toast("로그인 완료 · 자동 저장이 켜졌습니다.");
           }
         } catch (err) {
-          setCloudBtn("is-error", "오류");
+          setCloudBtn("is-error", "저장 오류");
           showCloudMsg(formatSupabaseError(err), "err");
           if (isFreshLogin) openModal();
         } finally {
@@ -19029,6 +19156,9 @@ const PRESETS = {
         if (e.key === "Escape" && $("cloudModal").classList.contains("open")) closeModal();
       });
 
+      $("cloudTabLogin")?.addEventListener("click", () => setAuthTab("login"));
+      $("cloudTabSignup")?.addEventListener("click", () => setAuthTab("signup"));
+
       $("cloudLoginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!client) {
@@ -19046,7 +19176,7 @@ const PRESETS = {
           if (error) throw error;
           currentUser = data.user;
           $("cloudPassword").value = "";
-          await inspectAfterAuth(true);
+          await inspectAfterAuth(true, false);
         } catch (err) {
           showCloudMsg("로그인 실패: " + formatSupabaseError(err), "err");
         } finally {
@@ -19055,75 +19185,80 @@ const PRESETS = {
         }
       });
 
-      $("cloudPullBtn").addEventListener("click", async () => {
-        if (!confirm("서버 데이터로 현재 브라우저 데이터를 덮어쓸까요?")) return;
-        const btn = $("cloudPullBtn");
-        btn.disabled = true;
-        try {
-          await pullAllFromCloud();
-        } catch (err) {
-          setCloudBtn("is-error", "오류");
-          showCloudMsg("불러오기 실패: " + formatSupabaseError(err), "err");
-        } finally {
-          btn.disabled = false;
+      $("cloudSignupForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!client) {
+          showCloudMsg("오프라인 상태에서는 회원가입할 수 없습니다.", "err");
+          return;
         }
-      });
-
-      $("cloudPushBtn").addEventListener("click", async () => {
-        if (!confirm("현재 브라우저의 모든 투자·가계부 데이터를 서버에 덮어쓸까요?")) return;
-        const btn = $("cloudPushBtn");
-        btn.disabled = true;
-        try {
-          await pushKeys(SYNC_ITEMS.map((i) => i.key));
-          showCloudMsg("현재 브라우저의 모든 데이터를 서버에 저장했습니다. 이제 자동 동기화가 켜졌습니다.", "ok");
-          toast("서버 업로드 완료!");
-        } catch (err) {
-          setCloudBtn("is-error", "오류");
-          showCloudMsg("업로드 실패: " + formatSupabaseError(err), "err");
-        } finally {
-          btn.disabled = false;
+        const email = $("cloudSignupEmail").value.trim();
+        const password = $("cloudSignupPassword").value;
+        const confirmPw = $("cloudSignupPasswordConfirm").value;
+        if (password.length < 6) {
+          showCloudMsg("비밀번호는 6자 이상으로 입력해 주세요.", "warn");
+          return;
         }
-      });
-
-      $("cloudSyncNowBtn").addEventListener("click", async () => {
-        const btn = $("cloudSyncNowBtn");
+        if (password !== confirmPw) {
+          showCloudMsg("비밀번호가 서로 일치하지 않습니다.", "warn");
+          return;
+        }
+        const btn = $("cloudSignupBtn");
         btn.disabled = true;
+        btn.textContent = "가입 처리 중…";
+        showCloudMsg("", "");
         try {
-          if (pendingKeys.size) {
-            const batch = [...pendingKeys];
-            pendingKeys.clear();
-            await pushKeys(batch);
-          }
-          await inspectAfterAuth(false);
-          if (!$("cloudMsg").classList.contains("warn") && !$("cloudMsg").classList.contains("err")) {
-            showCloudMsg("서버와 최신 상태입니다.", "ok");
+          const { data, error } = await client.auth.signUp({ email, password });
+          if (error) throw error;
+          $("cloudSignupPassword").value = "";
+          $("cloudSignupPasswordConfirm").value = "";
+          if (data?.session?.user) {
+            currentUser = data.session.user;
+            await inspectAfterAuth(true, true);
+          } else {
+            showCloudMsg("가입 확인 메일을 보냈습니다. 메일함에서 인증 링크를 누른 뒤 로그인해 주세요.", "ok");
+            setAuthTab("login");
+            $("cloudEmail").value = email;
           }
         } catch (err) {
-          setCloudBtn("is-error", "오류");
-          showCloudMsg("동기화 확인 실패: " + formatSupabaseError(err), "err");
+          showCloudMsg("회원가입 실패: " + formatSupabaseError(err), "err");
         } finally {
           btn.disabled = false;
+          btn.textContent = "회원가입";
         }
       });
 
       $("cloudLogoutBtn").addEventListener("click", async () => {
         if (!client) return;
-        clearTimeout(pushTimer);
-        pendingKeys.clear();
-        await client.auth.signOut();
-        currentUser = null;
-        remoteMetaMap = {};
-        setCloudBtn("", "로그인");
-        showCloudMsg("로그아웃했습니다. 브라우저 데이터는 그대로 유지됩니다.", "");
-        updateAuthUi();
+        const btn = $("cloudLogoutBtn");
+        btn.disabled = true;
+        try {
+          if (pendingKeys.size > 0) {
+            clearTimeout(pushTimer);
+            const batch = [...pendingKeys];
+            pendingKeys.clear();
+            try { await pushKeys(batch); } catch (e) {}
+          }
+          clearTimeout(pushTimer);
+          pendingKeys.clear();
+          await client.auth.signOut();
+          currentUser = null;
+          remoteMetaMap = {};
+          clearLocalAccountData();
+          setCloudBtn("", "로그인");
+          setAuthTab("login");
+          closeModal();
+          toast("로그아웃했습니다. 서버 데이터는 안전하게 보관됩니다.");
+          setTimeout(() => location.reload(), 260);
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState !== "visible") return;
         if (!client || !currentUser || isInspecting || pendingKeys.size > 0) return;
-        if (localStorage.getItem(LINKED_KEY) !== currentUser.id) return;
         if (Date.now() - lastInspectMs < AUTO_CHECK_COOLDOWN_MS) return;
-        inspectAfterAuth(false);
+        inspectAfterAuth(false, false);
       });
 
       // Defer script execution finishes before load; wait briefly if needed
@@ -21806,7 +21941,8 @@ const PRESETS = {
       const FULL_KEYS = [
         "payday-ledger-v3", "am_holdings_v1", "am_accounts_v1", "am_wait_pool_v1",
         "am_indicators_v1", "am_settings_v1", "am_snapshots_v1", "am_assets_v1",
-        "am_v3_prefs_v1", "am_v5_prefs_v1", "am_v7_proxy_url_v1"
+        "am_v3_prefs_v1", "am_v5_prefs_v1", "am_v7_proxy_url_v1",
+        "am_btc_holding_v2", "am_stock_groups_v2", "am_stock_targets_v2", "am_bubble_rules_v2"
       ];
       const KEY_LABELS = {
         "payday-ledger-v3": "가계부 전체",
@@ -21819,7 +21955,11 @@ const PRESETS = {
         "am_assets_v1": "자산 현금·부채·B/S 스냅샷",
         "am_v3_prefs_v1": "목표·배당·프리셋 설정",
         "am_v5_prefs_v1": "실적·시뮬 설정",
-        "am_v7_proxy_url_v1": "실시간 시세 프록시 URL"
+        "am_v7_proxy_url_v1": "실시간 시세 프록시 URL",
+        "am_btc_holding_v2": "비트코인 수량·금액",
+        "am_stock_groups_v2": "주식 소분류",
+        "am_stock_targets_v2": "개별주식 목표비중",
+        "am_bubble_rules_v2": "버블지수 단계별 비중"
       };
 
       function toast(msg) {
