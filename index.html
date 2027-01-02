@@ -1098,12 +1098,14 @@ header { position: sticky; top: 0; z-index: 20;
       }
       #app-ledger input[type="date"],
       #app-ledger input[type="month"] {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         max-width: 100% !important;
         min-width: 0 !important;
         -webkit-appearance: none;
         appearance: none;
-        text-align: left;
+        text-align: center;
         overflow: hidden;
         color-scheme: dark;
       }
@@ -1111,12 +1113,12 @@ header { position: sticky; top: 0; z-index: 20;
       #app-ledger .form-grid input[type="month"] {
         width: 100% !important;
         height: 44px;
-        line-height: 22px;
+        line-height: 1.25;
       }
       #app-ledger input[type="date"]::-webkit-date-and-time-value,
       #app-ledger input[type="month"]::-webkit-date-and-time-value {
-        text-align: left;
-        margin: 0;
+        text-align: center;
+        margin: 0 auto;
       }
       #app-invest input[type="number"],
       #app-ledger input[type="number"],
@@ -7590,15 +7592,81 @@ header { position: sticky; top: 0; z-index: 20;
         margin-top: 8px !important;
       }
     }
-    /* Accordion fold visual polish */
+    /* Accordion fold visual polish (hardware-friendly, zero jitter on mobile) */
     .v6-fold > summary {
       transition: background 0.18s ease, border-color 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .v6-fold > summary::after {
-      transition: color 0.18s ease, transform 0.22s ease;
+      transition: color 0.18s ease, transform 0.24s cubic-bezier(0.37, 0, 0.63, 1);
     }
     .v6-fold.is-animating {
       overflow: hidden !important;
+      contain: layout paint;
+      will-change: height;
+    }
+    .v6-fold.is-animating > .v6-fold-body {
+      will-change: opacity;
+    }
+    /* Global form control font unity (Pretendard Variable across inputs/selects/buttons/date pickers) */
+    input,
+    select,
+    textarea,
+    button,
+    option,
+    optgroup,
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="date"]::-webkit-datetime-edit-text,
+    input[type="date"]::-webkit-datetime-edit-year-field,
+    input[type="date"]::-webkit-datetime-edit-month-field,
+    input[type="date"]::-webkit-datetime-edit-day-field,
+    input[type="month"]::-webkit-datetime-edit,
+    input[type="month"]::-webkit-datetime-edit-fields-wrapper,
+    input[type="month"]::-webkit-datetime-edit-text,
+    input[type="month"]::-webkit-datetime-edit-year-field,
+    input[type="month"]::-webkit-datetime-edit-month-field {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      font-family: inherit;
+    }
+    /* Center align date & month inputs consistently (desktop + mobile WebKit/Chrome) */
+    input[type="date"],
+    input[type="month"] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center !important;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+    input[type="date"]::-webkit-date-and-time-value,
+    input[type="month"]::-webkit-date-and-time-value {
+      text-align: center !important;
+      margin: 0 auto !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 1.25em;
+    }
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="month"]::-webkit-datetime-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-align: center;
+      width: auto;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="month"]::-webkit-calendar-picker-indicator {
+      margin-left: 4px;
+      padding: 0;
+      cursor: pointer;
+      flex: 0 0 auto;
     }
     /* 투자 → 분석 상단 '투자 분석 · 사용자 입력값' 라인 숨김 */
     #app-invest #view-accounts > .queue-head:first-child {
@@ -8534,25 +8602,32 @@ header { position: sticky; top: 0; z-index: 20;
             <div class="vh-kpi"><div class="k">예수금·현금</div><div class="v" id="vhCashTotal">0만 원</div></div>
           </div>
 
-          <div class="cash-broker-box" style="margin-top:0;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:13px;">투자 계좌 관리 (계좌명 · 예수금)</strong>
-              <span class="queue-sub">계좌명을 자유롭게 수정하거나 새 계좌를 추가하세요.</span>
+          <details class="v6-fold" id="v2FoldInvAccManage" open style="margin-top:0;">
+            <summary><span id="v2InvAccSumLabel">투자 계좌 관리 (3개)</span></summary>
+            <div class="v6-fold-body" style="padding:10px;">
+              <div class="cash-broker-box" style="margin-top:0;border:0;padding:0;background:transparent;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="queue-sub">계좌명을 자유롭게 수정하거나 새 계좌를 추가하세요.</span>
+                </div>
+                <div class="inv-acc-add-bar">
+                  <input type="text" id="invAccNewName" maxlength="24" placeholder="새 투자 계좌명 (예: 한국투자 ISA, 미래에셋 IRP)" aria-label="새 투자 계좌명" />
+                  <select id="invAccNewBroker" aria-label="연동 유형">
+                    <option value="manual">직접 관리</option>
+                    <option value="kis">한국투자증권</option>
+                    <option value="toss">토스증권</option>
+                    <option value="kiwoom">키움증권</option>
+                  </select>
+                  <button type="button" class="btn sm" id="invAccAddBtn">+ 계좌 추가</button>
+                </div>
+                <div class="cash-broker-grid" id="cashBrokerGrid"></div>
+              </div>
             </div>
-            <div class="inv-acc-add-bar">
-              <input type="text" id="invAccNewName" maxlength="24" placeholder="새 투자 계좌명 (예: 한국투자 ISA, 미래에셋 IRP)" aria-label="새 투자 계좌명" />
-              <select id="invAccNewBroker" aria-label="연동 유형">
-                <option value="manual">직접 관리</option>
-                <option value="kis">한국투자증권</option>
-                <option value="toss">토스증권</option>
-                <option value="kiwoom">키움증권</option>
-              </select>
-              <button type="button" class="btn sm" id="invAccAddBtn">+ 계좌 추가</button>
-            </div>
-            <div class="cash-broker-grid" id="cashBrokerGrid"></div>
-          </div>
+          </details>
 
-          <form id="holdingForm" class="holding-form" style="margin-top:12px;">
+          <details class="v6-fold" id="v2FoldHoldingAdd" style="margin-top:12px;">
+            <summary><span>종목 추가</span></summary>
+            <div class="v6-fold-body" style="padding:10px;">
+              <form id="holdingForm" class="holding-form" style="margin-top:0;border:0;padding:0;background:transparent;">
             <label>투자 계좌
               <select id="holdingAccount"></select>
             </label>
@@ -8607,6 +8682,8 @@ header { position: sticky; top: 0; z-index: 20;
             </label>
             <button type="submit" class="btn hf-btn">종목 추가</button>
           </form>
+            </div>
+          </details>
 
           <div class="inv-acc-filter-bar" id="holdingAccFilterBar" aria-label="투자 계좌 필터"></div>
 
@@ -10001,7 +10078,7 @@ header { position: sticky; top: 0; z-index: 20;
         });
       };
 
-      // Smooth height + opacity accordion for all <details class="v6-fold">
+      // Smooth jitter-free height + opacity accordion for all <details class="v6-fold">
       const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.addEventListener("click", (e) => {
         const summary = e.target.closest("details.v6-fold > summary");
@@ -10014,53 +10091,75 @@ header { position: sticky; top: 0; z-index: 20;
           details.__foldAnim.cancel();
           details.__foldAnim = null;
         }
+        if (details.__foldBodyAnim) {
+          details.__foldBodyAnim.cancel();
+          details.__foldBodyAnim = null;
+        }
+        const isMob = window.innerWidth <= 760;
+        const easing = isMob ? "cubic-bezier(0.37, 0, 0.63, 1)" : "cubic-bezier(0.22, 1, 0.36, 1)";
+        const dur = isMob ? 260 : 320;
+        const cs = getComputedStyle(details);
+        const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+        const body = details.querySelector(":scope > .v6-fold-body");
+        const startH = details.getBoundingClientRect().height;
         const isOpen = details.open;
-        const body = details.querySelector(".v6-fold-body");
+
         details.classList.add("is-animating");
-        const startH = details.offsetHeight;
+        const cleanup = (finalOpen) => {
+          details.open = finalOpen;
+          details.style.height = "";
+          details.classList.remove("is-animating");
+          details.__foldAnim = null;
+          details.__foldBodyAnim = null;
+        };
+
         if (isOpen) {
-          const endH = summary.offsetHeight;
+          const endH = Math.ceil(summary.getBoundingClientRect().height + borderY);
+          details.style.height = `${startH}px`;
           if (body) {
-            body.animate(
-              [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-6px)" }],
-              { duration: 360, easing: "ease-out" }
+            details.__foldBodyAnim = body.animate(
+              [{ opacity: 1 }, { opacity: 0 }],
+              { duration: Math.round(dur * 0.8), easing, fill: "forwards" }
             );
           }
           const anim = details.animate(
-            { height: [`${startH}px`, `${endH}px`] },
-            { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)" }
+            [{ height: `${startH}px` }, { height: `${endH}px` }],
+            { duration: dur, easing, fill: "forwards" }
           );
           details.__foldAnim = anim;
           anim.onfinish = () => {
-            details.open = false;
-            details.style.height = "";
-            details.classList.remove("is-animating");
-            details.__foldAnim = null;
+            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
+            cleanup(false);
           };
           anim.oncancel = () => {
+            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
             details.style.height = "";
             details.classList.remove("is-animating");
           };
         } else {
           details.open = true;
-          const endH = details.scrollHeight;
+          details.style.height = "";
+          const endH = Math.ceil(details.getBoundingClientRect().height);
+          details.style.height = `${startH}px`;
+          // Single synchronized layout read before GPU-friendly interpolation
+          void details.offsetHeight;
           if (body) {
-            body.animate(
-              [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "translateY(0)" }],
-              { duration: 440, easing: "cubic-bezier(.16, 1, .3, 1)" }
+            details.__foldBodyAnim = body.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: dur, easing }
             );
           }
           const anim = details.animate(
-            { height: [`${startH}px`, `${endH}px`] },
-            { duration: 460, easing: "cubic-bezier(.16, 1, .3, 1)" }
+            [{ height: `${startH}px` }, { height: `${endH}px` }],
+            { duration: dur, easing, fill: "forwards" }
           );
           details.__foldAnim = anim;
           anim.onfinish = () => {
-            details.style.height = "";
-            details.classList.remove("is-animating");
-            details.__foldAnim = null;
+            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
+            cleanup(true);
           };
           anim.oncancel = () => {
+            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
             details.style.height = "";
             details.classList.remove("is-animating");
           };
@@ -12167,6 +12266,8 @@ const PRESETS = {
       if (vhHoldCountEl) vhHoldCountEl.textContent = `${items.length}개`;
       if (vhStockTotalEl) vhStockTotalEl.textContent = `${stockTotal.toLocaleString()}만 원`;
       if (vhCashTotalEl) vhCashTotalEl.textContent = `${round1(brokerCashTotal + cashItemsTotal).toLocaleString()}만 원`;
+      const invAccSumLbl = document.getElementById("v2InvAccSumLabel");
+      if (invAccSumLbl) invAccSumLbl.textContent = `투자 계좌 관리 (${accounts.length}개)`;
 
       // Dynamic invest accounts grid (editable account names + deposits + per-account holding summary)
       const accGridEl = document.getElementById("cashBrokerGrid");
@@ -22699,5 +22800,4 @@ const PRESETS = {
   </script>
 </body>
 </html>
-
 
