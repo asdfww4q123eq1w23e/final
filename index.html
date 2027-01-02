@@ -3868,14 +3868,15 @@ header { position: sticky; top: 0; z-index: 20;
       padding: 13px 16px; font-size: 13.5px; font-weight: 800; color: var(--text);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       user-select: none;
+      border-bottom: 1px solid transparent;
     }
     .v6-fold > summary::-webkit-details-marker { display: none; }
     .v6-fold > summary::after {
       content: "펼치기 ▾"; font-size: 11px; font-weight: 700; color: var(--muted);
-      white-space: nowrap; flex-shrink: 0;
+      white-space: nowrap; flex-shrink: 0; min-width: 52px; text-align: right;
     }
     .v6-fold[open] > summary {
-      border-bottom: 1px solid var(--line);
+      border-bottom-color: var(--line);
       background: var(--panel-2);
     }
     .v6-fold[open] > summary::after { content: "접기 ▴"; color: var(--accent); }
@@ -7592,21 +7593,26 @@ header { position: sticky; top: 0; z-index: 20;
         margin-top: 8px !important;
       }
     }
-    /* Accordion fold visual polish (hardware-friendly, zero jitter on mobile) */
+    /* Accordion fold visual polish (CSS transition, zero fill-lock, zero mobile jitter) */
     .v6-fold > summary {
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.16s ease, border-bottom-color 0.16s ease;
       -webkit-tap-highlight-color: transparent;
     }
     .v6-fold > summary::after {
-      transition: color 0.18s ease, transform 0.24s cubic-bezier(0.37, 0, 0.63, 1);
+      transition: color 0.16s ease;
     }
     .v6-fold.is-animating {
       overflow: hidden !important;
-      contain: layout paint;
-      will-change: height;
+      overflow-anchor: none;
     }
-    .v6-fold.is-animating > .v6-fold-body {
-      will-change: opacity;
+    .v6-fold > .v6-fold-body {
+      transition: opacity 0.18s ease;
+    }
+    .v6-fold.is-closing > .v6-fold-body {
+      opacity: 0;
+    }
+    .v6-fold.is-opening > .v6-fold-body {
+      opacity: 1;
     }
     /* Global form control font unity (Pretendard Variable across inputs/selects/buttons/date pickers) */
     input,
@@ -10078,92 +10084,81 @@ header { position: sticky; top: 0; z-index: 20;
         });
       };
 
-      // Smooth jitter-free height + opacity accordion for all <details class="v6-fold">
+      // Smooth CSS-transition accordion for all <details class="v6-fold">
+      // (NO WAAPI fill:"forwards" lock, NO dual-timeline jitter, exact reversal on rapid taps)
       const reduced = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function cancelFoldAnim(details) {
+        if (details.__foldRaf) { cancelAnimationFrame(details.__foldRaf); details.__foldRaf = 0; }
+        if (details.__foldTimer) { clearTimeout(details.__foldTimer); details.__foldTimer = 0; }
+        if (details.__foldEndHandler) {
+          details.removeEventListener("transitionend", details.__foldEndHandler);
+          details.__foldEndHandler = null;
+        }
+        details.style.transition = "";
+      }
+      function finishFoldAnim(details, finalOpen) {
+        cancelFoldAnim(details);
+        details.open = finalOpen;
+        details.dataset.foldTarget = "";
+        details.style.height = "";
+        details.classList.remove("is-animating", "is-opening", "is-closing");
+      }
       document.addEventListener("click", (e) => {
         const summary = e.target.closest("details.v6-fold > summary");
         if (!summary) return;
         if (e.target.closest("button, a, input, select, label")) return;
         const details = summary.parentElement;
-        if (!details || reduced() || typeof details.animate !== "function") return;
+        if (!details) return;
+        if (reduced()) return;
         e.preventDefault();
-        if (details.__foldAnim) {
-          details.__foldAnim.cancel();
-          details.__foldAnim = null;
-        }
-        if (details.__foldBodyAnim) {
-          details.__foldBodyAnim.cancel();
-          details.__foldBodyAnim = null;
-        }
+
         const isMob = window.innerWidth <= 760;
+        const dur = isMob ? 240 : 280;
         const easing = isMob ? "cubic-bezier(0.37, 0, 0.63, 1)" : "cubic-bezier(0.22, 1, 0.36, 1)";
-        const dur = isMob ? 260 : 320;
         const cs = getComputedStyle(details);
         const borderY = (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
-        const body = details.querySelector(":scope > .v6-fold-body");
+
+        // If currently animating, reverse smoothly from current live height
+        const wasAnimating = details.classList.contains("is-animating");
+        const curTarget = details.dataset.foldTarget; // "open" | "close" | ""
+        const willOpen = wasAnimating && curTarget ? (curTarget !== "open") : !details.open;
+
         const startH = details.getBoundingClientRect().height;
-        const isOpen = details.open;
-
+        cancelFoldAnim(details);
+        details.dataset.foldTarget = willOpen ? "open" : "close";
         details.classList.add("is-animating");
-        const cleanup = (finalOpen) => {
-          details.open = finalOpen;
-          details.style.height = "";
-          details.classList.remove("is-animating");
-          details.__foldAnim = null;
-          details.__foldBodyAnim = null;
-        };
+        details.classList.toggle("is-opening", willOpen);
+        details.classList.toggle("is-closing", !willOpen);
 
-        if (isOpen) {
-          const endH = Math.ceil(summary.getBoundingClientRect().height + borderY);
+        let endH = 0;
+        if (willOpen) {
+          details.open = true;
+          details.style.height = "auto";
+          endH = Math.ceil(details.getBoundingClientRect().height);
           details.style.height = `${startH}px`;
-          if (body) {
-            details.__foldBodyAnim = body.animate(
-              [{ opacity: 1 }, { opacity: 0 }],
-              { duration: Math.round(dur * 0.8), easing, fill: "forwards" }
-            );
-          }
-          const anim = details.animate(
-            [{ height: `${startH}px` }, { height: `${endH}px` }],
-            { duration: dur, easing, fill: "forwards" }
-          );
-          details.__foldAnim = anim;
-          anim.onfinish = () => {
-            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
-            cleanup(false);
-          };
-          anim.oncancel = () => {
-            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
-            details.style.height = "";
-            details.classList.remove("is-animating");
-          };
         } else {
           details.open = true;
-          details.style.height = "";
-          const endH = Math.ceil(details.getBoundingClientRect().height);
+          endH = Math.ceil(summary.getBoundingClientRect().height + borderY);
           details.style.height = `${startH}px`;
-          // Single synchronized layout read before GPU-friendly interpolation
-          void details.offsetHeight;
-          if (body) {
-            details.__foldBodyAnim = body.animate(
-              [{ opacity: 0 }, { opacity: 1 }],
-              { duration: dur, easing }
-            );
-          }
-          const anim = details.animate(
-            [{ height: `${startH}px` }, { height: `${endH}px` }],
-            { duration: dur, easing, fill: "forwards" }
-          );
-          details.__foldAnim = anim;
-          anim.onfinish = () => {
-            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
-            cleanup(true);
-          };
-          anim.oncancel = () => {
-            if (details.__foldBodyAnim) details.__foldBodyAnim.cancel();
-            details.style.height = "";
-            details.classList.remove("is-animating");
-          };
         }
+
+        // Force one clean layout read so browser registers startH before transitioning
+        void details.offsetHeight;
+
+        const done = () => finishFoldAnim(details, willOpen);
+        const onEnd = (ev) => {
+          if (ev.target !== details || ev.propertyName !== "height") return;
+          done();
+        };
+        details.__foldEndHandler = onEnd;
+        details.addEventListener("transitionend", onEnd);
+        details.__foldTimer = setTimeout(done, dur + 90);
+
+        details.__foldRaf = requestAnimationFrame(() => {
+          details.__foldRaf = 0;
+          details.style.transition = `height ${dur}ms ${easing}`;
+          details.style.height = `${endH}px`;
+        });
       });
     })();
   </script>
@@ -22800,4 +22795,5 @@ const PRESETS = {
   </script>
 </body>
 </html>
+
 
